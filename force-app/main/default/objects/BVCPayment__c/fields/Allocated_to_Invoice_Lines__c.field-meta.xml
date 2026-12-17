@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allocated_to_Invoice_Lines__c</fullName>
+    <label>Allocated to Invoice Lines</label>
+    <summarizedField>BVCPayment_Allocation_Invoice_Line__c.Amount__c</summarizedField>
+    <summaryFilterItems>
+        <field>BVCPayment_Allocation_Invoice_Line__c.Type__c</field>
+        <operation>equals</operation>
+        <value>Allocation</value>
+    </summaryFilterItems>
+    <summaryForeignKey>BVCPayment_Allocation_Invoice_Line__c.BVCPayment__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

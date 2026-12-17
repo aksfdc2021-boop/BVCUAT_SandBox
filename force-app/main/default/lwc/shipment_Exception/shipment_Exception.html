@@ -1,0 +1,310 @@
+<template>
+
+    <!-- TOP HEADER -->
+    <div class="page-header">
+        <div class="header-left">
+            <lightning-icon icon-name="utility:box" size="small"></lightning-icon>
+            <h1>Shipment Exception</h1>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <template if:true={isLoading}>
+        <div class="loading-overlay">
+            <lightning-spinner size="large"></lightning-spinner>
+        </div>
+    </template>
+
+    <div class="wizard-container">
+
+        <!-- ================= LIST VIEW ================= -->
+        
+        <template if:true={showList}>
+
+            <lightning-card title="Shipment Exceptions">
+
+                <div class="slds-p-around_medium">
+
+                    <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+
+                        <lightning-input type="search" placeholder="Search this list..." onchange={handleSearch}></lightning-input>
+
+                        <div>
+
+                            <lightning-button-icon icon-name="utility:refresh" onclick={loadExceptions} class="slds-m-right_small"></lightning-button-icon>
+
+                            <lightning-button label="New" variant="brand" icon-name="utility:add" onclick={handleNew}></lightning-button>
+
+                        </div>
+
+                    </div>
+
+                    <lightning-datatable key-field="Id" data={exceptions} columns={columns} onrowaction={handleRowAction}> </lightning-datatable>
+
+                </div>
+
+            </lightning-card>
+
+        </template>
+        
+
+        <!-- ================= STEP 1 ================= -->
+        <template if:true={stepOne}>
+
+            <div class="center-card">
+
+                <div class="card-header">
+                    <lightning-icon icon-name="utility:search" size="small"></lightning-icon>
+                    <div>
+                        <div class="card-title">Find Shipping Note</div>
+                        <div class="card-subtitle">
+                            Search by Shipping Note Number to create or edit an exception
+                        </div>
+                    </div>
+                </div>
+
+                <c-custom-s-n-n-search-component onlookupupdate={handleShipmentLookupUpdate} label="Shipping Note Number" s-object-api-name="Shipment__c"> </c-custom-s-n-n-search-component>
+
+                <div class="button-row">
+                    <lightning-button label="Back" variant="brand" onclick={handleBack}></lightning-button>
+                    <lightning-button label="Next →" variant="brand" onclick={handleNext} disabled={isNextDisabled}></lightning-button>
+                </div>
+
+            </div>
+        </template>
+
+        <!-- ================= STEP 2 ================= -->
+        <template if:true={stepTwo}>
+
+            <lightning-card title="Shipment Exception Details">
+
+                <div class="slds-p-around_medium">
+
+                    <!-- Shipment Chips -->
+                    <div class="shipment-chips">
+                        <div class="section">
+
+                            <div class="section-title">
+                                <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+                                Shipment Information
+                            </div>
+
+                            <div class="info-grid">
+
+                                <div class="info-box">
+                                    <label>SHIPMENT</label>
+                                    <div>{shipment.Shipping_Note_Number__c}</div>
+                                </div>
+
+                                <div class="info-box">
+                                    <label>SHIPMENT NAME</label>
+                                    <div>{shipment.Name}</div>
+                                </div>
+
+                                <div class="info-box">
+                                    <label>CUSTOMER</label>
+                                    <div>{shipment.Customer__r.Name}</div>
+                                </div>
+
+                                <div class="info-box">
+                                    <label>SHIPMENT DATE</label>
+                                    <div>{shipment.Shipment_Date__c}</div>
+                                </div>
+
+                                <div class="info-box">
+                                    <label>ORIGIN ADDRESS</label>
+                                    <div>{shipment.Origin_Address_Name__r.Name}</div>
+                                </div>
+
+                                <div class="info-box">
+                                    <label>DESTINATION ADDRESS</label>
+                                    <div>{shipment.Destination_Address_Name__r.Name}</div>
+                                </div>
+
+                                <div class="info-box">
+                                    <label>SHIPPER</label>
+                                    <div>{shipment.Shipper_Name_TMS__r.Name}</div>
+                                </div>
+
+                                <div class="info-box">
+                                    <label>CONSIGNEE</label>
+                                    <div>{shipment.Consignee_Name_TMS__r.Name}</div>
+                                </div>
+
+                                <div class="info-box">
+                                    <label>BVC PRODUCT</label>
+                                    <div>{shipment.Product_Description__c}</div>
+                                </div>
+
+                                <div class="info-box">
+                                    <label>BVC SERVICE</label>
+                                    <div>{shipment.Customer_Product_Category__c}</div>
+                                </div>
+
+                                <div class="info-box">
+                                    <label>CARGO TYPE</label>
+                                    <div>{shipment.Cargo_Type__c}</div>
+                                </div>
+
+                                <div class="info-box">
+                                    <label>SECURE BAGS</label>
+                                    <div>{shipment.Number_of_Secure_Bags__c}</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detection Section -->
+                    <div class="section-card">
+
+                        <div class="section-header">
+                            <lightning-icon icon-name="utility:warning" size="x-small"></lightning-icon>
+                            <span>Exception Details</span>
+                        </div>
+
+                        <!-- STATUS BAR -->
+                        <div class="field wide">
+
+                            <label>EXCEPTION STATUS</label>
+                                
+                            <div class="status-bar">
+                                <template for:each={statusSteps} for:item="step">
+                                    <div key={step.label} class={step.className} data-status={step.label} onclick={handleStatusClick}>
+                                        {step.label}
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <br/>
+
+                        <!-- FORM GRID -->
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label>RAISED BY CHANNEL *</label>
+                                <lightning-combobox value={raisedChannel} options={channelOptions} onchange={handleChannelChange} disabled={isClosed}>
+                                </lightning-combobox>
+                            </div>
+
+
+                            <div class="field">
+                                <label>RAISED BY  *</label>
+                                <lightning-combobox value={raisedByChannel} options={raisedByOptions} onchange={handleRaisedByChange} disabled={isClosed}>
+                                </lightning-combobox>
+                            </div>
+
+                            <div class="field">
+                                <label>DETECTED STAGE *</label>
+                                <lightning-combobox value={detectedStage} options={stageOptions} onchange={handleDetectedStageChange} disabled={isClosed}></lightning-combobox>
+                            </div>
+
+                            <div class="field">
+                                <label>DETECTED LOCATION</label>
+                                <lightning-input value={detectedLocation} onchange={handleDetectedLocationChange} disabled={isClosed}></lightning-input>
+                            </div>
+
+                            <div class="field">
+                                <label>OBSERVATION TIME *</label>
+                                <lightning-input type="datetime" value={observationTime} onchange={handleObservationTimeChange} disabled={isClosed}></lightning-input>
+                            </div>
+
+                            <div class="field wide">
+                                <label>CUSTOMER VISIBLE REMARKS *</label>
+                                <lightning-textarea value={customerRemarks} onchange={handleCustomerRemarksChange} disabled={isClosed}></lightning-textarea>
+                            </div>
+
+                            <div class="field">
+                                <label>INTERNAL REMARKS</label>
+                                <lightning-textarea value={internalRemarks} onchange={handleInternalRemarksChange} disabled={isClosed}></lightning-textarea>
+                            </div>
+
+
+                            <template if:true={showRecoveredReason}>
+                                <div class="field">
+                                    <label>RECOVERED REASON *</label>
+                                    <lightning-combobox value={recoveredReason} options={recoveredOptions} onchange={handleRecoveredReasonChange} disabled={isClosed}></lightning-combobox>
+                                </div>
+                            </template>
+
+
+
+                        </div>
+
+                    </div>
+
+                    <!-- ================= BAGS ================= -->
+                    
+                    <div class="section-card">
+
+                        <div class="section-header">
+                            <lightning-icon icon-name="utility:package" size="x-small"></lightning-icon>
+                            <span>BAG ISSUE DETAILS</span>
+                        </div>
+
+                        <div class="slds-p-around_medium">
+
+                            <div class="section-title">
+                                <lightning-icon icon-name="utility:archive" size="x-small"></lightning-icon>
+                                <span>Bag Details ({bags.length} bags)</span>
+                            </div>
+                            <table class="bag-table">
+                                <thead>
+                                    <tr>
+                                        <th>BAG ID</th>
+                                        <th>EXPECTED SEAL</th>
+                                        <th>ACTUAL SEAL</th>
+                                        <th>TYPE</th>
+                                        <th>PHOTOS</th>
+                                        <th>REMARKS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={bags} for:item="bag">
+                                        <tr key={bag.Id}>
+                                            <td>{bag.bagName}</td>
+                                            <td>{bag.expectedSeal}</td>
+                                            <td>
+                                                <lightning-input value={bag.actualSeal} data-id={bag.Id} onchange={handleSealChange} disabled={isClosed}></lightning-input>
+                                            </td>
+                                            <td>
+                                                <lightning-combobox value={bag.issueType} options={issueOptions} data-id={bag.Id} onchange={handleIssueChange} disabled={isClosed}></lightning-combobox>
+                                            </td>
+                                            
+                                            <td>
+                                                <div class="photo-btn-wrapper">
+                                                    <lightning-button label="Add Photo" variant="brand-outline" icon-name="utility:upload" data-bag={bag.bagName} onclick={openFileSelector} disabled={bag.isDisabled}></lightning-button>
+                                                    <input type="file" class="hidden-file-input" name={bag.bagName} accept={acceptedFormats} onchange={uploadSecureBagPhoto}/>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <lightning-input value={bag.remarks} data-id={bag.Id} onchange={handleBagRemarks} disabled={isClosed}></lightning-input>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Buttons -->
+                    <div class="footer-actions">
+
+                        <lightning-button label="Cancel" variant="neutral" onclick={handleBack}></lightning-button>
+
+                        <lightning-button label="Submit Exception" variant="brand" icon-name="utility:save" icon-position="left" onclick={handleSubmit} disabled={isClosed}></lightning-button>
+
+                    </div>
+                </div>
+
+            </lightning-card>
+
+        </template>
+
+    </div>
+
+</template>

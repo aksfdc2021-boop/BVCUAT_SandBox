@@ -1,0 +1,751 @@
+<!--- *
+ * Developer: Sangale govind
+ * Created On: 13/05/2025
+ * ---------------------------------------------------------------------------------------------------------------------------
+ * Version : Modified By     |  Modified date  |  Modified Details
+ -----------------------------------------------------------------------------------------------------------------------------
+ *  1.0    : Sangale govind  | 13/05/2025      |  VF page for BVC Brinks Agreement Creation
+ *  1.1    : Sangale govind  | 14/05/2025      |  added signature tags and alignment on each page
+ 
+ ----------------------------------------------------------------------------------------------------------------------------
+ * Description:  BVC Brinks Agreement
+ */  --->
+
+<apex:page renderAs="pdf" cache="false" Controller="BVC_BrinksAgreementController" showHeader="false" sidebar="false"
+           standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false" docType="html-5.0">
+ 
+ <html>
+   
+    <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Order Form</title>
+    <style type="text/css" media="print">
+        @page {
+                size: horizontal;              
+                margin-top:0.2px;
+               margin-bottom: 0.5cm;
+              
+                } 
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            
+            padding: 1px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2A3875;
+            color: white;
+            font-size: 13px;
+        }
+
+        td {
+            font-size: 13px;
+        }
+
+        .page-break {
+        page-break-before: always;
+    }
+        
+        .logo {
+            text-align:Center;
+            margin: 5px auto 0 auto; /* 5px top, center horizontally */
+        }
+        
+    </style>
+</head>
+    
+    <body>
+        <apex:variable value="{!brinksBulkList[0]}" var="BrinksRecord" />
+        <div style="text-align:Center;">
+               <apex:image value="{!$Resource.BVCBrinks}" alt="MEMBER" width="350" height="120px" />
+            
+        </div><br/>
+             <table style="width: 100%; border-collapse: collapse; margin-top: 0px; padding-top: 0px;">
+    <thead>
+      <tr>
+        <td style="text-align:Center;">
+           <b>BRINKS GLOBAL SERVICES INTERNATIONAL VALUABLES TRANSPORT CONTRACT</b>
+          </td>
+        </tr><br/>
+        
+        <tr>
+            <td style="text-align:Left;">
+                <b>This Global Services International Valuables Transport Contract</b> (“Agreement”) is entered on this <b>1st  day of April  2025.</b>
+            </td> 
+        </tr><br/>
+         <tr>   
+            <td style="text-align:Left;">
+                <b>Between</b>
+
+             </td><br/>
+      </tr>
+         <tr>   
+            <td style="text-align:Left;">
+                <b>BVC Brink’s Diamond &amp; Jewellery Services LLP,</b> having its registered office at <b>{!BrinksRecord.BVC_Brink_s_Office_Address__c},GST No #{!BrinksRecord.BVC_s_GSTIN_no__c}</b> herein for the sake of brevity will be referred as (“Brink’s”) which expression shall, unless excluded by or repugnant to the context or meaning thereof, be deemed to include its successors and permitted assigns, of the One Part.
+
+            </td><br/>
+      </tr>
+         <tr>   
+            <td style="text-align:Left;">
+                <b>And</b>
+
+             </td><br/>
+        </tr>
+           <tr>   
+            <td style="text-align:Left;"> 
+                <b>M/s.{!BrinksRecord.Customer_Name__r.name},</b> a company incorporated under the provisions of the Companies Act 1956/2013, having its registered office at <b>{!BrinksRecord.Customer_Address__c}</b>,<b>GST NO #{!BrinksRecord.Customer_GST_No__c}</b>,<b>IEC NO.{!BrinksRecord.Customer_IEC_No__c}</b> herein for the sake of brevity will be referred as (<b>“Customer/ You"</b>) which expression shall, unless excluded by or repugnant to the context or meaning thereof, be deemed to include its successors and permitted assigns, of the<b> Other Part.</b>
+             </td><br/>
+      </tr>
+        <tr>   
+            <td style="text-align:Left;">
+                Brink’s and Customer/You jointly referred to as “Parties” and individually referred to a “Party”.
+
+             </td><br/>
+      </tr>
+        <tr>   
+            <td style="text-align:Left;">
+                <b>I.DEFINITIONS</b>
+             </td>
+        </tr><br/>
+        <tr>   
+            <td style="text-align:Left;">
+                <b>The meanings of capitalized words used in this Contract are a part of this Contract. They are as follows:</b>
+             </td>
+        </tr><br/>     
+        <tr>       
+           <td style="text-align:left;">
+                1."Brink's" means the Brink's Global Services affiliated company indicated on the signature line of this Contract. Brink's is a private, contract carrier and not a common carrier or a bailee under this Contract. Brink's is not an air carrier or an indirect air carrier for purposes of the Convention.<br/>
+                2."Brink's Liability" means the responsibility assumed by Brink's under the terms of the Contract during the course of providing Service as further defined by the terms and limitations of the Contract and the specific Service designated in the Contract for the specific Shipment.<br/>
+                3."Contract" means the agreement set forth in this document and any other documents provided by Brink's or its agents that refer specifically to this Contract or are issued pursuant to this Contract such as, for example, air waybills, collection notices, receipts, riders, etc., all of which are a part of the agreement between You and Brink's.<br/> 
+                4."Consignment" means one or more sealed or locked container(s) of Property that is part of a Shipment, collected or received by Brink's at the same time at a single location, that are to be delivered to a single Destination.<br/>
+                5."Convention" means an international treaty which applies to the international transport of cargo and in most cases limiting the liability of the carrier of such cargo.<br/>
+               6."Destination" and "Consignee" means the recipient or receiving location designated by You as the completion point of the Service that Brink's is providing to You as described in this Contract.<br/> 
+               7."Door" means the premises designated by You for pick-up and/or delivery.<br/>
+                8."Property" means the commodity or commodities said by You in this Contract to be contained in any Shipment.<br/>
+                 9."Service" means one of the following Services offered by Brink's by air, land or sea, as specified by You in the Contract for the Consignment: (a) Door-to-Door (DD); (b) Door-to-Aircraft Side / Airport Vault at Destination Airport (DA); (c) Air Freight Forwarding Service (AF); (d) Hand Carried by Brink's (HC); (e) Additional Service as specified in riders to this Contract.<br/>
+            </td>
+        </tr><br/>
+            <tr>
+           <td colspan="3" style="text-align:Left;font-size:9px">
+               <b>M/s. BVC Brinks Diamond &amp; Jewellery Service LLP</b>
+            </td>
+            <td colspan="3" style="text-align:center;font-size:9px" >
+                <b>M/s. {!BrinksRecord.Customer_Name__r.name}</b>
+            </td>
+        </tr><br/><br/><br/>
+        <tr>
+           <td colspan="3" style="text-align:Left">
+              Signature  ------------------------------------
+            </td>
+            <td colspan="3" style="text-align:Left" >
+                &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;Signature  ------------------------------------
+            </td>
+        </tr><br/>
+        <tr>
+           <td style="text-align:Center;font-size:8px">
+               BVC DIAMOND AND JEWELLERY SERVICE LLP.<br/>
+            B Wing, The Capital Tower,  Behind ICICI Bank, Bandra Kurla complex, Mumbai 400 051.<br/>                                
+            Tel : 0091- 22 – 6604 8080  . Email : info@bvcbrinks.com  website : www.bvcbrinks.com                                     
+
+            </td>
+        </tr>
+         <div class="page-break"></div> 
+                
+              <apex:image value="{!$Resource.BVCBrinks}" alt="MEMBER" width="350" height="150px" style="display: block; margin: 0 auto;"/> 
+        <tr>
+           <td style="text-align:left;">
+           
+              
+                10."Shipment" means one or more sealed or locked container(s) of Property, collected or received by Brink's in one place at any one time, with one or more designated Destinations or Consignees. A Shipment with a single Destination has the same meaning as a Consignment. A Shipment with multiple Destinations will include multiple Consignments.<br/>
+               11."You", "Your" and "Yourself" means the sender, its employees and agents.
+
+          </td>
+            
+        </tr><br/>
+        <tr>
+          <td style="text-align:Left;">
+            <b>II. CUSTOMER REPRESENTATIONS AND WARRANTIES; INDEMNIFICATION OF Brink's.</b>
+          </td>
+        </tr><br/>
+        
+         <tr>
+          <td style="text-align:justify;">
+           By signing this Contract and designating a Service for each Shipment tendered to Brink's, You agree to all of the terms of this Contract on behalf of Yourself and any third party with an interest in the Shipment. You further represent, warrant and/or undertake, as the case may be, to the following: (a) You are either the beneficial owner or authorized agent of the beneficial owner of the Property being shipped; (b) You are authorized to designate a Service and accept the terms of this Contract on behalf of Yourself and on behalf of all other persons or entities, who or which may have or may acquire an interest in the Property, and to bind each of You to the terms of this Contract; (c) You have properly and accurately described the Property in the Shipment and declared its actual monetary value both for customs purposes ("Customs Value") and for carriage purposes ("Declared Value"); (d) The Shipment is properly marked, addressed or otherwise identified and packed, in a manner appropriate to the Property shipped to ensure safe transportation during ordinary handling in transit; (e) You agree to be bound by the accuracy of all descriptions, valuations and other particulars furnished to Brink's for customs, consular and other purposes; (f) UNLESS OTHERWISE SPECIFICALLY AGREED IN WRITING, YOU WILL NOT TENDER TO Brink's ANY SHIPMENT WITH AN ACTUAL VALUE IN EXCESS OF FIFTY MILLION DOLLARS ($50,000,000), OR ANY SHIPMENT IN EXCESS OF THE DECLARED VALUE; (g) You understand that providing a Declared Value significantly below the actual value of the Shipment, without the written consent of Brink's, constitutes fraud against Brink's and may constitute insurance fraud; (h) You will not cause and are not causing Brink's to transport or handle Property prohibited by the laws or regulations of any country to be transported from, to, or through, including stopping places; (i) You have secured all necessary permits, franchises, licenses or other authorizations required to lawfully effect the transport, export and import of the Property, whether transported internationally or domestically; (j) The Property is not noxious, dangerous, hazardous, inflammable, explosive or otherwise likely to cause damage unless You notify Brink's otherwise, You package the Property in accordance with applicable laws and regulations, Brink's specifically agrees to accept the Property and You agree to pay any additional charges required by Brink's; and (k) You are responsible for and warrant Your compliance with all applicable rules and regulations, including, but not limited to, customs laws, import, export and re-export laws and government regulations of any country to, from, or through which Your Shipment may be carried. You agree to indemnify, hold harmless and defend Brink's from and against any and all damages, loss, expenses (including attorneys fees), liability or claims, made at any time, or presented in any manner by any person or entity with respect to the breach of any term(s) of the foregoing representations, warranties and undertakings.
+          </td>
+        </tr><br/>
+        
+        <tr>
+          <td style="text-align:justify;">
+             <b>III. CUSTOMER RESPONSIBILITY FOR PACKAGING; COMPLIANCE WITH LAWS; CUSTOMS.</b> 
+            </td>
+        </tr><br/>
+        <tr>
+           <td style="text-align:justify;">
+              <b>A. Responsibility for Packaging</b> You are solely responsible for packaging the Property properly in accordance with industry standards for the type of Property being transported so that the Property is not susceptible to damage during transit. Proper packaging means, at a minimum, (a) packing the Property so that it is firmly contained and adequately cushioned within the container, (b) no items other than the Property and packaging material are in the same container, (c) the Property is easily repackaged requiring no expertise by any third party inspectors or handlers, and (d) the container is hard-sided, as a result of which (e) the packaging will adequately protect the Property from damage due to rough handling by multiple third parties and will easily allow for repackaging by inspectors requiring no expertise. If the Property is diamonds, or precious or semi-precious stones, each diamond or stone must be either individually wrapped or otherwise packaged within the container so that no diamond or stone can come in contact with other diamonds or stones in the same container. You agree to provide advance written notice of any fragile Property included in a Shipment which requires special handling, package fragile Property in a container that contains no other Property and pay additional charges relating to such fragile Property. You also agree to provide advance written notice of items, such as, but not limited to, scales, printers, stationery, or computer laptops included in a Shipment and pay additional charges relating to such items. Such items shall not be included in a container that contains Property.     
+            </td>
+        </tr><br/>
+        <tr>
+           <td colspan="3" style="text-align:Left;font-size:9px">
+               <b>M/s. BVC Brinks Diamond &amp; Jewellery Service LLP</b>
+            </td>
+            <td colspan="3" style="text-align:center;font-size:9px" >
+                <b>M/s. {!BrinksRecord.Customer_Name__r.name} </b>
+            </td>
+        </tr><br/><br/><br/>
+        <tr>
+           <td colspan="3" style="text-align:Left">
+              Signature  ------------------------------------
+            </td>
+            <td colspan="3" style="text-align:Left" >
+                &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;Signature  ------------------------------------
+            </td>
+        </tr><br/>
+         <tr>
+           <td style="text-align:Center;font-size:8px">
+               BVC DIAMOND AND JEWELLERY SERVICE LLP.<br/>
+            B Wing, The Capital Tower,  Behind ICICI Bank, Bandra Kurla complex, Mumbai 400 051.<br/>                                
+            Tel : 0091- 22 – 6604 8080  . Email : info@bvcbrinks.com  website : www.bvcbrinks.com                                     
+
+            </td>
+        </tr>
+         <div class="page-break"></div> 
+                
+         <apex:image value="{!$Resource.BVCBrinks}" alt="MEMBER" width="350" height="150px" style="display: block; margin: 0 auto;"/>
+        <tr>
+           <td style="text-align:justify;">
+             You are also solely responsible for assuring that each container that comprises a Shipment is distinctively and securely sealed in a manner that cannot be opened without leaving visible external evidence of tampering to the container, and is clearly marked, addressed or otherwise identified to show its Consignee or Destination or to provide a reference to such information.You agree that Brink's may, in its discretion, place Your Consignments in a security pouch or container and seal such pouch on Your behalf.     
+            </td>
+        </tr>
+         <tr>
+           <td style="text-align:justify;">
+           <b>B. Compliance with Laws.</b> Unless You specify a customs broker in writing, you hereby appoint Brink's as Your agent solely for performance of customs clearance and certify Brink's as the Consignee for the purpose of designating a customs broker to perform customs clearance. You agree to furnish such information and complete such documents as are necessary to comply with applicable laws, rules and regulations. Brink's assumes no liability to You or any other person for any loss or expense due to Your failure to comply with this provision.
+           </td>
+       </tr><br/>
+        <tr>
+          <td style="text-align:justify;">
+            <b>C. Customs.</b> You authorize Brink's to act as Your forwarding agent for export control and customs purposes. You hereby certify 
+             
+              that all statements and information contained in this Contract relating to exportation are true and correct. Furthermore, you understand that civil and criminal penalties, including forfeiture and sale, may be imposed for making false or fraudulent statements or for the violation of certain applicable laws.
+         </td>
+        </tr><br/>
+        <tr>
+           <td style="text-align:justify;">
+            <b>IV. AGREEMENT TO TERMS / CONVENTIONS, ETC.</b>
+            </td>
+        </tr><br/>
+       <tr>
+        <td style="text-align:justify;">
+          <b>A. Agreement to Terms.</b> You understand and agree that Brink's has undertaken to provide the Service You have designated based upon the foregoing representations, warranties and undertakings made by You.
+         </td>
+        </tr>
+        <tr>
+           <td style="text-align:justify;">
+            <b>Conventions, Etc.</b> If carriage by Brink's involves international transport of Your Shipment, then You agree that in the event that You failed to provide Brink's with a Declared Value, then the terms of a Convention may be applicable to Your Shipment. Brink's reserves the right to route the Shipment in any way that Brink's deems appropriate. Brink's reserves the right to route the Shipment to include stopping places but Brink's does not and will not agree to stopping places at the time when You tender the Shipment. Should the Shipment pass among or through the United States of America, You agree that none of the provisions of the Carmack Amendment (a U.S. law relating to motor carriers transporting freight between States of the United States as well as the U.S. overland portion of international moves) apply to any obligation of Brink's under this Contract and that this Contract governs the rights and responsibilities of You and of Brink's. Shipments passing through other countries by carriers other than air may be subject to similar local laws, to which, if permitted, Brink's reserves the right to limit applicability.
+            </td>
+        </tr><br/>
+        <tr>
+           <td style="text-align:justify;">
+            <b>V. USE OF SUBCONTRACTORS.</b>
+            </td>
+        </tr>
+        <tr>
+             <td style="text-align:justify;">
+             You understand and agree that Brink's may, in its absolute discretion, choose to perform the Service or any part of it itself, by its own employees or agents or by independent subcontractors. Brink's obligations to You are not affected by that choice and Your rights and obligations remain as stated in this Contract. Every Brink's employee, agent or independent subcontractor performing services relating to Your Shipment is entitled to the benefit of every limitation and defense to which Brink's is entitled under this Contract.
+            </td>
+        </tr><br/>
+        <tr>
+           <td style="text-align:justify;">
+            <b>VI. RESPONSIBILITY FOR PAYMENT; GRANTING OF LIEN.</b>
+            </td>
+        </tr>
+        <tr>
+          <td style="text-align:justify;">
+            You agree to pay when due all charges agreed between You and Brink's or otherwise imposed on or incurred by Brink's related to the Service, including charges for storage prior to disposition, transportation charges, duties, customs assessments, governmental penalties and fines, taxes and other costs and any legal fees and legal costs incurred by Brink's in collecting payment from You or relating to Your Shipment. Brink's reserves the right to pursue payment of any charges due under this Contract from the Consignee or any person with an interest in the Shipment, including legal fees and costs of collection incurred by Brink's in securing payment of these charges. However, even if you give to Brink's different payment instructions, You will always be primarily responsible for all shipping and delivery costs, as well as any cost we incur in either returning Your Shipment to You or storing it pending disposition. To the extent permitted by law, You grant to Brink's a lien on the Shipment for sums due at any time from You to Brink's and all rights incident to such lien enabling Brink's to recover such sums due. Brink's shall be entitled to retain possession of the Shipment and suspend its further transit without incurring liability until all sums owing to Brink's have been paid. In the event any invoices remain outstanding for more than six (6) months, or a Shipment is unable to be delivered due to no fault of Brink's and remains in Brink's possession for   
+          </td>
+        </tr><br/>
+          <tr>
+           <td colspan="3" style="text-align:Left;font-size:9px">
+               <b>M/s. BVC Brinks Diamond &amp; Jewellery Service LLP</b>
+            </td>
+            <td colspan="3" style="text-align:center;font-size:9px" >
+                <b>M/s. {!BrinksRecord.Customer_Name__r.name} </b>
+            </td>
+        </tr><br/><br/><br/>
+        <tr>
+           <td colspan="3" style="text-align:Left">
+              Signature  ------------------------------------
+            </td>
+            <td colspan="3" style="text-align:Left" >
+                &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;Signature  ------------------------------------
+            </td>
+        </tr><br/>
+         <tr>
+           <td style="text-align:Center;font-size:8px">
+               BVC DIAMOND AND JEWELLERY SERVICE LLP.<br/>
+            B Wing, The Capital Tower,  Behind ICICI Bank, Bandra Kurla complex, Mumbai 400 051.<br/>                                
+            Tel : 0091- 22 – 6604 8080  . Email : info@bvcbrinks.com  website : www.bvcbrinks.com                                     
+
+            </td>
+        </tr>
+         <div class="page-break"></div> 
+                
+         <apex:image value="{!$Resource.BVCBrinks}" alt="MEMBER" width="350" height="150px" style="display: block; margin: 0 auto;"/>
+        <tr>
+           <td style="text-align:justify;">
+            more than six (6) months without a separate written storage agreement, you grant Brink's the right to open and inspect the Shipment, sell the contents, offset the proceeds by the amount of all unpaid charges including storage, and remit to You the balance. Your failure to pay charges due under this Contract shall be a material breach by You of this Contract.
+
+            </td>
+        </tr>
+        <tr>
+           <td style="text-align:justify;">
+            <b>VII. RIGHT TO INSPECT; RIGHT TO REFUSE.</b>
+            </td>
+        </tr>
+        <tr>
+           <td style="text-align:justify;">
+               Shipments may be subject to security controls by air carriers and government entities, and Brink's will submit to all required security controls. On behalf of You, Your Consignee, and all others with an interest in the Shipment, You consent to a search and/or screening of any Shipment if and as required by any air carrier or government entity. You understand and agree that Brink's may be required to maintain copies of shipping documents in accordance with applicable laws. Brink's reserves the right to refuse a Shipment if that Shipment is likely to cause delay or damage to other shipments, equipment or personnel or if the Shipment is prohibited by law, or if the Shipment would violate any terms of this Contract.
+            </td>
+        </tr><br/>
+        <tr>
+           <td style="text-align:justify;">
+            <b>IX. Brink's RESPONSIBILITY FOR LOSS.</b>
+            </td>
+        </tr>
+        <tr>
+          <td style="text-align:justify;">
+            Brink's responsibility for loss of Property is dependent upon the Service You designate for each Shipment. By Your signature on this Contract, You agree that the period during which Brink's is responsible for the Property based on the Service You have chosen for Your Shipment is as follows:
+          </td>
+        </tr>
+       
+         <tr>
+           <td style="text-align:justify;">
+            <b>A. Door to Door (DD).</b> Brink's responsibility for a Shipment begins when Brink's or its authorized agent or independent subcontractor physically takes possession of the Shipment, signs the Contract, and gives You a copy. Brink's responsibility ends when Brink's or its authorized agent or independent subcontractor delivers the Shipment to the Consignee at Destination or to a person at the Destination that regularly receives packages for companies or individuals located at the Destination (such a person would include, but not be limited to, a concierge, doorman, receptionist, front desk clerk, security guard, residential occupant or other functionary at the Destination), except that if requirements of a country mandate that Brink's deliver the Shipment to a location designated by such country (such as, but not limited to, a customs facility or diamond office) prior to delivery of the Shipment to the Destination, and if final delivery to the Destination is made by a party other than Brink's or its authorized agent or independent subcontractor as per the instructions of the Consignee, then Brink's responsibility ends when Brink's or its authorized agent or independent subcontractor delivers the Shipment to such mandated location.
+            </td>
+        </tr><br/>
+        <tr>
+            <td style="text-align:justify;">
+           <b>B. Door to Aircraft Side / Airport Vault at Destination Airport (DA).</b> Brink's responsibility for a Shipment begins when Brink's or its authorized agent or independent subcontractor physically takes possession of the Shipment, signs the Contract, and gives You a copy. When an airport vault at the destination is the Destination, Brink's responsibility ends when Brink's or its authorized agent or independent subcontractor delivers the Shipment to the airport vault at Destination. Otherwise, Brink's responsibility ends when Brink's or its authorized agent or independent subcontractor delivers the Shipment to the Consignee or the Consignees representative at the airport of Destination.
+            </td>
+        </tr><br/>
+        <tr>
+           <td style="text-align:justify;">
+            <b>C. Air Freight Forwarding Service (AF).</b> Brink's is acting on Your behalf solely as Your forwarding agent and is establishing a direct contractual relationship between You and the air carrier for the carriage by air of Your Property. Brink's accepts no responsibility whatsoever during the air portion of the Shipment. Air Freight Forwarding Service also includes the ground transport of a Shipment of Your Property to or from a designated airline at the airport. Brink's responsibility for ground transport begins when Brink's or its authorized agent or independent subcontractor physically takes possession of the Shipment, signs the Contract, and gives You a copy. Brink's responsibility for ground transport ends when Brink's or its authorized agent or independent subcontractor delivers the Shipment to the designated airlines acceptance point at the airport of departure, or delivers the Shipment to the Consignee, as the case may be.
+            </td>
+        </tr><br/>
+         <tr>
+           <td style="text-align:justify;">
+            <b>D. Hand Carried by Brink's (HC).</b> Brink's responsibility for a Shipment begins when Brink's or its authorized agent or independent subcontractor physically takes possession of the Shipment, signs the Contract, and gives You a copy. Brink's responsibility ends when Brink's or its authorized agent or independent subcontractor delivers the Shipment to the Consignee or the Consignees representative at Destination.
+            </td>
+        </tr><br/>
+         <tr>
+           <td colspan="3" style="text-align:Left;font-size:9px">
+               <b>M/s. BVC Brinks Diamond &amp; Jewellery Service LLP</b>
+            </td>
+            <td colspan="3" style="text-align:center;font-size:9px" >
+                <b>M/s. {!BrinksRecord.Customer_Name__r.name} </b>
+            </td>
+        </tr><br/><br/><br/>
+        <tr>
+           <td colspan="3" style="text-align:Left">
+              Signature  ------------------------------------
+            </td>
+            <td colspan="3" style="text-align:Left" >
+                &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;Signature  ------------------------------------
+            </td>
+        </tr><br/>
+         <tr>
+           <td style="text-align:Center;font-size:8px">
+               BVC DIAMOND AND JEWELLERY SERVICE LLP.<br/>
+            B Wing, The Capital Tower,  Behind ICICI Bank, Bandra Kurla complex, Mumbai 400 051.<br/>                                
+            Tel : 0091- 22 – 6604 8080  . Email : info@bvcbrinks.com  website : www.bvcbrinks.com                                     
+
+            </td>
+        </tr>
+          <div class="page-break"></div> 
+                
+         <apex:image value="{!$Resource.BVCBrinks}" alt="MEMBER" width="350" height="150px" style="display: block; margin: 0 auto;"/>
+
+        <tr>
+           <td style="text-align:justify">
+          <b>  E. Additional Services.</b> Brink's responsibility for services not described above, any waiver by You of Brink's Liability or any change to the terms of the Contract must be set forth in writing in a rider to the Contract. Purely ground services will be provided by a local Brink's affiliate under a separate agreement.
+           </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:justify">
+            <b>F. Electronic Signatures.</b>  Any reference herein to signatures shall include any electronic signature not prohibited by applicable law, including digital signatures, and shall apply to all documents which form part of the Contract, including but not limited to acceptance of the terms and conditions of this agreement and any related acknowledgement of collection or delivery of a Shipment. You agree that to the extent not prohibited by applicable law, any electronic signature by You shall be deemed equivalent to Your written signature
+          </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:justify">
+            <b>X. DECLARED VALUES; Brink's LIABILITY; LIMITATIONS ON Brink's LIABILITY. </b>    
+         </td>
+        </tr>
+        <tr>
+           <td style="text-align:justify">
+            Where a Convention applies, the liability of Brink's shall be governed by and limited according to the applicable rules. In all other circumstances, the following provisions shall apply.
+          </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:justify">
+            <b>A. Declared Values.</b> Prior to or at the time that You tender a Shipment to Brink's, you shall provide Brink's the Customs Value of Your Shipment(s). You shall also provide Brink's the Declared Value for Your Shipment(s) including each Consignment(s) and each container in Your Consignment(s), which shall be equal to or exceed the Customs Value.
+          </td>
+        </tr><br/>
+        <tr>
+          <td  style="text-align:justify">
+            <b>B. Liability.</b>  In the event that any of the Property included in the Shipment is lost during the period in which Brink's is responsible, Brink's will pay to You the actual monetary value of the Property, which is lost, up to the Declared Value. In the event that any of the Property included in the Shipment is damaged during the period in which Brink's is responsible, Brink's will pay You the lesser of the cost to repair the Property or the reduction in actual monetary value caused by the damage. Payment shall be contingent upon Your cooperation with any investigation into the loss and execution of all documentation reasonably requested by Brink's. Any loss or damage payment is further subject to the terms and limitations contained in this Contract and any Rider(s) to this Contract. Under no circumstance will Brink's Liability for loss of or damage to Property exceed the lesser of the Declared Value or the actual monetary value of the Property as of the date of loss.
+          </td>
+        </tr><br/>
+        <tr>
+             <td style="text-align:Left">
+                 1. In the event of the loss of only part of a Consignment, if no per container value was declared, Brink's shall only be responsible for the average value per container in the Consignment based on the Declared Value for the entire Consignment. Example: Consignment has a Declared Value of $100,000; Consignment consists of five containers; No per container amount is declared; and one container is lost. In this example, Brink's Liability to You shall not exceed $20,000 ($100,000 Ã· 5 = $20,000) even if the actual value of the lost container exceeds $20,000.<br/>
+
+                2. If You fail to specify a Declared Value for a Shipment or provide a Declared Value significantly below the actual value of the Shipment, without the written consent of Brink's, you expressly waive all claims against Brink's for that Shipment beyond the following limits: the lesser of (a) the total of all charges payable by You to Brink's under this Contract or (b) U.S. $500.<br/>
+                
+                3. If Your Shipment contains securities, traveler’s checks, holograms, magnetic strips, credit card stock, data media, computer components or similar items, Brink's is only responsible for replacement cost without regard to information contained on such items, unless the parties have otherwise agreed in writing to have special terms in connection with such items as set forth in any Rider(s) to this Contract.<br/>
+                
+                4. Notwithstanding any declaration of value, should You fail to provide advance written notice of fragile Property, or not package such fragile Property as required by this Contract, or pay applicable additional handling charges, Brink's shall have no liability for damage to such fragile Property. Brink's shall have the right to determine, in its sole discretion, whether to transport any fragile Property.<br/>
+                
+                5. In the event of loss or damage that results in payment by Brink's and acceptance by You of an amount less than the actual monetary value of the Property, you hereby release and waive any and all claims and disputes against Brink's on your behalf and on behalf of any and all successors and assigns, in excess of the amount paid by Brink's as set forth hereunder.
+
+            </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:justify">
+           <b>C. Limitations on Liability.</b>  In all circumstances, Brink's Liability is subject to the following limitations, to which You agree: 
+          </td>
+        </tr><br/>
+                 <tr>
+           <td colspan="3" style="text-align:Left;font-size:9px">
+               <b>M/s. BVC Brinks Diamond &amp; Jewellery Service LLP</b>
+            </td>
+            <td colspan="3" style="text-align:center;font-size:9px" >
+                <b>M/s. {!BrinksRecord.Customer_Name__r.name} </b>
+            </td>
+        </tr><br/><br/><br/>
+        <tr>
+           <td colspan="3" style="text-align:Left">
+              Signature  ------------------------------------
+            </td>
+            <td colspan="3" style="text-align:Left" >
+                &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;Signature  ------------------------------------
+            </td>
+        </tr><br/>
+         <tr>
+           <td style="text-align:Center;font-size:8px">
+               BVC DIAMOND AND JEWELLERY SERVICE LLP.<br/>
+            B Wing, The Capital Tower,  Behind ICICI Bank, Bandra Kurla complex, Mumbai 400 051.<br/>                                
+            Tel : 0091- 22 – 6604 8080  . Email : info@bvcbrinks.com  website : www.bvcbrinks.com                                     
+
+            </td>
+        </tr>
+         <div class="page-break"></div> 
+                
+         <apex:image value="{!$Resource.BVCBrinks}" alt="MEMBER" width="350" height="150px" style="display: block; margin: 0 auto;"/>
+
+        <tr>
+          <td style="text-align:Left">
+                1. The maximum amount of Brink's Liability for any one Shipment shall not exceed Fifty Million U.S. Dollars ($50,000,000), unless otherwise specifically agreed in writing.<br/><br/>
+                2. Brink's Liability whether as a result of breach of contract, tort, indemnity, warranty or otherwise, shall not, under any circumstances, include lost profits, special, incidental, consequential, indirect or punitive losses or damages, interest or attorney fees, whether or not caused by the fault or neglect of Brink's and whether or not Brink's had knowledge that such losses or damages might be incurred.<br/><br/>
+                
+                3. Nothing in this Contract limits or excludes Brink's Liability (if any) to You<br/>
+               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	for personal injury or death resulting from Brink's negligence.<br/>
+               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	for any matter for which it would be illegal for Brink's to exclude or to attempt to exclude its liability; or<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	for fraud on the part of Brink's.<br/><br/>
+                
+                4.Brink's will only be liable for losses relating to a mysterious disappearance from or damage to the Property within any container if,<br/>
+               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	the container has been properly sealed and packaged as required by this Contract; and<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	additional handling charges relating to fragile Property have been paid, if applicable; and<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	the container shows visible signs of tampering or damage; and<br/>
+               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	the delivery document for the Consignment contains (a) a notation by the receiving party and (b) acknowledgement by Brink's of such tampering or damage.<br/>
+                Provided the container has been properly sealed and packaged as required by this Contract at the time of customs inspection, Brink's shall accept responsibility as provided herein if the loss or damage to Property has occurred as a result of the package being opened and inspected by customs officials or other related governmental authorities.<br/><br/>
+                
+                5. Brink's shall not be liable under any circumstance for any damage or breakage to (i) display material (glass or otherwise), (ii) Property as a result of breakage of, or damage caused by, display material, and/or (iii) damage to an outer container.<br/><br/>
+                
+                6. Brink's shall not be liable for non-performance or delays caused by strikes, lockouts or other labor disturbances, riots, authority of law, acts of God or means beyond Brink's control.<br/><br/>
+                
+                7. Unless otherwise specifically agreed in writing, Brink's does not agree to hold any Shipment until receipt of release instructions from and payment of Service charges by an entity not a party to the Contract. If Brink's does otherwise hold any Shipment pending such release instructions, it does so as a courtesy only. Under no circumstances shall Brink's be liable for the Consignee failure to pay any amount to You, including the value of the Property. Should Brink's agreeing to collect shipping charges for a Shipment from the Consignee or any entity not a party to the Contract, You shall remain liable for such charges, should that entity fail to pay. You agree to pay all Brink's charges incurred in returning a Shipment to You should release instructions are not received by Brink's within a reasonable time.<br/><br/>
+                
+             <b> 8.You understand and agree that Brink's will not be liable for loss of or damage to Your Property, damage, liability or expense directly or indirectly caused contributed to or occasioned by, happening through, resulting or arising from or in consequence of any of the following:</b><br/><br/>
+                
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	WAR, HOSTILE OR WARLIKE ACTION in the time of peace or war, including action in hindering, combating or defending against an actual, impending or expected attack (a) by any government or sovereign power (de jure or de facto), or (b) by any authority maintaining or using military, naval or air forces; or (c) by military, naval or air forces; or by an agent of any such government, power, authority or forces.<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	INSURRECTION, REBELLION, REVOLUTION, CIVIL WAR, USURPED POWER, or action taken by governmental authority in hindering, combating, or defending against such an occurrence, or confiscation by order of any government or public authority.<br/>
+               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	ANY CHEMICAL, BIOLOGICAL, BIO-CHEMICAL OR ELECTROMAGNETIC weapon.<br/>
+                
+            </td><br/>
+        </tr>
+             <tr>
+           <td colspan="3" style="text-align:Left;font-size:9px">
+               <b>M/s. BVC Brinks Diamond &amp; Jewellery Service LLP</b>
+            </td>
+            <td colspan="3" style="text-align:center;font-size:9px" >
+                <b>M/s. {!BrinksRecord.Customer_Name__r.name} </b>
+            </td>
+        </tr><br/><br/><br/>
+        <tr>
+           <td colspan="3" style="text-align:Left">
+              Signature  ------------------------------------
+            </td>
+            <td colspan="3" style="text-align:Left" >
+                &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;Signature  ------------------------------------
+            </td>
+        </tr><br/>
+         <tr>
+           <td style="text-align:Center;font-size:8px">
+               BVC DIAMOND AND JEWELLERY SERVICE LLP.<br/>
+            B Wing, The Capital Tower,  Behind ICICI Bank, Bandra Kurla complex, Mumbai 400 051.<br/>                                
+            Tel : 0091- 22 – 6604 8080  . Email : info@bvcbrinks.com  website : www.bvcbrinks.com                                     
+
+            </td>
+        </tr>
+          <div class="page-break"></div> 
+                
+              <apex:image value="{!$Resource.BVCBrinks}" alt="MEMBER" width="350" height="150px" style="display: block; margin: 0 auto;"/>
+        <tr>
+            
+             <td style="text-align:Left">
+                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	THE USE OR OPERATION, AS A MEANS FOR INFLICTING HARM, of any computer, computer system, computer software program, computer virus or process or any other electronic system.<br/> 
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	IONISING RADIATIONS from or contamination by radioactivity from any nuclear fuel or from any nuclear waste or from the combustion of nuclear fuel.<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	THE RADIOACTIVE, TOXIC, EXPLOSIVE OR OTHER HAZARDOUS OR CONTAMINATING PROPERTIES of any nuclear installation, reactor or other nuclear assembly or nuclear component thereof.<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	ANY WEAPON OR DEVICE employing atomic or nuclear fission and/or fusion or other like reaction or radioactive force or matter.<br/>
+               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;    THE RADIOACTIVE, TOXIC, EXPLOSIVE OR OTHER HAZARDOUS OR CONTAMINATING PROPERTIES of any radioactive matter. The exclusion in this sub-clause does not extend to radioactive isotopes, other than nuclear fuel, when such isotopes are being prepared, carried, stored or used for commercial, agricultural, medical, scientific or other similar peaceful purposes.<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	BREAKAGE of statuary, marble, glassware, "bric-a-brac", porcelain, decorative items including jewelry and similar fragile articles, unless the breakage is caused by fire, lightning, theft or attempted theft, cyclone, tornado, windstorm, earthquake, flood explosion, malicious mischief or collision or overturn of the conveyance.<br/>
+               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	NEGLIGENT PACKING of the Property by You or Your servants, agents or independent contractors.<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	INCORRECT OR INSUFFICIENT DESCRIPTION OR VALUATION of Your Property by You whereby Brink's insurance cover is reduced or extinguished.<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8226;	CRIMINAL ACTS OR FRAUD by You or Your agents or employees. Notwithstanding the foregoing, where the Contract designates that Brink's has been instructed by You to insure against war risks, confiscation and expropriation, Brink's shall be liable for such risks in accordance with the conditions of the appropriate Institute War Clauses and the Confiscation and Expropriation provisions. Brink's Liability to You for loss or delay of or damage to Your Property is agreed to be only as set forth in this Contract and You agree to look only to the provisions of this Contract for any claim against Brink's relating to Your Shipment.<br/><br/>
+                
+                In the event Brink's is unable to complete the delivery of a Shipment due to the failure or inability of the Shipper or Consignee to (a) provide any required documentation or instructions, or (b) to take action to clear a Shipment through customs, or (c) to pay any duty, tax, fee or other cost, or (d) otherwise fail to promptly perform any action required by Shipper or Consignee to complete delivery, then Brink's Liability shall terminate upon two days written notice by Brink's.
+
+          </td>
+        </tr><br/>
+        <tr>
+           <td style="text-align:justify">
+            <b>XI. MAKING A CLAIM; DISPUTE RESOLUTION.</b>
+            </td>
+        </tr><br/>
+        <tr>
+            <td style="text-align:justify">
+              <b>A. Making a Claim.</b> You must notify Brink's in writing providing details of any claim within twenty-four (24) hours after discovery of any loss of or damage to Your Property, but in no event more than four (4) days following the anticipated date of delivery of Your Property by Brink's per Your instructions or seven (7) days following the delivery of Your Property to Brink's, whichever comes sooner. You hereby waive your claim unless You give notice to Brink's within the time limits stated in this paragraph. The parties agree that any legal action or arbitration proceeding, arising out of, in connection with, or relating to this Contract must be formally commenced no later than one (1) year following the date upon which Brink's received Your Property into its possession.
+            </td>
+        </tr><br/>
+        <tr>
+           <td style="text-align:justify">
+            <b>B. Dispute Resolution.</b> You and Brink's agree that, except as otherwise set forth herein, this Contract and all transactions hereunder involving any part of the international transportation of a Shipment shall be governed by and construed exclusively in accordance with the laws of England and Wales and any dispute arising out of or in connection with this Contract shall be exclusively settled by arbitration in the United Kingdom. For any purely domestic Shipment, any claim against Brink's under this Agreement shall be resolved under local law by arbitration in the country where the Service was provided. All arbitrations shall be conducted under the Rules of Arbitration of the International Chamber of Commerce, and proceedings will be confidential. The arbitration shall be conducted in English and a single arbitrator experienced in the commercial transport of goods shall be chosen by the International Chamber of Commerce Court of International Arbitration. Notwithstanding the foregoing, Brink's shall have the right to enforce its rights under this Agreement in any court of law with jurisdiction over You or the Property. The parties agree that any arbitral award issued hereunder shall be final and binding and You waive any right to appeal an arbitral award or denial of an award.
+            </td>
+        </tr><br/>
+            <tr>
+           <td colspan="3" style="text-align:Left;font-size:9px">
+               <b>M/s. BVC Brinks Diamond &amp; Jewellery Service LLP</b>
+            </td>
+            <td colspan="3" style="text-align:center;font-size:9px" >
+                <b>M/s. {!BrinksRecord.Customer_Name__r.name} </b>
+            </td>
+        </tr><br/><br/><br/>
+        <tr>
+           <td colspan="3" style="text-align:Left">
+              Signature  ------------------------------------
+            </td>
+            <td colspan="3" style="text-align:Left" >
+                &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;Signature  ------------------------------------
+            </td>
+        </tr><br/>
+        <tr>
+           <td style="text-align:Center;font-size:8px">
+               BVC DIAMOND AND JEWELLERY SERVICE LLP.<br/>
+            B Wing, The Capital Tower,  Behind ICICI Bank, Bandra Kurla complex, Mumbai 400 051.<br/>                                
+            Tel : 0091- 22 – 6604 8080  . Email : info@bvcbrinks.com  website : www.bvcbrinks.com                                     
+
+            </td>
+        </tr>
+         <div class="page-break"></div> 
+                
+         <apex:image value="{!$Resource.BVCBrinks}" alt="MEMBER" width="350" height="150px" style="display: block; margin: 0 auto;"/>
+
+         <tr>
+           <td style="text-align:justify">
+            <b>C. Third Party Beneficiary.</b> A person who is not a party to this Contract has no rights under the Contract (Rights of Third Parties) Act 1999 or any other law or rule to enforce any term of this Contract.
+            </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:justify">
+             <b>XII. COMMUNICATION.</b>  
+          </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:justify">
+             You agree that You will only communicate release and delivery or any other material instructions relating to Your Shipment to Brink's employees through e-mail to a Brink's e-mail address, or any other recordable means of communication specifically authorized in writing by Brink's.               
+          </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:justify">
+             <b>XIII. INTEGRATION CLAUSE.</b>  
+          </td>
+        </tr><br/>
+           <tr>
+          <td style="text-align:justify">
+            This Contract constitutes the entire agreement between the parties with respect to any Shipment and shall supersede all other understandings, offers and agreements, whether written or oral, between You and Brink's concerning the Shipment. The illegality or invalidity of any paragraph, clause or provision contained in this Contract shall not affect or invalidate the remainder of this Contract. This Contract shall not be altered or amended except in a writing signed by the parties. The titles of each section of this Contract are for the convenience of the parties and do not affect the interpretation of the Contract.
+          </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:justify">
+             <b>XIV.  Compliance with Anti Money Laundering Laws:</b>  
+          </td>
+        </tr><br/>
+         <tr>
+          <td style="text-align:justify">
+            You represent and warrant that You will monitor and comply with the Proceeds of Crime Act of 2002, and all other anti-money laundering (“AML”) legislation in jurisdictions in which You or its affiliates operate and where Services are provided under this Contract. Customer will ensure Customer’s compliance with all client identification and Know Your Customer (KYC) obligations as required by such laws and Brink’s requirements and You agree that Brink’s shall have the right to review Customer’s AML policy and procedures from time to time to ensure Customer’s  implementation of and compliance with such policy and procedures. Brink’s reserves the right to suspend and/or terminate this Contract if Brink’s reasonably determines that Customer have failed to comply with any AML laws and regulations in any jurisdictions in which You or You’s affiliates operate or if Brink’s determines, based on its KYC policy, procedures, or otherwise in its sole discretion, that Customer no longer fit Brink’s risk profile. You shall have no recourse, financial or otherwise, under this Contract or otherwise against Brink’s if Brink’s suspends or terminates the Contract pursuant to this clause and shall, in particular, not be entitled to any damages for any loss, cost, or expense resulting, directly or indirectly, from any such suspension or termination.
+          </td>
+        </tr><br/>
+         <tr>
+          <td style="text-align:justify">
+             <b>XV. Anti- Bribery and Ethics: </b>  
+          </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:left">
+              You shall  cause all Your affiliates to:<br/>
+            A. comply with all applicable laws, statutes and regulations relating to anti-bribery and anti-corruption including but not limited to the Foreign Corrupt Practices Act and the UK Bribery Act 2010;<br/>
+            B. maintain in place throughout the term of this Contract Your own policies and procedures to ensure compliance with its requirements.
+              
+          </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:justify">
+             <b>XVI. PERSONAL DATA:</b>  
+          </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:left">
+              A. For this Section, the following definitions apply:<br/>
+        1. <b>“GDPR”</b> means the General Data Protection Regulation (EU) 2016/679 of April 27, 2016.<br/>
+        2. <b>“Personal Data”</b> means any information relating to an identified or identifiable natural person; an identifiable natural person is one who can be identified, directly or indirectly, in particular by reference to an identifier such as a name, an identification number,
+            </td>
+        </tr><br/>
+         <tr>
+           <td colspan="3" style="text-align:Left;font-size:9px">
+               <b>M/s. BVC Brinks Diamond &amp; Jewellery Service LLP</b>
+            </td>
+            <td colspan="3" style="text-align:center;font-size:9px" >
+                <b>M/s. {!BrinksRecord.Customer_Name__r.name} </b>
+            </td>
+        </tr><br/><br/><br/>
+        <tr>
+           <td colspan="3" style="text-align:Left">
+              Signature  ------------------------------------
+            </td>
+            <td colspan="3" style="text-align:Left" >
+                &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;Signature  ------------------------------------
+            </td>
+        </tr><br/>
+         <tr>
+           <td style="text-align:Center;font-size:8px">
+               BVC DIAMOND AND JEWELLERY SERVICE LLP.<br/>
+            B Wing, The Capital Tower,  Behind ICICI Bank, Bandra Kurla complex, Mumbai 400 051.<br/>                                
+            Tel : 0091- 22 – 6604 8080  . Email : info@bvcbrinks.com  website : www.bvcbrinks.com                                     
+
+            </td>
+        </tr>
+        <div class="page-break"></div> 
+                
+         <apex:image value="{!$Resource.BVCBrinks}" alt="MEMBER" width="350" height="150px" style="display: block; margin: 0 auto;"/>
+        <tr>
+         <td style="text-align:justify">
+              location data, an online identifier or to one or more factors specific to the physical, physiological, genetic, mental, economic, cultural or social identity of that natural person.
+            </td>
+        </tr>
+        <tr>
+              
+            <td style="text-align:left">
+        3. <b>“Personal Data Breach”</b> means a breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to, personal data transmitted, stored or otherwise processed.<br/>
+        4. <b>“Processing (and Process or Processed)”</b> means any operation or set of operations which is performed on personal data or on sets of personal data, whether or not by automated means, such as collection, recording, organisation, structuring, storage, adaptation or alteration, retrieval, consultation, use, disclosure by transmission, dissemination or otherwise making available, alignment or combination, restriction, erasure or destruction.<br/>
+        B. During the performance of this Contract, the parties may be required to Process files including Personal Data. The parties undertake to comply with relevant regulations, including GDPR if applicable, as well as to the various regulations present or future, applicable to personal data Processed for the performance of services.<br/>
+        C. The parties shall take all necessary measures to preserve in the best possible conditions of security and confidentiality the Personal Data that they Process under this Contract.<br/>
+        D. Moreover, the parties shall Process the Personal Data only for performing their obligations under this Contract and shall make sure that the Personal Data are kept safe and secure and are neither modified, damaged nor accessible to unauthorized third parties.<br/>
+        E. Should one of the parties become aware of a Personal Data Breach, each of the parties undertake to notify the other party within 48 hours of the Personal Data Breach being known and to provide the other party with the information required to comply with its notification obligations with the relevant data protection agency as per the time frame defined by applicable legislation if any.<br/>
+
+          </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:justify">
+             <b>XVII. COMPLIANCE WITH INTERNATIONAL TRADE LAWS.</b>  
+          </td>
+        </tr><br/>
+        <tr>
+          <td style="text-align:Left">
+             A. Each party shall comply with all applicable laws, regulations, requirements and orders of the U.S., the European Union, the United Kingdom, Switzerland and any country with jurisdiction over the transaction imposing sanctions or other restrictions on dealings with or involving countries, individuals, or entities and/or regulating the export, re-export, transfer, disclosure, or provision of commodities, software, technology, or services, and shall not cause the other party to violate any such laws, rules, regulations, and orders (“Sanctions”). Each party shall indemnify the other and hold the other harmless in respect of any loss or damage that the other party incurs or sustains by reason of any breach of this clause. Should any party have any reason to believe that a breach of this clause may have occurred it shall notify the other immediately. The obligations set out in this clause are conditions of this Contract and shall survive its termination by whatever means, including without limitation its discharge by performance.<br/>
+             B. Each party represents and warrants that neither it nor any person or entity that owns or controls it, nor any of its subsidiaries or affiliates is (i) a person with whom transactions are prohibited under the scope of Sanctions or (ii) the subject of an active investigation, claim, action, or litigation relating to any alleged or suspected Sanctions violation.<br/>
+             C. These representations and warranties continue in effect for the duration of this Contract.<br/>
+             D. Notwithstanding any other provision in this Contract, each party has the right to suspend and/or terminate this Contract, if: (i) the other party or any person or entity that owns or controls such other party, or any of its subsidiaries or affiliates, is in violation of Sanctions, or (ii) a breach of any of the representations and warranties under this Clause has occurred, or (iii) any applicable laws, rules, regulations, or orders imposing sanctions or restrictions on dealings with or involving countries, individuals, or entities and/or regulating the export, re-export, transfer, disclosure, or provision of commodities, software, technology, or services prohibit either party from engaging in the transactions contemplated by this Contract.<br/>
+
+          </td>
+        </tr><br/>
+        <tr>
+           <td colspan="3" style="text-align:Left">
+              "Brinks" is:
+            </td>
+            <td  colspan="3" style="text-align:center" >
+               You are:
+            </td>
+        </tr>
+         <tr>
+           <td colspan="3" style="text-align:Left;font-size:9px">
+               <b>M/s. BVC Brinks Diamond &amp; Jewellery Service LLP</b>
+            </td>
+            <td colspan="3" style="text-align:center;font-size:9px" >
+                <b>M/s. {!BrinksRecord.Customer_Name__r.name} </b>
+            </td>
+        </tr><br/><br/><br/>
+        <tr>
+           <td colspan="3" style="text-align:Left">
+              Signature  ------------------------------------
+            </td>
+            <td colspan="3" style="text-align:Left" >
+                &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;Signature  ------------------------------------
+            </td>
+        </tr>
+                <tr>
+           <td colspan="3" style="text-align:Left">
+              Printed Name:&nbsp;<b>KRISHNANAND BASTIKAR</b>
+            </td>
+            <td colspan="3" style="text-align:Left" >
+               &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;Printed Name:
+            </td>
+        </tr>
+        <tr>
+           <td colspan="3" style="text-align:Left">
+              Title :&nbsp;<b>Chief Business Officer</b>
+            </td>
+            <td  colspan="3" style="text-align:Left" >
+                &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;Title :
+            </td>
+        </tr>
+         <tr>
+           <td colspan="3" style="text-align:Left">
+              Date :
+            </td>
+            <td colspan="3" style="text-align:Left" >
+               &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;  &nbsp; &nbsp;&nbsp; &nbsp;Date :
+            </td>
+        </tr><br/>
+        <tr>
+           <td style="text-align:Center;font-size:8px">
+               BVC DIAMOND AND JEWELLERY SERVICE LLP.<br/>
+            B Wing, The Capital Tower,  Behind ICICI Bank, Bandra Kurla complex, Mumbai 400 051.<br/>                                
+            Tel : 0091- 22 – 6604 8080  . Email : info@bvcbrinks.com  website : www.bvcbrinks.com                                     
+
+            </td>
+        </tr>
+    </thead>
+</table>
+          
+    </body>
+        
+  </html>
+</apex:page>

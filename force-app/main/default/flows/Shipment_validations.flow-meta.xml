@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>make_chkbx_true</name>
+        <label>make chkbx true</label>
+        <locationX>402</locationX>
+        <locationY>1163</locationY>
+        <assignmentItems>
+            <assignToReference>chekbxTrue</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>check_prod_desc</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>wrongGrosswt</name>
+        <label>wrongGrosswt</label>
+        <locationX>182</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>WrongGrossWeight</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_CustomerDoc</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>check_status_of_the_shipment</name>
+        <label>check status of the shipment</label>
+        <locationX>314</locationX>
+        <locationY>1739</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_status</targetReference>
+            </connector>
+            <label>Blank?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Exclude_automation</name>
+        <label>Exclude automation</label>
+        <locationX>534</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>No</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Customer__r.Exclude_Billing_Automation__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Gross_wt_net_wt</targetReference>
+            </connector>
+            <label>No</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Gross_wt_net_wt</name>
+        <label>Gross wt&gt;net wt</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Make_checkbox_false</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Grether_than_20</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Extra20</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Net_weight_in_Gram__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>500.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_flag</targetReference>
+            </connector>
+            <label>Grether than 20%</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>product_thresholds</name>
+        <label>product thresholds</label>
+        <locationX>534</locationX>
+        <locationY>1055</locationY>
+        <defaultConnector>
+            <targetReference>check_prod_desc</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Above_Threshold</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Gross_weight_in_Gram__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <elementReference>ExpectedThreshold</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>make_chkbx_true</targetReference>
+            </connector>
+            <label>Above Threshold?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>update_ship</name>
+        <label>update ship</label>
+        <locationX>314</locationX>
+        <locationY>1439</locationY>
+        <defaultConnector>
+            <targetReference>check_status_of_the_shipment</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>update</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>chekbxTrue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_checkbox</targetReference>
+            </connector>
+            <label>update</label>
+        </rules>
+        <rules>
+            <name>check_for_gross_wt</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>WrongGrossWeight</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>chekbxTrue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_update_checkbox</targetReference>
+            </connector>
+            <label>check for gross wt n threshold</label>
+        </rules>
+    </decisions>
+    <description>Evaluating formula- added condition for non acr</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>BangaloreHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3mJ1000000XdDRIA0&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000ILGKAA4&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000ILGFAA4&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5aAAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>ChennaiHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c} =&apos;a3me20000000NpRAAU&apos;,
+{!$Record.Origin_Hub__c} =&apos;a3m5g000000J14WAAS&apos;,
+{!$Record.Origin_Hub__c} =&apos;a3m5g000000ILGGAA4&apos;,
+{!$Record.Origin_Hub__c} =&apos;a3m5g000000Hn66AAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>DelhiHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3me20000000MwbAAE&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000ZZ5bAAG&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000IJSaAAO&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5fAAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>ExpectedThreshold</name>
+        <dataType>Number</dataType>
+        <expression>IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;coloured &amp; gem stones&quot;), 100000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;cut &amp; polished diamonds&quot;), 10000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;diamond jewellery&quot;), 10000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;dore bar&quot;), 100000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;gold bar&quot;), 100000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;gold coin&quot;), 50000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;gold jewellery&quot;), 50000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;platinum jewellery&quot;), 50000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;diamond powder&quot;), 10000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;imitation jewellery&quot;), 100000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;silver bar&quot;), 200000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;silver coin&quot;), 100000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;silver jewellery&quot;), 100000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;rough diamond&quot;), 10000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;silver article&quot;), 100000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;precious stones&quot;), 100000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;jewellery related products&quot;), 50000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;multiple fine jewellery products&quot;), 50000,
+IF(
+  CONTAINS(LOWER(TRIM(TEXT({!check_prod_desc.Product_Description__c}))), &quot;silver granules&quot;), 100000,
+0
+)))))))))))))))))))</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>Extra20</name>
+        <dataType>Boolean</dataType>
+        <expression>{!$Record.Gross_weight_in_Gram__c} &gt; ({!$Record.Net_weight_in_Gram__c} * 1.5)</expression>
+    </formulas>
+    <formulas>
+        <name>HyderabadHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3mJ1000000XaEpIAK&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5mAAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>KeralaHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3m5g000000ILGLAA4&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn67AAC&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn63AAC&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5tAAC&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5pAAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>MaharashtraHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3mJ1000000XZEYIA4&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5hAAC&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000IIykAAG&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000IIygAAG&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000IIypAAG&apos;)</expression>
+    </formulas>
+    <interviewLabel>Shipment validations {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Shipment validations</label>
+    <loops>
+        <name>check_prod_desc</name>
+        <label>check prod desc for rest</label>
+        <locationX>314</locationX>
+        <locationY>947</locationY>
+        <collectionReference>Loop_CustomerDoc</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>product_thresholds</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>update_ship</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Loop_CustomerDoc</name>
+        <label>Loop_CustomerDoc</label>
+        <locationX>314</locationX>
+        <locationY>839</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>check_prod_desc</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Shipment__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Customer_Documents__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Product_Description__c</queriedFields>
+        <queriedFields>Shipment__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Copy_1_of_update_checkbox</name>
+        <label>update checkbox to False</label>
+        <locationX>314</locationX>
+        <locationY>1547</locationY>
+        <connector>
+            <targetReference>check_status_of_the_shipment</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>BVC_CB_Bill_No__c</field>
+            <value>
+                <stringValue>Cal done</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Threshold_Exceeded__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Make_checkbox_false</name>
+        <label>Make checkbox false</label>
+        <locationX>446</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Loop_CustomerDoc</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Excess_Gross_Weight__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_checkbox</name>
+        <label>update checkbox to true</label>
+        <locationX>50</locationX>
+        <locationY>1547</locationY>
+        <connector>
+            <targetReference>check_status_of_the_shipment</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>BVC_CB_Bill_No__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Threshold_Exceeded__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_flag</name>
+        <label>update flag</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>wrongGrosswt</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Excess_Gross_Weight__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_status</name>
+        <label>update status</label>
+        <locationX>182</locationX>
+        <locationY>1847</locationY>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Pending Billing</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>408</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Exclude_automation</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>AND(
+   ISBLANK({!$Record.BVCOrder__c}),
+   {!$Record.Weighing_Completed__c} = TRUE,
+   {!$Record.IsExhibition__c} = FALSE,
+   {!$Record.Exception_weighing__c} = FALSE,
+   NOT(
+      OR(
+         AND(
+            TEXT({!$Record.Origin_Address_Name__r.Active_Pincode__r.City__c}) = &quot;Mumbai&quot;,
+            TEXT({!$Record.Destination_Address_Name__r.Active_Pincode__r.City__c}) = &quot;Surat&quot;,
+            TEXT({!$Record.Customer__r.Customer_Category_Static__c}) = &quot;Non-ACR&quot;
+         ),
+         AND(
+            TEXT({!$Record.Origin_Address_Name__r.Active_Pincode__r.City__c}) = &quot;Surat&quot;,
+            TEXT({!$Record.Destination_Address_Name__r.Active_Pincode__r.City__c}) = &quot;Mumbai&quot;,
+            TEXT({!$Record.Customer__r.Customer_Category_Static__c}) = &quot;Non-ACR&quot;
+         )
+      )
+   )
+)</filterFormula>
+        <object>Shipment__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>DebugProductValue</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&amp;lt;p&amp;gt;Product Desc: &quot;{!TEXT(check_prod_desc.Product_Description__c)}&quot;&amp;lt;/p&amp;gt;&lt;/p&gt;&lt;p&gt;&amp;lt;p&amp;gt;Length: &quot;{!LEN(TEXT(check_prod_desc.Product_Description__c))}&quot;&amp;lt;/p&amp;gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>chekbxTrue</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <name>WrongGrossWeight</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+</Flow>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pending_Jobs</fullName>
+    <columns>NAME</columns>
+    <columns>Escorter__c</columns>
+    <columns>FleetX_RouteName__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>CREATEDBY_USER</columns>
+    <filterScope>Mine</filterScope>
+    <label>Pending Jobs</label>
+</ListView>

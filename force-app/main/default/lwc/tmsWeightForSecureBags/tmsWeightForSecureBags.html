@@ -1,0 +1,73 @@
+<template>
+    <div>
+            <lightning-card icon-name="standard:record_signature_task" title="Weighing Process">
+                
+                <div>
+                    <!-- added by Rafi testing remove after unit testing done -->
+                    <!--
+                    <template if:true={temp}>
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="secureBagsManual">Secure Bag Id (Manual) - Dev Testing purpose only</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" id="secureBagsManual" data-id="secureBagsManualID"
+                                    onchange={handleChange} placeholder="Secure Bag Id (Manual)" class="slds-input" />
+                            </div>
+                        </div>
+                    </template>
+                    -->
+                    <!-- upto here -->
+
+
+
+                    <template if:true={scanBag}>
+                        <div>
+						    <lightning-button class="slds-float_right" variant="brand" label="Scan Bag" onclick={beginScanning}></lightning-button>
+                            
+                        </div>
+                    </template>
+
+                    <template if:true={isAll}>
+                        
+                        <div>
+                            
+                            <label class="slds-form-element__label">Type: Secure Bag</label><br />
+                            <label class="slds-form-element__label">Secure Bag Number: {scannedBagData.Secure_Packaging_Identifier__c}</label><br />
+                            <label class="slds-form-element__label">Shipping Note Number: {scannedBagData.Shipping_Note_Number__c}</label><br />
+                        </div>
+                        <div>
+                            <lightning-input type = 'Number' label="Length(cm)" onblur={handleLengthChange} required="true" step="0.01"></lightning-input>
+                            <lightning-input type = 'Number' label="Width(cm)" onblur={handleWidthChange} required="true" step="0.01"></lightning-input>
+                            <lightning-input type = 'Number' label="Height(cm)" onblur={handleHeightChange} required="true" step="0.01"></lightning-input>
+                            <lightning-input type = 'Number' label="BVC Gross Weight Manual(Gms)" onblur={handleBVCGrossWeightChange} required="true" step="0.01"></lightning-input>
+                        </div>
+
+                        <template if:true={isLoad}>
+                            <lightning-spinner variant="brand" alternative-text="Loading" ></lightning-spinner>
+                        </template>
+
+                        <div>
+                            <lightning-input type="file" name ={bagRecId}
+                                label="" accept=".jpg, .jpeg, .png" onchange={fileUplaodChange} multiple>
+                            </lightning-input>
+                        </div>
+												
+						<div>
+                            <br />
+														
+                            <input class = "slds-checkbox-cell" type="checkbox" name={bagRecId} value={item}
+                                checked={checkPhotoUpload} disabled><label>Secure Bag Photo Uploaded</label>
+							<br />
+                        </div>
+                        
+
+                        <div>
+							<br />
+														
+                            <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+
+                        </div>
+                    </template>
+                </div>
+            </lightning-card>
+    </div>
+</template>

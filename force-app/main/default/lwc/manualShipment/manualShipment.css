@@ -1,0 +1,15 @@
+:host .slds-welcome-mat__tiles{
+    background: rgb(243, 243, 243) !important;
+}
+
+:host .slds-welcome-mat__tile-title{
+    padding: 0px;
+    margin: 0px;
+}
+.setMargins
+{
+    margin-top: 50px;
+    margin-bottom: 40px;
+    margin-right: 50px;
+    margin-left: 40px;
+}

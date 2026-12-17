@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Contract__c</fullName>
+    <formula>OR(
+(ISPICKVAL(ST_Pricing_Type__c, &apos;Non ACR&apos;) &amp;&amp; ISPICKVAL(Customer_Category__c, &apos;Non Contracted&apos;) &amp;&amp; ISBLANK(Active_Contract__c)),
+
+(NOT(ISBLANK(Active_Contract__c)) &amp;&amp; NOT(Active_Contract__r.Old_Pricing__c)),
+(NOT(ISBLANK(BVC_Contract__c)) &amp;&amp; NOT(BVC_Contract__r.Old_Pricing__c))
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>New Contract</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

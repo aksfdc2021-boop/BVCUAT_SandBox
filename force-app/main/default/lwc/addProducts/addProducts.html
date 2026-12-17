@@ -1,0 +1,162 @@
+<template>
+    <template lwc:if={showMainWindow}>
+        <lightning-card title="Search Products">
+        <div class="slds-m-around_medium">
+            <div class="rightMargin"> 
+                <lightning-record-edit-form id="recordViewForm"
+                            object-api-name="Product_Master__c">
+                    <lightning-input-field field-name="Category__c" onchange={changeCategory}></lightning-input-field>
+                </lightning-record-edit-form>
+            <lightning-input type="search" label="Search Product" placeholder="Enter product name..." 
+                value={searchTerm}  onchange={handleSearch} disabled={disableSearch}>
+            </lightning-input>
+            </div>
+            <template if:true={filteredProducts.length}>
+                <ul class="slds-m-top_medium">
+                    <template for:each={filteredProducts} for:item="product">
+                        <li key={product.Id} class="slds-p-around_small slds-border_bottom">                             
+                            <lightning-button label="+" variant="brand" onclick={handleAddProduct} data-id={product.Id}></lightning-button> 
+                            &nbsp;&nbsp;
+                            <strong>{product.Name}</strong>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </div>
+    </lightning-card>
+        <template lwc:if={selectedProducts.length}>
+        <lightning-card title="Selected Products">
+                <template if:true={selectedProducts.length}>
+                    <div class="tableStyle">
+                    <ul class="slds-m-top_medium">
+                        <template for:each={selectedProducts} for:item="product">
+                            <li key={product.Id} class="slds-p-around_small slds-border_bottom">
+                                
+                                <lightning-button label="Remove" variant="brand" onclick={handleRemoveProduct} data-id={product.Id}></lightning-button> 
+                                &nbsp;&nbsp;
+                                <strong>{product.Name}</strong>
+                            </li>
+                        </template>
+                    </ul>
+                    </div>
+                </template>
+                <div class="buttonCTN">
+                <lightning-button label="Next" variant="brand" onclick={showBulkEdit} disabled={nextDisable}></lightning-button>
+                </div>
+        </lightning-card>
+        </template>
+    </template>
+
+    <template lwc:else>
+         <template if:true={isEntryScreen}>
+        <div class="slds-m-around_xx-small">
+        <lightning-card title="Producs Info">
+            <template if:true={selectedProducts.length}>
+                <template for:each={selectedProducts} for:item="product">
+                    <div class="custom-box" key={product.itemNo}>
+                     <div class="boldBlue">   Product : {product.Name}  </div>
+                    <div class="slds-grid slds-gutters">
+                            <div class="slds-col">
+                                <span> 
+                                        <lightning-input type="number" name='Price' label="Price" class="slds-size_1-of-2" 
+                                        max-length="20" step="0.01" data-id={product.itemNo} value={product.Price} onchange={changeValue} > </lightning-input>
+                                </span>
+                            </div>
+                           
+                            <div class="slds-col">
+                                <span>
+                                        <lightning-input type="number"  name='Quantity' label="Quantity"  data-id={product.itemNo} max-length="4" 
+                                        class="slds-size_1-of-2" value ={product.Quantity} onchange={changeValue} >
+                                        </lightning-input>
+                                </span>
+                            </div>  
+                            <!--
+                            <div class="slds-col">
+                                <span>
+                                        <lightning-input type="text"  name='Quantity Name' label="Quantity Name"  data-id={product.itemNo}  
+                                        class="slds-size_1-of-2" value ={product.apendName} onchange={changeValue} >
+                                        </lightning-input>
+                                </span>
+                            </div>  -->
+                    </div>
+                     <div class="boldRed"> Total Price : {product.TotalPrice} </div>
+                    <div class="slds-grid slds-gutters">
+
+                        <div class="slds-col">
+                                <span>
+                                        <lightning-input type="text" name='Serial Number' label="Serial Number"  
+                                                        max-length="10" data-id={product.itemNo} value={product.SerialNumber} onchange={changeValue} > </lightning-input>
+                                </span>
+                        </div>
+                        <!--
+                            <div class="slds-col">
+                                <span>
+                                        <lightning-input type="text" name='Serial Start' label="Serial Start"  
+                                                        max-length="10" data-id={product.Id} onchange={changeValue} > </lightning-input>
+                                </span>
+                            </div>
+                            <div class="slds-col">
+                                <span>
+                                        <lightning-input type="text" name='Serial Mid' label="Serial Mid"  
+                                        max-length="10" data-id={product.Id} onchange={changeValue} > </lightning-input>
+                                </span>
+                            </div>
+                            <div class="slds-col">
+                                <span>
+                                        <lightning-input type="number" name='Serial End' label="Serial End"  
+                                        max-length="10" data-id={product.Id} onchange={changeValue} > </lightning-input>
+                                </span>
+                            </div>
+                            -->
+                    </div>                   
+                    </div>
+                </template>
+                <div class="buttonCTN">
+                     <lightning-button class="slds-m-right_small" label="Back" variant="destructive" onclick={backBulkEdit} ></lightning-button> 
+                    <lightning-button label="Review Products" variant="brand" onclick={handleNext} disabled={nextDisable}></lightning-button> 
+                </div> 
+            </template>
+            <br/> <br/> <br/>  <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/> <br/>  <br/> <br/>  <br/>
+        </lightning-card>
+        </div>
+        </template>
+    </template>
+    <template if:true={isReviewScreen}>
+        <lightning-card title="Review Products">
+           
+            <lightning-datatable
+                key-field="itemNo"
+                data={selectedProducts}
+                columns={reviewColumns}
+                onrowaction={handleReviewRowAction}
+                onrowselection={handleRowSelection}
+                selected-rows={selectedRowIds}>
+            </lightning-datatable>
+
+            <div class="slds-m-top_medium slds-align_absolute-center">
+                <lightning-button 
+                class="slds-m-right_small"
+                    label="Back" 
+                    variant="brand" 
+                    onclick={backqtyScreen} >
+
+                </lightning-button> 
+
+                <lightning-button
+                    label="Remove"
+                    variant="destructive"
+                    onclick={removeSelected}>
+                </lightning-button>
+
+                <lightning-button
+                    class="slds-m-left_small"
+                    label="Save"
+                    variant="success"
+                    onclick={finalSave}>
+                </lightning-button>
+
+            </div>
+
+        </lightning-card>
+    </template>
+</template>

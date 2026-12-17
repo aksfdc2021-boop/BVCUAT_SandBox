@@ -1,0 +1,27 @@
+<template>
+    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+        <thead>
+            <tr>
+                <th>Destination Hub</th>
+                <th>Next 1 Hour</th>
+                <th>Next 2 Hours</th>
+                <th>Next 3 Hours</th>
+                <th>Next 4 Hours</th>
+                <th>Next 5 Hours</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <template for:each={rows} for:item="row">
+                <tr key={row.hub}>
+                    <td><b>{row.hub}</b></td>
+                    <td class="critical">{row.next1}<br/>(SN to be delivered)</td>
+                    <td class="critical">{row.next2}<br/>(SN to be delivered)</td>
+                    <td class="warning">{row.next3}<br/>(SN to be delivered)</td>
+                    <td class="ok">{row.next4}<br/>(SN to be delivered)</td>
+                    <td class="ok">{row.next5}<br/>(SN to be delivered)</td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</template>

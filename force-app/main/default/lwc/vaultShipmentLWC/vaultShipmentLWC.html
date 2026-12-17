@@ -1,0 +1,128 @@
+<template>
+    <lightning-card title="Vault Shipment">
+        <template lwc:if={showRecordPage}>
+        <div class="slds-m-top_x-small set-margins">        
+            <lightning-record-edit-form record-id="" object-api-name="Vault_Shipmet__c" >
+                <lightning-messages> </lightning-messages>
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered custom-ta">
+                    <tr>
+                        <td><lightning-input type="toggle" label="Hub" name="Hub" onchange={handleCheckboxChange} ></lightning-input> 
+                        </td>
+                        <td> </td>
+                    </tr>
+                    <template lwc:if={showNewCustomer}>
+                    </template>
+                    <template lwc:else>
+                        <tr>
+                            <td class='ten'> Customer </td>
+                            <td><lightning-input-field field-name="Customer__c" variant="label-hidden" onchange={changeFieldValue} required> </lightning-input-field> </td>
+                        </tr>
+                    </template>
+                    <template lwc:if={show1}>
+                        <tr>
+                            <td class='ten'> Billing Account </td>
+                            <td> 
+                                <c-custom-lookup obj-name='Account' filter-field="Name"  onsendnull={clearBillingAccount} 
+                                    onselect={getlookupValue} parent-field-name="ParentId" parent-field-value={customerId}>
+                                    </c-custom-lookup>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class='ten'> Billing Address </td>
+                            <td> 
+                                <c-custom-lookup obj-name='AddressBook__c' filter-field="Name" 
+                                    onselect={getlookupValue} parent-field-name="Customer__c" parent-field-value={customerId}>
+                                </c-custom-lookup>
+                            </td>
+                        </tr>                        
+                    </template>
+                        <tr>
+                            <td class='ten'> Shipping Account <abbr class="slds-required" title="required">*</abbr> </td>
+                            <td>
+                                <c-custom-lookup-for-all obj-name='Account' filter-field="Name" onsendnull={clearShippingAccount}
+                                    main-object='Vault_Shipmet__c' mainobjectfieldname="Shipping_Account__c"
+                                    onselect={getfilterLookup}  required>
+                                    </c-custom-lookup-for-all>
+                            </td>
+                        </tr>
+                        <template lwc:if={ShippingAccount}>
+                            <tr>
+                                <td class='ten'> Shipping Address <abbr class="slds-required" title="required">*</abbr> </td>
+                                <td>
+                                    <c-custom-lookup-for-all obj-name='AddressBook__c' filter-field="Name"                                    
+                                    main-object='Vault_Shipmet__c' mainobjectfieldname="Stall_Details_Shipping_Address__c"
+                                    onselect={getfilterLookup} parent-field-name="Customer__c" parent-field-value={ShippingAccount}  required>
+                                    </c-custom-lookup-for-all>
+                                </td>
+                            </tr>
+                        </template>
+                        <template lwc:if={showExbition}>
+                            <tr>
+                                <td class='ten'> Exhibition Name</td>
+                                <td> <lightning-input-field field-name="Exhibition_Name__c" variant="label-hidden" onchange={changeFieldValue}> </lightning-input-field> </td>
+                            </tr>
+                            <tr>
+                                <td class='ten'> Product Description </td>
+                                <td> <lightning-input-field field-name="Product_Description__c" variant="label-hidden" onchange={changeFieldValue}> </lightning-input-field>  </td>
+                            </tr>
+                            <tr>
+                                <td> Vault </td>
+                                <td> <lightning-input-field field-name="Vault__c" variant="label-hidden" onchange={changeFieldValue}> </lightning-input-field>  </td>
+                            </tr>                                                        
+                        </template>
+                        <template lwc:else>
+                            <tr class="colored-box">
+                                <td> Hub </td>
+                                <td>
+                                    <lightning-input-field field-name="Hub__c" variant="label-hidden" onchange={changeFieldValue}> </lightning-input-field>                        
+                                </td>
+                            </tr>
+                            <tr>
+                             <td> Vault </td>
+                             <td>
+                                    <c-custom-lookup-for-all obj-name='BVC_Vault_Master__c' filter-field="Name" 
+                                            onselect={getlookupValue} parent-field-name="BVC_Hub__c" parent-field-value={Hub}>
+                                    </c-custom-lookup-for-all>
+                             </td>
+                            </tr>
+
+                            <tr>
+                                <td> Authorised Person Name </td>
+                                <td> <lightning-input-field field-name="Authorised_Person_Name__c" variant="label-hidden" onchange={changeFieldValue}> </lightning-input-field> </td>
+                            </tr>
+                            <tr>
+                                <td> Authorised Person ID Details </td>
+                                <td> <lightning-input-field field-name="Authorised_Person_ID_Details__c" variant="label-hidden" onchange={changeFieldValue}> </lightning-input-field> </td>
+                            </tr>   
+                            <tr>
+                                <td> Net Wt</td>
+                                <td> <lightning-input-field field-name="Net_Weight_in_Kgs__c" variant="label-hidden" onchange={changeFieldValue}> </lightning-input-field> </td>
+                            </tr>
+                            <tr>
+                                <td> Gross Wt</td>
+                                <td> <lightning-input-field field-name="Gross_Weight_Kgs__c" variant="label-hidden" onchange={changeFieldValue}> </lightning-input-field></td>
+                            </tr> 
+                            <tr>
+                                <td> Product Value </td>
+                                <td> <lightning-input-field field-name="Product_Value__c" variant="label-hidden" onchange={changeFieldValue}> </lightning-input-field> </td>
+                            </tr>
+                            <tr>
+                                <td> No of Packages </td>
+                                <td> <lightning-input-field field-name="Number_of_Packages__c" variant="label-hidden" onchange={changeFieldValue}> </lightning-input-field> </td>
+                            </tr> 
+                            <tr>
+                                <td> Payment Type </td>
+                                <td> <lightning-input-field field-name="Payment_Type__c" variant="label-hidden" onchange={changeFieldValue}> </lightning-input-field> </td>
+                            </tr>                                                                                                             
+                        </template>
+                </table>            
+                
+            </lightning-record-edit-form>
+            <div class="slds-align_absolute-center">
+                <lightning-button  class="slds-m-top_small" variant="brand"  name="Save" label="Save"  onclick={saveShipment}>
+                </lightning-button>
+            </div>
+        </div>
+        </template>
+    </lightning-card>
+</template>

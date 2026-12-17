@@ -1,0 +1,5 @@
+.sign-canvas {
+    border: 1px solid #d8dde6;
+    background: #fff;
+    touch-action: none;
+}

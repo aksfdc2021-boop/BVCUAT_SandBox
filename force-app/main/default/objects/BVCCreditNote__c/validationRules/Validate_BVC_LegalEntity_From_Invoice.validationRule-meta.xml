@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_BVC_LegalEntity_From_Invoice</fullName>
+    <active>false</active>
+    <errorConditionFormula>ISBLANK(BVCInvoice__r.BVC_LegalEntity__c)</errorConditionFormula>
+    <errorMessage>BVC LegalEntity does not present on Invoice. Please add it manually.</errorMessage>
+</ValidationRule>

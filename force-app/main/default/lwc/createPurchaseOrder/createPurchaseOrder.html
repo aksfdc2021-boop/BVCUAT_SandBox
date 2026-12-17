@@ -1,0 +1,226 @@
+<template>
+
+    <!-- ================= SCREEN 1 — PO FORM ================= -->
+
+    <template if:true={isScreen1}>
+
+        <lightning-card >
+              <div class="po-title">
+                    New Stock Inward
+               </div>
+            <lightning-record-edit-form object-api-name="Purchase_Order__c" onsuccess={handleSuccess}>
+
+                <!-- ================= SECTION 1 ================= -->
+
+                <h3 class="section">Customer Details</h3>
+
+                <div class="grid">
+
+                    <lightning-input-field field-name="Shipping_Partner__c"></lightning-input-field>
+                  <!--  <lightning-input-field field-name="Billing_Address__c"></lightning-input-field> -->
+                </div>
+
+                <!-- ================= SECTION 2 ================= -->
+
+                <h3 class="section">Logistics Details</h3>
+
+                <div class="grid">
+
+                    <lightning-input-field field-name="Transport_type__c"></lightning-input-field>
+                    <lightning-input-field field-name="Shipping_Partner_n__c"></lightning-input-field>
+
+                    <lightning-input-field field-name="Logisctics_Shipping_No__c"></lightning-input-field>
+                    <lightning-input-field field-name="Tracking_Number__c"></lightning-input-field>
+
+                    <lightning-input-field field-name="Pickup_date__c"></lightning-input-field>
+                    <lightning-input-field field-name="Weight_of_the_Shipment__c"></lightning-input-field>
+
+                    <lightning-input-field field-name="Refinery__c"></lightning-input-field>
+
+                </div>
+
+                <!-- ================= SECTION 3 ================= -->
+
+                <h3 class="section">Import Details</h3>
+
+                <div class="grid">
+
+                    <lightning-input-field field-name="Import__c"></lightning-input-field>
+                    <lightning-input-field field-name="Date_Of_Import__c"></lightning-input-field>
+
+                    <lightning-input-field field-name="Inward_Date__c"></lightning-input-field>
+                    <lightning-input-field field-name="Digi_Gold_loc_Inward_No__c"></lightning-input-field>
+
+                </div>
+
+                <!-- ================= SECTION 4 ================= -->
+
+                <h3 class="section">Shipper Details</h3>
+
+                <div class="grid">
+
+                    <lightning-input-field field-name="Shipper_Name__c" required =true></lightning-input-field>
+                    <lightning-input-field field-name="Shipper_Address__c" required =true></lightning-input-field>
+
+                    <lightning-input-field field-name="Shipper_Email__c" required =true></lightning-input-field>
+                    <lightning-input-field field-name="Shipper_Mobile_Number__c" required =true></lightning-input-field>
+
+                    <lightning-input-field field-name="Type_of_document_for_KYC__c" required =true></lightning-input-field>
+                    <lightning-input-field field-name="Reference_Doc_Number__c" required =true></lightning-input-field>
+
+                </div>
+
+               <div style="padding-left:300px; margin-top:8px;">
+
+                <lightning-file-upload
+                    label="Upload KYC Document (Mandatory)"
+                    record-id={recordId}
+                    onuploadfinished={handleKycUpload} required =true>
+                </lightning-file-upload>
+
+            </div>
+                
+               
+
+                <!-- ================= SECTION 6 ================= -->
+
+                <h3 class="section">BVC Warehouse Details</h3>
+
+                <div class="grid">
+
+                    <lightning-input-field field-name="Received_By__c"></lightning-input-field>
+                    <lightning-input-field field-name="Hub__c"></lightning-input-field>
+
+                    <lightning-input-field field-name="Rack_Number__c"></lightning-input-field>
+                    <lightning-input-field field-name="Batch_Number__c"></lightning-input-field>
+
+                    <lightning-input-field field-name="Remarks__c"></lightning-input-field>
+
+                </div>
+
+                <div class="footer">
+                   <lightning-button label="Cancel" onclick={handleCancel}  class="slds-m-right_small"></lightning-button>
+                   <lightning-button variant="brand" label="Add Invoice" onclick={handleAddInvoice}></lightning-button>
+                  
+                </div>
+
+            </lightning-record-edit-form>
+
+        </lightning-card>
+
+    </template>
+
+    <!-- ================= SCREEN 2 — INVOICE ================= -->
+
+   <template if:true={isScreen2}>
+
+<div class="invoice-wrapper">
+
+    <!-- HEADER -->
+    <div class="invoice-header">
+
+        <div>
+            <h1>Invoice Details</h1>
+            <p>Manage and upload your invoice documents.</p>
+        </div>
+
+        <div class="invoice-total">
+            <span>Total Invoice Value</span>
+            <h2>₹{totalInvoiceValue}</h2>
+        </div>
+
+    </div>
+
+    <!-- INVOICE CARDS -->
+    <template for:each={invoices} for:item="inv" for:index="index">
+
+        <div key={inv.tempId} class="invoice-card">
+
+            <div class="invoice-card-header">
+
+                <div class="invoice-number">
+                   {inv.displayIndex}
+                </div>
+
+                <h3>Invoice Details - {inv.displayIndex}</h3>
+
+                <lightning-button-icon
+                    icon-name="utility:delete"
+                    alternative-text="Delete"
+                    data-id={inv.tempId}
+                    onclick={removeInvoice}>
+                </lightning-button-icon>
+
+            </div>
+
+            <div class="invoice-grid">
+
+                <lightning-input
+                    label="Invoice Number"
+                    required
+                    data-id={inv.tempId}
+                    data-field="invoiceNo"
+                    onchange={handleInvoiceChange}>
+                </lightning-input>
+
+                <lightning-input
+                    label="Invoice Value (INR)"
+                    type="number"
+                    required
+                    data-id={inv.tempId}
+                    data-field="amount"
+                    onchange={handleInvoiceChange}>
+                </lightning-input>
+
+                <lightning-input
+                    label="Invoice Date"
+                    type="date"
+                    required
+                    data-id={inv.tempId}
+                    data-field="invoiceDate"
+                    onchange={handleInvoiceChange}>
+                </lightning-input>
+
+                <lightning-combobox
+                    label="Type Of Document"
+                    options={docOptions}
+                    required
+                    data-id={inv.tempId}
+                    data-field="docType"
+                    onchange={handleInvoiceChange}>
+                </lightning-combobox>
+
+            </div>
+
+            <lightning-file-upload
+                label="Upload Document"
+                data-id={inv.tempId}
+               onuploadfinished={handleInvoiceFile}>
+            </lightning-file-upload>
+
+        </div>
+
+    </template>
+
+    <!-- FOOTER -->
+    <div class="invoice-footer">
+
+        <lightning-button
+            label="+ Add Invoice"
+            variant="brand"
+            onclick={addInvoice} class="slds-m-right_small">
+        </lightning-button>
+
+        <lightning-button
+            variant="success"
+            label="Save"
+            onclick={savePO}>
+        </lightning-button>
+
+    </div>
+
+</div>
+
+</template>
+
+</template>

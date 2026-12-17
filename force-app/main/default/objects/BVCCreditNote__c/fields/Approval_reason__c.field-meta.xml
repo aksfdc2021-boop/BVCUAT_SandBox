@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_reason__c</fullName>
+    <label>Approval reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ACR Billing (ACR Rate)</fullName>
+                <default>false</default>
+                <label>ACR Billing (ACR Rate)</label>
+            </value>
+            <value>
+                <fullName>ACR Billing (Standrad Rate)</fullName>
+                <default>false</default>
+                <label>ACR Billing (Standrad Rate)</label>
+            </value>
+            <value>
+                <fullName>Balance Reduction in ACR</fullName>
+                <default>false</default>
+                <label>Balance Reduction in ACR</label>
+            </value>
+            <value>
+                <fullName>Invoice Date Change</fullName>
+                <default>false</default>
+                <label>Invoice Date Change</label>
+            </value>
+            <value>
+                <fullName>Billing Address Change</fullName>
+                <default>false</default>
+                <label>Billing Address Change</label>
+            </value>
+            <value>
+                <fullName>System Error</fullName>
+                <default>false</default>
+                <label>System Error</label>
+            </value>
+            <value>
+                <fullName>ACR Invoice Cancellation</fullName>
+                <default>false</default>
+                <label>ACR Invoice Cancellation</label>
+            </value>
+            <value>
+                <fullName>Customer Change</fullName>
+                <default>false</default>
+                <label>Customer Change</label>
+            </value>
+            <value>
+                <fullName>Shipment Data Entry Error</fullName>
+                <default>false</default>
+                <label>Shipment Data Entry Error</label>
+            </value>
+            <value>
+                <fullName>Duplicate Billing</fullName>
+                <default>false</default>
+                <label>Duplicate Billing</label>
+            </value>
+            <value>
+                <fullName>Offline Charges Credit</fullName>
+                <default>false</default>
+                <label>Offline Charges Credit</label>
+            </value>
+            <value>
+                <fullName>Non-ACR Invoice Cancellation</fullName>
+                <default>false</default>
+                <label>Non-ACR Invoice Cancellation</label>
+            </value>
+            <value>
+                <fullName>Rate Change</fullName>
+                <default>false</default>
+                <label>Rate Change</label>
+            </value>
+            <value>
+                <fullName>Discount</fullName>
+                <default>false</default>
+                <label>Discount</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

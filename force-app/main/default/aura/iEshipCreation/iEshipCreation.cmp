@@ -1,0 +1,5 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction,lightning:isUrlAddressable" access="global" >
+    <lightning:card title="IEShip Shipment">
+        <c:ieShipCreateForm onclose="{!c.closeModal}"/>
+    </lightning:card>
+</aura:component>

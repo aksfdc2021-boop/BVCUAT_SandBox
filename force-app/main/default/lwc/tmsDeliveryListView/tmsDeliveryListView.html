@@ -1,0 +1,91 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 03-21-2022
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+  Modifications Log 
+  Ver   Date         Author                               Modification
+  1.0   06-08-2021   ChangeMeIn@UserSettingsUnder.SFDoc   Initial Version
+-->
+<template>
+	<template if:true={isFirst}>
+		<lightning-card title="Deliveries" icon-name="standard:asset_object">
+			
+			<lightning-datatable data={deliveryRecord} columns={columns} key-field="id"
+				onrowselection={getSelectedName}></lightning-datatable>
+			<div slot="footer"
+				class="slds-wrap slds-grid slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12">
+				<div class="slds-size_1-of-2 ">
+					<lightning-button class="slds-float_left" label="Refresh" variant="brand" onclick={handleRefresh}></lightning-button>
+					<lightning-button class="slds-float_right" variant="brand" label="Next" disabled={disableNext} onclick={fileDetails}>
+					</lightning-button>
+
+				</div>
+			</div>
+
+		</lightning-card>
+	</template>
+
+
+	<template if:true={scanBag}>
+		<lightning-card title="Accept Delivery" icon-name="standard:asset_object">
+
+			<div class="slds-grid slds-gutters slds-m-left_medium">
+				<div class="slds-col">
+					<span>
+						<lightning-button class="slds-float_left" label="Back" variant="brand" onclick={handleBack}></lightning-button>
+					</span>
+				</div>
+				<div class="slds-col">
+					<span>
+						<lightning-button class="slds-float_left" variant="brand" label="Scan Bag" onclick={bagScanning}></lightning-button>
+					</span>
+				</div>			
+			</div>
+
+			<template if:true={isLoading}>
+				<lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+			</template>
+
+
+			<template if:true={allBags}>
+				<div class="scroll-container">
+					<table class="slds-table">
+						<tbody>
+							<tr>
+								<th class="slds-checkbox-cell"></th>
+								<th>SB Number</th>
+								<th>Shipping Note Number</th>
+							</tr>
+							<template for:each={bagRecords} for:item="item">
+								<tr key={item.Id}>
+									<td class="slds-checkbox-cell"><input type="checkbox" value={item} name={item}
+                                                checked={item.checkId} disabled><label></label> </td>
+									<td>{item.Secure_Packaging_Identifier__c}</td>
+									<td>{item.Shipping_Note_Number__c}</td>
+								</tr>
+							</template>
+						</tbody>
+					</table>
+				</div>
+				<br />
+
+				<div slot="footer">
+					<template if:true={showNextButton}>
+						<center>
+							<lightning-button  label="Save" variant="brand" onclick={saveClick}>
+							</lightning-button> <br/> <br/><br/>
+							<lightning-button  label="End Accept Deliveries"  variant="brand" onclick={handleClickUpdated}>
+							</lightning-button>
+						</center>
+					</template>					
+				</div>
+			</template>
+		</lightning-card>
+	</template>
+	<br />
+
+
+
+</template>

@@ -1,0 +1,177 @@
+<template>
+    <lightning-card title="Track Air Waybill" icon-name="utility:plane">
+        <div class="slds-m-around_medium">
+
+            <!-- Step 2: Search -->
+            <div class="slds-grid slds-gutters slds-p-bottom_small">
+                <div class="slds-col slds-size_1-of-6">
+                    <lightning-input label="Prefix" value={awbPrefix} onchange={handlePrefixChange}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_2-of-6">
+                    <lightning-input label="AWB No" value={awbInput} onchange={handleInputChange}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-6 slds-p-top_large">
+                    <lightning-button label="Track" variant="brand" onclick={handleSearch}></lightning-button>
+                     <lightning-button class="slds-m-left_small" label="Refresh" variant="neutral" icon-name="utility:refresh"  onclick={handleRefresh}></lightning-button>
+                </div>
+              
+                <div class="slds-col slds-size_2-of-6 slds-p-top_large slds-text-color_weak">
+                    
+                </div>
+            </div>
+         <template if:true={hasError}>
+            <div class="error-box">
+                <lightning-icon 
+                    icon-name="utility:error" 
+                    size="small" 
+                    class="error-icon">
+                </lightning-icon>
+                <span class="error-text">{errorMessage}</span>
+            </div>
+        </template>
+            <!-- Step 3: Tracking Page -->
+            <template if:true={trackingData}>
+                <!-- Summary Card -->
+                <div class="slds-box slds-theme_default slds-m-bottom_medium">
+                    <div class="slds-grid slds-wrap slds-grid_align-space">
+                        <!-- Origin -->
+                        <div class="slds-col slds-size_4-of-12 slds-text-align_center">
+                         <span class="bckclr">Origin Airport</span>
+                            <h3>{origin}</h3>
+                            <p>{OriginairportName}</p>
+                          <!--  <template for:each={statusFlowLeft} for:item="step">
+                                <div key={step.status} class="status-box">{step.label}</div>
+                            </template> -->
+                        </div>
+
+                        <!-- Airplane -->
+                        <div class="slds-col slds-size_4-of-12 slds-text-align_center">
+                            <lightning-icon icon-name="utility:airplane" alternative-text="Airplane"></lightning-icon>
+                        </div>
+
+                        <!-- Destination -->
+                        <div class="slds-col slds-size_4-of-12 slds-text-align_center">
+                            <span class="bckclr">Destination Airport</span>
+                            <h3>{destination}</h3>
+                            <p>{destairportName}</p>
+                         <!--  <template for:each={statusFlowRight} for:item="step">
+                                <div key={step.status} class="status-box">{step.label}</div>
+                            </template>   -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AWB Detail -->
+                <div class="slds-box slds-theme_shade slds-m-bottom_medium">
+                    <div class="awb-header">
+                      <h2>
+                        AWB:  <span class="bckclr">{awbNumber} ({origin}-{destination})</span>
+                    </h2>
+                    <h2>
+                         Pieces: <span class="bckclr">{pieces} P</span>  
+                    </h2>
+                    <h2>
+                       Pieces Weight: <span class="bckclr">{weight}</span>
+                    </h2>
+                    </div>
+                    
+                   
+                </div>
+
+                <!-- Last Activity -->
+                <div class="slds-box slds-theme_shade slds-m-bottom_medium">
+                    <div class="awb-header">
+                       <h3> Last Activity: <span class="bckclr">{lastActivity}</span>
+                    </h3>
+                    <h3>Description: <span class="bckclr">{Description}</span>
+                    </h3>
+                    </div>
+                    
+                </div>
+
+                <!-- Booking and Acceptance Table -->
+                <div class="slds-box slds-m-bottom_medium booking-box">
+                    <h3>Booking and Acceptance Information</h3>
+                    <lightning-datatable
+                        key-field="id"
+                        data={bookingData}
+                        columns={bookingColumns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+                <div class="slds-box slds-m-bottom_medium booking-box">
+                    <h3>Status History</h3>
+                    <lightning-datatable
+                        key-field="id"
+                        data={table1Data}
+                        columns={table1Columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+                <div class="slds-box slds-m-bottom_medium booking-box">
+                    <h3>Delivery Orders</h3>
+                    <lightning-datatable
+                        key-field="id"
+                        data={table9Data}
+                        columns={table9Columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+              
+
+                <!-- Status History Table -->
+             <!--  <div class="slds-box booking-box">
+                    <h3>Status History</h3>
+                    <lightning-datatable
+                        key-field="id"
+                        data={historyData}
+                        columns={historyColumns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>  
+                <div class="slds-box booking-box">
+                    <h3>Stations & Milestones</h3>
+                    <lightning-datatable
+                        key-field="SrNo"
+                        data={table3Data}
+                        columns={table3Columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div> -->
+            </template>
+           
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template if:true={hasShipments}>
+                <div class="table-section">
+                    <div class="booking-box">
+                        <h3>Related Shipments</h3>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered ">
+                        <thead>
+                            <tr>
+                                <th>AWB</th>
+                                <th>Shipment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={relatedShipments} for:item="row">
+                                <tr key={row.AwbId}>
+                                    <td>{row.AwbCode}</td>
+                                    <td>{row.ShipmentName}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                    </div>
+                   
+                </div>
+            </template>
+            
+            
+
+        </div>
+        
+    </lightning-card>
+</template>

@@ -1,0 +1,166 @@
+<template>
+    <div class="slds-m-top_small slds-text-align_center print-hide" lwc:if={showRecords}>
+        <lightning-button variant="brand" label="Download PDF" disabled={disableButton} onclick={openPdf}> </lightning-button>
+    </div>
+        <!-- Print only THIS section -->
+    <!-- <div class="a4-page"> -->
+    <div class="page-margins"> 
+        <template lwc:if={showRecords}> 
+            <template for:each={formattedShipList} for:item="ship" class="list-item"> 
+                <table key={ship.Id} class="custom-table address_font" cellspacing="0" cellpadding="0" border="1">            
+                    <!-- Header Row -->
+                    <tr>
+                        <td colspan="2" class="pad-center">BVC Logistics Pvt Ltd</td>
+                        <td colspan="2" class="pad-center">Shipping Note Number</td>
+                        <td colspan="3" class="pad-center">Date</td>
+                    </tr>
+                    <tr>
+                        <td class="pad-center" rowspan="2"><img src={BVC_New_Doc} alt="My Logo" style="width:50px;" /></td>
+                        <td class="pad-left"><b>1800-123-2711</b></td>
+                        <td colspan="2" rowspan="2" class="pad-center">
+                            <c-barcode-generator record-id={ship.Id} object-api-name='Shipment__c'></c-barcode-generator>
+                        </td>
+                        <td colspan="3" rowspan="2" class="pad-center">{ship.formattedDate}</td>
+                    </tr>
+                    <tr>
+                        <td class="pad-left"><b>care@bvclogistics.com</b></td>
+                    </tr> 
+                    <tr>
+                        <td class="pad-left"> <b>www.bvclogistics.com </b></td>
+                        <td colspan="6"> </td>
+                    </tr>  
+                    <tr>
+                        <td class="pad-center" colspan="2"> Bill To</td>
+                        <td class="pad-center" colspan="2"> Origin </td>
+                        <td class="pad-center" colspan="3"> Destination </td>
+                    </tr>   
+                    <tr>
+                        <td class="pad-left wrap-text" colspan="2"> 
+                            <b>
+                                <div lwc:if={ship.Billing_Address__c}>
+                                {ship.Billing_Account__r.name} <br/>
+                                {ship.Billing_Address__r.ADDRESS1__c},{ship.Billing_Address__r.ADDRESS2__c}<br/>
+                                {ship.Billing_Address__r.CITY__c}, {ship.Billing_Address__r.STATE__c}, {ship.Billing_Address__r.PINCODE__c}<br/>
+                                Mobile: {ship.Billing_Address__r.MOBILE1__c}
+                                </div>                            
+                            </b>
+                        </td>
+                        <td class="pad-left wrap-text" colspan="2"> 
+                            <b> <div lwc:if={ship.Shipper_Name_TMS__c}> 
+                                    {ship.Shipper_Name_TMS__r.name}<br/>                                 
+                                    {ship.Origin_Address_Line_1__c},{ship.Origin_Address_Line_2__c}<br/>
+                                    {ship.Origin_Address_City__c},{ship.Origin_Address_State__c},{ship.Origin_Address_Pincode__c}<br/>
+                                    Mobile: {ship.Origin_Address_Phone__c} 
+                                    </div>
+                            </b> 
+                        </td>
+                        <td class="pad-left wrap-text" colspan="3"> 
+                            <b> <div lwc:if={ship.Consignee_Name_TMS__c}> 
+                                    {ship.Consignee_Name_TMS__r.name}<br/>  
+                                    {ship.Destination_Address_Line1__c},{ship.Destination_Address_Line_2__c}<br/>
+                                    {ship.Destination_Address_City__c},{ship.Destination_Address_State__c},{ship.Destination_Address_Pincode__c}<br/>
+                                    Mobile: {ship.Destination_Address_Phone__c} 
+                                </div>
+                            </b>    
+                         </td>
+                    </tr>  
+                    
+                    <tr>
+                        <th  class="pad-center">Product Description</th>
+                        <th  class="pad-center">No. of Packages</th>
+                        <th  class="pad-center">Invoice Value  </th>
+                        <th  class="pad-center">Net Weight </th>
+                        <th  class="pad-center">Gross Weight </th>
+                        <th  class="pad-center">Insurance by</th>
+                        <th  class="pad-center">BVC Service</th>
+                    </tr>
+
+                                       
+                    <tr>
+                        <td class="pad-left"> {ship.Product_Description__c} </td>
+                        <td class="pad-left"> {ship.Number_of_Packages__c} </td>
+                        <td class="pad-left"> {ship.Shipment_Value__c} </td>
+                        <td class="pad-left"> {ship.Net_Weight__c} {ship.Net_Weight__c}</td>
+                        <td class="pad-left"> {ship.Gross_Weight__c} {ship.Gross_Weight_UOM_TMS__c}</td>
+                        <td class="pad-left"> {ship.Insurance_By__c}  </td>
+                        <td class="pad-left"> {ship.Customer_Product_Category__c}  </td>
+                    </tr> 
+                    <tr>
+                        <td class="pad-center" colspan="2"> Shipper Acknowledgement</td>
+                        <td class="pad-center" colspan="2"> Delivery Acknowledgement </td>
+                        <td class="pad-center" colspan="3"> Additional Information </td>
+                    </tr>  
+                    <tr>
+                        <td class="pad-left"> Date </td>
+                        <td class="pad-left"> <div lwc:if={ship.Pickup__c}>  {ship.Pickup__r.Email_Sent_Date_Time__c} </div></td>
+                        <td class="pad-left"> Date</td>
+                        <td class="pad-left">  </td>
+                        <td colspan="3" rowspan="3" class="pad-left wrap-text"> {ship.Reference_1__c} </td>
+                    </tr> 
+                    <tr>
+                        <td class="pad-left"> Sender ID & Full Name </td>
+                        <td class="pad-left"> 
+                            <template lwc:if={ship.Pickup__c}> 
+                                <div lwc:if={ship.Pickup__r.Shipper_Name1__c}>
+                                    {ship.Pickup__r.Shipper_Name1__r.Name}  
+                                 </div>
+                            </template> 
+                        </td>
+                        <td class="pad-left"> Receiver ID & Full Name</td>
+                        <td class="pad-left">  </td>
+                    </tr> 
+                    <tr>
+                        <td class="pad-left"> Sign & Company Stamp </td>
+                        <td class="pad-left">  </td>
+                        <td class="pad-left"> Sign & Company Stamp</td>
+                        <td class="pad-left">  </td>
+                    </tr>
+                    <tr>
+                        <td class="pad-center" colspan="4"> BVC Acknowledgement</td>
+                        <td class="pad-center" colspan="3"> BVC Secure Bag & Secure Seal Numbers </td>
+                    </tr>   
+                    <tr>
+                        <td class="pad-center" colspan="2"> RECEIVED BY</td>
+                        <td class="pad-center" colspan="2"> DELIVERED BY </td>
+                        <td class="pad-center" colspan="3" rowspan="3"> {ship.Secure_Bags__c} </td>
+                    </tr>  
+            <!--  -->
+                    <tr>
+                        <td class="pad-left"> Full Name & Employee ID </td>
+                        <td class="pad-left"> 
+                            <div lwc:if={ship.Pickup__c}>{ship.Pickup__r.Receiver_Name__c} </div>
+                            </td>
+                        <td class="pad-left"> Full Name & Employee ID</td>
+                        <td class="pad-left">  </td>
+                    </tr> 
+                    <tr>
+                        <td class="pad-left"> Signature </td>
+                        <td class="pad-left">  </td>
+                        <td class="pad-left"> Signature</td>
+                        <td class="pad-left">  </td>
+                    </tr> 
+
+                   <tr>
+                        <td colspan="2" class="pad-center">Origin Hub</td>
+                        <td colspan="2" class="pad-center">Destination Hub</td>
+                        <td colspan="3" class="pad-center">Pickup Name</td>
+                    </tr>
+                   <tr>
+                        <td colspan="2" class="pad-center">
+                            <div lwc:if={ship.Origin_Hub__c}>{ship.Origin_Hub__r.Name} </div>
+                        </td>
+                        <td colspan="2" class="pad-center">
+                            <div lwc:if={ship.Destination_Hub__c}>{ship.Destination_Hub__r.Name} </div>
+                        </td>
+                        <td colspan="3" class="pad-center">
+                            <div lwc:if={ship.Pickup__c}>{ship.Pickup__r.Name} </div> 
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="7" class="pad-center"> Accepting BVC's Terms & Conditions on www.bvclogistics.com </td>
+                    </tr>
+                </table> 
+            </template>
+        </template>
+    </div>
+</template>

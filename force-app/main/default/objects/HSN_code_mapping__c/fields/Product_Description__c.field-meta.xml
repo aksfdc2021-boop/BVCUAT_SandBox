@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Description__c</fullName>
+    <label>Product Description</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Service_Code__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Jewellery Related Products</fullName>
+                <default>false</default>
+                <label>Jewellery Related Products</label>
+            </value>
+            <value>
+                <fullName>ROUGH DIAMOND</fullName>
+                <default>false</default>
+                <label>ROUGH DIAMOND</label>
+            </value>
+            <value>
+                <fullName>Cut &amp; Polished Diamonds</fullName>
+                <default>false</default>
+                <label>Cut &amp; Polished Diamonds</label>
+            </value>
+            <value>
+                <fullName>Precious Stones</fullName>
+                <default>false</default>
+                <label>Precious Stones</label>
+            </value>
+            <value>
+                <fullName>Silver Granules</fullName>
+                <default>false</default>
+                <label>Silver Granules</label>
+            </value>
+            <value>
+                <fullName>Silver Bar</fullName>
+                <default>false</default>
+                <label>Silver Bar</label>
+            </value>
+            <value>
+                <fullName>Silver Jewellery</fullName>
+                <default>false</default>
+                <label>Silver Jewellery</label>
+            </value>
+            <value>
+                <fullName>GOLD BAR</fullName>
+                <default>false</default>
+                <label>GOLD BAR</label>
+            </value>
+            <value>
+                <fullName>GOLD JEWELLERY</fullName>
+                <default>false</default>
+                <label>GOLD JEWELLERY</label>
+            </value>
+            <value>
+                <fullName>Platinum Jewellery</fullName>
+                <default>false</default>
+                <label>Platinum Jewellery</label>
+            </value>
+            <value>
+                <fullName>DIAMOND JEWELLERY</fullName>
+                <default>false</default>
+                <label>DIAMOND JEWELLERY</label>
+            </value>
+            <value>
+                <fullName>Multiple Fine Jewellery Products</fullName>
+                <default>false</default>
+                <label>Multiple Fine Jewellery Products</label>
+            </value>
+            <value>
+                <fullName>Rough / Industrial Diamond</fullName>
+                <default>false</default>
+                <label>Rough / Industrial Diamond</label>
+            </value>
+            <value>
+                <fullName>Imitation Jewellery</fullName>
+                <default>false</default>
+                <label>Imitation Jewellery</label>
+            </value>
+            <value>
+                <fullName>Silver Coin</fullName>
+                <default>false</default>
+                <label>Silver Coin</label>
+            </value>
+            <value>
+                <fullName>Gold Coin</fullName>
+                <default>false</default>
+                <label>Gold Coin</label>
+            </value>
+            <value>
+                <fullName>Diamond Powder</fullName>
+                <default>false</default>
+                <label>Diamond Powder</label>
+            </value>
+            <value>
+                <fullName>Diamonds, unsorted</fullName>
+                <default>false</default>
+                <label>Diamonds, unsorted</label>
+            </value>
+            <value>
+                <fullName>Non-industrial diamonds, unworked or simply sawn</fullName>
+                <default>false</default>
+                <label>Non-industrial diamonds, unworked or simply sawn</label>
+            </value>
+            <value>
+                <fullName>Non-industrial diamonds, cut or otherwise worked</fullName>
+                <default>false</default>
+                <label>Non-industrial diamonds, cut or otherwise worked</label>
+            </value>
+            <value>
+                <fullName>Non-industrial diamonds, other</fullName>
+                <default>false</default>
+                <label>Non-industrial diamonds, other</label>
+            </value>
+            <value>
+                <fullName>Industrial diamonds, crushed</fullName>
+                <default>false</default>
+                <label>Industrial diamonds, crushed</label>
+            </value>
+            <value>
+                <fullName>Industrial diamonds, unworked, sorted</fullName>
+                <default>false</default>
+                <label>Industrial diamonds, unworked, sorted</label>
+            </value>
+            <value>
+                <fullName>Industrial diamonds, unworked, unsorted</fullName>
+                <default>false</default>
+                <label>Industrial diamonds, unworked, unsorted</label>
+            </value>
+            <value>
+                <fullName>Industrial diamonds, other</fullName>
+                <default>false</default>
+                <label>Industrial diamonds, other</label>
+            </value>
+            <value>
+                <fullName>Natural pearls, unworked</fullName>
+                <default>false</default>
+                <label>Natural pearls, unworked</label>
+            </value>
+            <value>
+                <fullName>Natural pearls, worked</fullName>
+                <default>false</default>
+                <label>Natural pearls, worked</label>
+            </value>
+            <value>
+                <fullName>Cultured pearls, unworked</fullName>
+                <default>false</default>
+                <label>Cultured pearls, unworked</label>
+            </value>
+            <value>
+                <fullName>Cultured pearls, worked</fullName>
+                <default>false</default>
+                <label>Cultured pearls, worked</label>
+            </value>
+            <value>
+                <fullName>Articles of precious or semi-precious stones</fullName>
+                <default>false</default>
+                <label>Articles of precious or semi-precious stones</label>
+            </value>
+            <value>
+                <fullName>Articles of base metal clad with precious metal</fullName>
+                <default>false</default>
+                <label>Articles of base metal clad with precious metal</label>
+            </value>
+            <value>
+                <fullName>Imitation jewellery of base metal</fullName>
+                <default>false</default>
+                <label>Imitation jewellery of base metal</label>
+            </value>
+            <value>
+                <fullName>Other imitation jewellery of base metal</fullName>
+                <default>false</default>
+                <label>Other imitation jewellery of base metal</label>
+            </value>
+            <value>
+                <fullName>Other imitation jewellery</fullName>
+                <default>false</default>
+                <label>Other imitation jewellery</label>
+            </value>
+            <value>
+                <fullName>Coin, not being legal tender (silver)</fullName>
+                <default>false</default>
+                <label>Coin, not being legal tender (silver)</label>
+            </value>
+            <value>
+                <fullName>Other coin (silver)</fullName>
+                <default>false</default>
+                <label>Other coin (silver)</label>
+            </value>
+            <value>
+                <fullName>Coin, not being legal tender (gold)</fullName>
+                <default>false</default>
+                <label>Coin, not being legal tender (gold)</label>
+            </value>
+            <value>
+                <fullName>Other coin (gold)</fullName>
+                <default>false</default>
+                <label>Other coin (gold)</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <controllingFieldValue>SilverSHIP</controllingFieldValue>
+            <valueName>Jewellery Related Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>ROUGH DIAMOND</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Cut &amp; Polished Diamonds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Precious Stones</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>GOLD BAR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>GOLD JEWELLERY</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Platinum Jewellery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>DIAMOND JEWELLERY</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Multiple Fine Jewellery Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Diamonds, unsorted</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Non-industrial diamonds, unworked or simply sawn</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Non-industrial diamonds, cut or otherwise worked</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Non-industrial diamonds, other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Industrial diamonds, crushed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Industrial diamonds, unworked, sorted</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Industrial diamonds, unworked, unsorted</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Industrial diamonds, other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Natural pearls, unworked</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Natural pearls, worked</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Cultured pearls, unworked</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Cultured pearls, worked</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Articles of precious or semi-precious stones</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ValSHIP</controllingFieldValue>
+            <valueName>Articles of base metal clad with precious metal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SilverSHIP</controllingFieldValue>
+            <valueName>Silver Granules</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SilverSHIP</controllingFieldValue>
+            <valueName>Silver Bar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SilverSHIP</controllingFieldValue>
+            <valueName>Silver Jewellery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SilverSHIP</controllingFieldValue>
+            <valueName>Imitation jewellery of base metal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SilverSHIP</controllingFieldValue>
+            <valueName>Other imitation jewellery of base metal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SilverSHIP</controllingFieldValue>
+            <valueName>Other imitation jewellery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SilverSHIP</controllingFieldValue>
+            <valueName>Coin, not being legal tender (silver)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SilverSHIP</controllingFieldValue>
+            <valueName>Other coin (silver)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>GoldSHIP</controllingFieldValue>
+            <valueName>Coin, not being legal tender (gold)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>GoldSHIP</controllingFieldValue>
+            <valueName>Other coin (gold)</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

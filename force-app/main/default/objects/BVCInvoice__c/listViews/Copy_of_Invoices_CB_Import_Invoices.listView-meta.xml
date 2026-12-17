@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_Invoices_CB_Import_Invoices</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>BVC_CB_Pre_Tax_No__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>ST_Invoice_Series__c</columns>
+    <columns>Status__c</columns>
+    <columns>EY_Tax_Calculation_Status__c</columns>
+    <columns>Total_Amount_With_Tax__c</columns>
+    <columns>Invoice_Doc_URL__c</columns>
+    <columns>BVC_CB_Invoice_Value__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>BVC_CB_Is_CB_Invoice__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Operation_Type__c</field>
+        <operation>equals</operation>
+        <value>Export</value>
+    </filters>
+    <label>CB Export Invoices</label>
+</ListView>

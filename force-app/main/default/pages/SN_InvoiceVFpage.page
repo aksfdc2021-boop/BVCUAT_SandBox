@@ -1,0 +1,275 @@
+<apex:page renderAs="pdf">
+    <html>
+        <head>
+            <meta charset="UTF-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+            <style type="text/css" media="print">
+                @page {
+                    size: 8.30in 12.10in;
+                    margin: 0.5cm;
+                }
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+            </style>
+        </head>
+        <body>
+            
+            <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th style="border: 1px solid #000; padding: 8px;text-align: center;font-size: 11px">BVC Logistics Pvt. Ltd. <br/>
+                <div style="vertical-align: top;max-height: 170px;text-align: center;font-size: 8px">
+                    Registered Address: Unit No. 1102, Solitaire Corporate Park, 167, Guru Hargovindji Marg, Andheri, Mumbai ,<br/> Email: <br/> Website:
+                    <br/> PAN No.:AAACB2350H <br/> CIN:U99999MH1975PTC018691 <br/> GST Address:UNIT NO 1102, GROUND FLOOR, SOLITAIRE CORPORATE PARK, SOLITAIRE CORPORATE PARK, CHAKALA, ANDHERI EAST, Mumbai Suburban, Maharashtra, 400093, GSTIN No. :27AABCB7286R1ZV
+                    State: State Code:27 GSTIN Type:Normal
+                </div>
+
+
+            </th>
+
+        </tr>
+    </thead>
+
+</table><br/>
+<table style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th colspan='6' style="border: 1px solid #000; padding: 8px;text-align: center;font-size:9px">Tax Invoice</th>
+            <th colspan='6' style="border: 1px solid #000; padding: 8px;font-size:9px;text-align: center;">ORIGINAL INVOICE FOR RECIPIENT</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan='6' style="border: 1px solid #000; padding: 8px;font-size:10px">
+                BILL TO: <br/> 
+                ADDRESS: <br/> 
+                CITY: Visakhapatnam<br/>
+                PIN.:
+                <br/> STATE:
+                <br/> COUNTRY:
+                <br/> GSTIN:
+                <br/> STATE CODE:
+                <br/> GSTIN Type:
+                <br/> PAN NO:
+
+
+            </td>
+            <td colspan='6' style="border: 1px solid #000; padding: 8px;font-size:10px">
+                INVOICE SERIAL No.: 
+                <br/> IRN: 
+                <br/> PAYMENT TERMS: 
+                <br/> PAYMENT DUE DATE:
+                <br/> INVOICE DATE:
+                <br/> PLACE OF SUPPLY:
+                <br/> STATE OF SUPPLY:
+                <br/> Notes:
+            </td>
+        </tr>
+        <tr>
+            <td colspan='6' style="border: 1px solid #000; padding: 8px;font-size:10px">
+                SHIPPER:<br/> ADDRESS:
+                <br/> CITY:
+                <br/> PIN:
+                <br/> STATE:
+                <br/> COUNTRY:
+                <br/> CODE:
+                <br/> GSTIN NO:<br/> PAN No:
+
+
+            </td>
+            <td colspan='6' style="border: 1px solid #000; padding: 8px;font-size:10px">
+                CONSIGNEE::<br/> ADDRESS:
+                <br/> CITY:
+                <br/> PIN:
+                <br/> STATE:
+                <br/> COUNTRY:
+                <br/> CODE:
+                <br/> GSTIN NO:<br/> PAN No:
+            </td>
+        </tr>
+        <tr>
+            <th colspan='12' style="border: 1px solid #000; padding: 8px;text-align: center;font-size:9px">
+                SHIPMENT DETAILS
+            </th>
+        </tr>
+        <tr>
+            <td colspan='6' style="border: 1px solid #000; padding: 8px;font-size:10px">
+                SN NO:<br/>
+                BVC PRODUCT:<br/>
+                ORIGIN CITY:<br/>
+                ORIGIN PIN:<br/>
+                ORIGIN TYPE:<br/>
+                GRS WT.:<br/>
+                GRS WT UOM:<br/>
+                LIABILITY COVER BY
+                BVC:<br/>
+                ITEM DESCRIPTION:
+            </td>
+          <td colspan='6' style="border: 1px solid #000; padding: 8px;font-size:10px">
+               Date::<br/>
+                BVC SERVICE HUB:<br/>
+                DESTINATION CITY:<br/>
+                DESTINATION PIN:<br/>
+                DESTINATION TYPE:<br/>
+                NET WT.:<br/>
+                NET WT UOM:<br/>
+                No Of PKGS:<br/>
+                SHIPMENT VALUE::
+            </td>
+
+        </tr>
+        <!-- Add more rows as needed -->
+    </tbody>
+</table><br/>
+<table style="width: 100%; border-collapse: collapse;">
+     <tbody>
+          <tr>
+            <th rowspan="2" colspan='2' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">PARTICULARS OF CHARGES</th>
+            <th rowspan="2"  colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">HSN CODE</th>
+            <th rowspan="2" colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">TAXABLE<br/> VALUE</th>
+            <th rowspan="2" colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">NON-TAX<br/>.VALUE</th>
+            <th colspan='2' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">CGST </th>
+            <th colspan='2'  style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">SGST</th>
+            <th colspan='2' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">IGST</th>
+            <th colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"> Total</th>
+            
+            
+        </tr>
+        <tr>
+           
+            <th colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">Rate%</th>
+            <th colspan='1'  style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">Amount</th>
+            <th colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">Rate%</th>
+            <th colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"> Amount</th>
+            <th colspan='1'  style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">Rate%</th>
+            <th colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">Amount</th>
+            <th colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"> Amount</th>
+            
+            
+        </tr>
+        <tr>
+            <td colspan='2' style="border: 1px solid #000; padding: 8px;text-align:left;font-size:8px">PARTICULARS OF CHARGES</td>
+            <td  colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">HSN CODE</td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">TAXABLE<br/> VALUE</td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">NON-TAX<br/>.VALUE</td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">CGST</td>
+            <td colspan='1'  style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">SGST</td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">IGST</td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"> Total</td>
+            <td colspan='1'  style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">IGST</td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"> Total</td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"> Total</td>
+            
+            
+        </tr>
+         
+          <tr>
+            <td colspan='3' style="border: 1px solid #000; padding: 8px;text-align:Left;font-size:8px">GRAND TOTAL</td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+            <td colspan='1'  style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"> </td>
+            <td colspan='1'  style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"> </td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"> </td>
+            
+            
+        </tr>
+         <tr>
+            <td colspan='10' style="border: 1px solid #000; padding: 8px;text-align:Left;font-size:8px">TOTAL INVOICE AMOUNT (IN FIGURES)</td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">INR</td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+           
+        </tr>
+        <tr>
+            <td colspan='10' style="border: 1px solid #000; padding: 8px;text-align:Left;font-size:8px">TOTAL INVOICE AMOUNT (IN WORDS) :</td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+            <td colspan='1' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+           
+        </tr>
+         
+       
+      
+    </tbody>
+</table><br/>
+            
+     <table style="width: 100%; border-collapse: collapse;">
+     <tbody>
+          <tr>
+            <th rowspan="1" colspan='4' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">Mode of Payment</th>
+            <th rowspan="1" colspan='8' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px">Particulars</th>
+          
+        </tr>
+        <tr>
+           
+            <td rowspan="2" colspan='4' style="border: 1px solid #000; padding: 8px;text-align:left;font-size:8px">E Payment</td>
+            <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:left;font-size:8px">Click the Link</td>
+            <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+          
+        </tr>
+          <tr>
+           
+            <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:left;font-size:8px">Scan the QR Code</td>
+            <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+           
+        </tr>
+        <tr>
+            <td rowspan="4" colspan='4' style="border: 1px solid #000; padding: 8px;text-align:left;font-size:8px">Bank Transfers</td>
+            <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:left;font-size:8px">Virtual Bank Account Number</td>
+            <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+       </tr>
+        <tr>
+            <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:left;font-size:8px">Bank Name</td>
+            <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+        </tr>
+         <tr>
+            <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:left;font-size:8px">Branch</td>
+            <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+        </tr>
+         <tr>
+            <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:left;font-size:8px">IFSC Code</td>
+            <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+        </tr>
+        <tr>
+           <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:left;font-size:8px">Cheque</td>
+           <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:left;font-size:8px">Payable to</td>
+           <td colspan='4' style="border: 1px solid #000; padding: 8px;text-align:center;font-size:8px"></td>
+         </tr> 
+        
+      
+    </tbody>
+</table><br/>       
+            
+<table style="width: 100%; border-collapse: collapse;">
+   
+    <tbody>
+        <tr>
+            <td style="border: 1px solid #000; padding: 8px;font-size:8px">
+               1.The Company is registered as MSME with Udyam Registration Number  with effect from
+                 Hence Interest as per Section 16 The Micro, Small And Medium Enterprises Development Act, 2006 will be applicable for
+                 delayed payments.<br/>
+                2.Any dispute/discrepancy on the above invoice, needs to be brought to our notice within 10 days of issuance of invoice. Failing to do so, it will be considered that the invoice is accepted.<br/>
+                3.For any query related to this invoice, please send email to <br/>
+                4.  <br/>
+                5.Note applicable for SEZ and Export Supplies: Supply meant for export/supply to SEZ unit or SEZ developer for authorised operations under LUT without payment of IGST vide ARN <br/>
+                 Valid Upto <br/>
+                Authorised Signatory: <br/>
+                Designation: 
+                
+                            
+            </td>
+            
+        </tr>
+
+    </tbody>
+</table>
+            
+            
+            
+        </body>
+        </html>
+</apex:page>

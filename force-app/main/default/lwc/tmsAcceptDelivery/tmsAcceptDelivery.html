@@ -1,0 +1,69 @@
+<!--
+  @description       : Used to accept delivery based on scanned bags
+  @author            : MohammadRafi Saheb Khan
+  @group             : 
+  @last modified on  : 
+  @last modified by  : rafi.khan@bvclogistics.com
+-->
+<template>
+	<!-- Lightning Spinner  -->
+	<template if:true={isLoading}>
+		<lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+	</template>
+
+	<!--Added By Rafi Khan-->
+
+	<template if:true={isLoad}>
+		<lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+	</template>
+
+	<!--
+    <template if:true={temp}>
+        999999999999
+        <lightning-input type="text" label="Enter Secure Bag Id" onblur={handleChange}></lightning-input>
+
+    </template>
+    -->
+
+	<template if:true={scanBag}>
+		<lightning-card title="Scan Information" icon-name="standard:asset_object">
+            
+			<lightning-button class="slds-float_right" variant="Neutral" label="Scan Bag" onclick={bagScanning}>
+			</lightning-button>
+
+
+			<template if:true={allBags}>
+				<div class="scroll-container">
+					<table class="slds-table">
+						<tbody>
+							<tr>
+								<th class="slds-checkbox-cell"></th>
+								<th>SB Number</th>
+								<th>Shipping Note Number</th>
+							</tr>
+							<template for:each={bagRecords} for:item="item">
+								<tr key={item.Id}>
+									<td class="slds-checkbox-cell"><input type="checkbox" value={item} name={item}
+                                    checked={item.checkId} disabled><label></label> </td>
+									<td>{item.Secure_Packaging_Identifier__c}</td>
+									<td>{item.Shipping_Note_Number__c}</td>
+								</tr>
+							</template>
+						</tbody>
+					</table>
+				</div>
+				<br />
+
+				<div slot="footer">
+					<lightning-button label="Complete" onclick={handleClick}></lightning-button>
+					<!--<lightning-button class="slds-float_right" label="Refresh" onclick={handleRefresh}></lightning-button>-->
+
+				</div>
+
+			</template>
+
+		</lightning-card>
+	</template>
+
+
+</template>

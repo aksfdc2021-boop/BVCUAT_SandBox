@@ -1,0 +1,89 @@
+<template>
+    <lightning-card title="Partner Vehicle Attendance">
+        <div class="slds-m-around_medium">
+            
+            <template if:true={mainScreen}>
+                <div>
+                    <lightning-combobox name="kms" label="Entry Type" value={value} options={options} 
+                    onchange={handleChange} required="true">
+                    </lightning-combobox>
+                    <div>
+                        <label>Select Vehicle</label>
+                        <c-tms-custom-l-w-c-lookup-vehicle s-object-api-name="Transport__c" icon-name = "standard:account" 
+                        onlookupupdate={lookupData} default-value={vehicleIdSelected}></c-tms-custom-l-w-c-lookup-vehicle>
+                        <template lwc:if={selectedRecord}>
+
+                        <label class="vehilceno">Vehicle Number : {selectedRecord.Vehicle_Number__c}</label><br/>
+                        <label class="vehilceno">Reporting Time : {reportingTimeFormatted}</label><br/>
+                        <label class="vehilceno">Scheduled Time : {scheduleTimeFormatted}</label><br/>
+                        <label class="gunman">Gunman : 
+                            <template lwc:if={selectedRecord.FleetX_People__c}>
+                            {selectedRecord.FleetX_People__r.Name}
+                            </template>
+                        </label> <br/>
+                        <label class="driver">Driver : 
+                            <template lwc:if={selectedRecord.Driver__c}>
+                            {selectedRecord.Driver__r.Name}
+                            </template>
+                        </label> <br/>
+                        
+                        <label class="Outsidedriver">Outside Driver : 
+                            <template lwc:if={selectedRecord.Outside_Driver__c}>
+                            {selectedRecord.Outside_Driver__c}
+                            </template>
+                        </label><br/>
+                        <label class="OutsideGunman">Outside Gunman : 
+                            <template lwc:if={selectedRecord.Outside_Gunmen__c}>
+                            {selectedRecord.Outside_Gunmen__c}
+                            </template>
+                            </label>
+                        </template>
+                    </div>
+                    <template if:true={isStartScreen}>
+                        
+                        <lightning-input type = "text" label="Start KM" onblur={handleStartKMChange} required="true">
+                        </lightning-input>
+                    </template>
+
+                    <template if:true={isEndScreen}>
+										
+                        <lightning-input type = "Text" label="End KM" onblur={handleEndKMChange} required="true">
+                        </lightning-input>
+
+                    </template>
+                    
+                    <lightning-combobox name="routeType" label="Route Type" value={routeTypeValue} options={RouteTypeOptions} 
+                    onchange={handleChangeRouteType} required="true">
+                    </lightning-combobox>
+
+                    <div>
+                        <lightning-combobox name="types" label="No. of Team Members" value={typeValue} options={typeOptions}
+                        onchange={handleTypeChange} required="true">
+                        </lightning-combobox>
+                    </div>
+
+                    <div class="custom-input">
+                        <lightning-input type="file" name ={vehicleNumber}
+                                    label="Upload Speedometer Image" accept=".jpg, .jpeg, .png" onchange={fileUplaodChange} multiple class="custom-label">
+                        </lightning-input>
+                        <template if:true={isImageUploaded}>
+                            <div>{uploadedMessage}</div>
+                        </template>
+                    </div>
+
+                    <template if:true={isLoad}>
+                        <lightning-spinner variant="brand" alternative-text="Loading" ></lightning-spinner>
+                    </template>
+
+
+                    <div>
+                        <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+                    </div>
+                
+                </div>
+            </template>
+           
+        </div>
+    </lightning-card>
+
+</template>

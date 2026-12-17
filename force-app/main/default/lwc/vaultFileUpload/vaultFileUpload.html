@@ -1,0 +1,17 @@
+<template>
+
+    <lightning-card title="Upload File">
+        <div class="slds-m-around_small">
+                <lightning-file-upload
+            label="POD File Upload"
+            name="fileUploader"
+            accept={acceptedFormats}
+            record-id={recordId}
+            onuploadfinished={handleUploadFinished}
+            multiple
+            >
+            </lightning-file-upload>
+        </div>
+    </lightning-card>
+   
+</template>

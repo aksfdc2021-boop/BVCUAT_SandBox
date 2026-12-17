@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Create_Invoices_Lines</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Create Invoices&amp;Lines</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/flow/invoice_Schduler?InvoiceRunId={!BVC_Invoice_Run__c.Id}&amp;AccountId={!BVC_Invoice_Run__c.Customer__c}</url>
+</WebLink>

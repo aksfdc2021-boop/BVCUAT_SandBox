@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Delivery_Delayed__c</fullName>
+    <formula>AND(
+    NOT(ISBLANK(Estimated_Delivery_Datetime__c)),
+    NOT(ISBLANK(Physical_Pickup_Completed_Time1__c)),
+    DATEVALUE(Estimated_Delivery_Datetime__c) &gt;= DATEVALUE(Physical_Pickup_Completed_Time1__c),
+    DATEVALUE(Estimated_Delivery_Datetime__c) &lt; TODAY()
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Is Delivery Delayed</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

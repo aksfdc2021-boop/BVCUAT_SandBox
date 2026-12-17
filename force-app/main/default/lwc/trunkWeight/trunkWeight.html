@@ -1,0 +1,146 @@
+<template>
+	<lightning-card title="Airline Packages Weight Calculator">
+		
+		<div class="slds-m-around_medium">
+
+			<template if:true={mainScreen}>
+				<div>
+					<lightning-radio-group type="radio" label="Select an Option" options={options}
+						value={selectedOption} onchange={handleOptionSelect}>
+					</lightning-radio-group>
+				</div>
+				<lightning-button label="Next" onclick={handleShowNextScreen}></lightning-button>
+			</template>
+			<template if:true={showNextScreen}>
+				<template if:true={truckScreen}>
+					<label class="slds-form-element__label">Select Seal</label>
+
+					<c-custom-L-W-C-Look-Up s-object-api-name="Trunk__c" icon-name="utility:asset_warranty"
+						onlookupupdate={lookupData}></c-custom-L-W-C-Look-Up>
+
+					<template if:true={isTrunkRelatedData}>
+
+						<div>
+							<label class="slds-form-element__label">Package Name : {selectedRecord1.Name}</label>
+
+						</div>
+
+						<div>
+							<label class="slds-form-element__label">Type : {selectedRecord1.RecordType.Name}</label>
+
+						</div>
+
+						<div>
+							<label class="slds-form-element__label">AWB Number : {selectedRecord1.AWB_number__c}</label>
+
+						</div>
+
+						<div>
+							<label class="slds-form-element__label">Left Seal : {selectedRecord1.Left_Seal__r.Name}</label>
+
+						</div>
+						<template if:true={isAirlineTrunkOrOST}>
+							<lightning-input type="Text" label="Tear Weight - Kgs" onblur={handleTearWeightChange}
+								required="true" disabled={isTypeCheck}>
+							</lightning-input>
+
+							<lightning-input type="file" name={selectedRecord1.Id} label="Upload Tear Weight Photo"
+								accept=".jpg, .jpeg, .png" onchange={trunkFileUplaodChange} disabled={isFileCheck}
+								multiple>
+							</lightning-input>
+						</template>
+
+						<lightning-input type="Text" label="Trunk Weight - Kgs" onblur={handleWeightChange} required="true">
+						</lightning-input>
+
+						<lightning-input type="file" name={selectedRecord1.Id} label="Weight Photo"
+							accept=".jpg, .jpeg, .png" onchange={fileUplaodChange} multiple>
+						</lightning-input>
+
+						<template if:true={isLoad}>
+							<lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+						</template>
+
+
+						<div>
+							<lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+						</div>
+
+					</template>
+				</template>
+
+
+				<template if:true={awbNumberScreen}>
+
+					<div class="slds-form-element">
+						<label class="slds-form-element__label" for="secureBagsManual">AWB Number</label>
+						<div class="slds-form-element__control">
+							<input type="text" onchange={handleAWBNumberManualChange}
+                            placeholder="AWB Number (Manual)" class="slds-input" />
+                        </div>
+							<br />
+                    </div>
+
+							<template if:true={AWBDetailsScreen}>
+								<template if:true={isLoad}>
+									<lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+								</template>
+								<div>
+									<table class="slds-table">
+										<tbody>
+											<tr>
+												<th>Package Name</th>
+												<th>Type</th>
+												<th>Left Seal</th>
+												<th>Tear Weight - Kgs</th>
+												<th>Upload Tear Weight Photo</th>
+												<th>Weight (Kgs)</th>
+												<th>Weight Photo </th>
+											</tr>
+											<template for:each={trunkArrayWithAWB} for:item="item" for:index="indx">
+
+												<tr key={item.Id}>
+													<td>{item.Name}</td>
+													<td>{item.RecordType.Name}</td>
+													<td>{item.Left_Seal__r.Name}</td>
+													<td>
+														<lightning-input type="text" label="" name={item}
+															onblur={handleAWBTearWeight}
+															disabled={item.checkForTearWeight}>
+														</lightning-input>
+													</td>
+													<td>
+														<lightning-input type="file" label="" name={item.Name}
+															accept={acceptedFormats} onchange={uploadTearWeightPhoto}
+															disabled={item.isUploadTearWeightPhoto} multiple>
+														</lightning-input>
+													</td>
+													<td>
+														<lightning-input type="text" label="" name={item}
+															onblur={handleTrunkWeight} disabled={item.checkForWeight}>
+														</lightning-input>
+													</td>
+													<td>
+														<lightning-input type="file" label="" name={item.Name}
+															accept={acceptedFormats} onchange={uploadTrunkPhoto}
+															disabled={item.checkForBtn} multiple></lightning-input>
+													</td>
+												</tr>
+											</template>
+										</tbody>
+									</table>
+									<br />
+									<div class="slds-size_1-of-2 ">
+										<lightning-button class="slds-float_centre" variant="Brand" label="Save"
+											onclick={handleSaveWithAWB}></lightning-button>
+									</div>
+								</div>
+								<br />
+
+                    </template>
+
+							</template>
+				</template>
+		</div>
+	</lightning-card>
+</template>

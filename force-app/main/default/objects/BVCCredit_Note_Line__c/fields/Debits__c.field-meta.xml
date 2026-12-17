@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Debits__c</fullName>
+    <label>Debits</label>
+    <summarizedField>BVCDebit_Note_Allocation_CreditNoteLine__c.Amount__c</summarizedField>
+    <summaryFilterItems>
+        <field>BVCDebit_Note_Allocation_CreditNoteLine__c.Type__c</field>
+        <operation>equals</operation>
+        <value>Allocation</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>BVCDebit_Note_Allocation_CreditNoteLine__c.Unallocated__c</field>
+        <operation>equals</operation>
+        <value>False</value>
+    </summaryFilterItems>
+    <summaryForeignKey>BVCDebit_Note_Allocation_CreditNoteLine__c.BVCCredit_Note_Line__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

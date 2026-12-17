@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_of_Secure_Packages_avoid_decimal</fullName>
+    <active>true</active>
+    <errorConditionFormula>MOD(Number_of_Packages__c, 1) &lt;&gt; 0</errorConditionFormula>
+    <errorDisplayField>Number_of_Packages__c</errorDisplayField>
+    <errorMessage>The field must contain only whole numbers.</errorMessage>
+</ValidationRule>

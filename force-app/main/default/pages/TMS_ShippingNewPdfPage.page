@@ -1,0 +1,1095 @@
+<!--
+@description       : This is new Docket for shipment.
+@author            : Mr.Sangale Govind
+@Created on        : 03-16-2022
+@last modified by  : Sanket Pisal 04-2025
+-->
+
+<apex:page renderAs="PDF" cache="false" Controller="TMS_ShipmentPdfController"  showHeader="false" sidebar="false"
+           standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false" docType="html-5.0">
+    
+    <html > 
+        <head>
+            <style type="text/css" media="print"> 
+                @page {
+                size:  8.30in 12.10in;              
+                margin:0.5cm;
+              
+                } 
+                table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th,
+        td {
+            border: 1px solid black;
+            padding: 2px;
+            text-align: center;
+            font-size: 7px;
+            max-height: 25px; 
+            max-width:240px; 
+        }  
+        th {
+            background-color: white;
+        }
+        .shipper-row {
+            height: calc(40px + 8px);
+            /* 40px is the default row height, adjust as needed */
+        }
+        .bvc-logo-row {
+            font-weight: bold;
+        }
+        .main-header{
+            vertical-align: top;
+           
+            word-wrap: break-word;
+            text-align:Left ;
+            
+        }
+                       
+          </style>
+        </head>
+       <apex:variable var="count" value="{!0}"   />  
+       <apex:variable var="iterationCount" value="{!0}"/> 
+    <apex:outputPanel rendered="{!recordTypeName == 'eSHIP'}">
+        <!-- ESHIP -->
+        <body style="margin: 0.1px;padding: 0px;font-size :7.4pt;line-height: 1.6;">
+            <apex:repeat value="{!shipmentList}" var="ShipmentRecord">       
+                <div style=  "media:print;page-break-inside: avoid ">
+                <body>                
+                <table>
+                    <!-- Header -->
+                    <tr>
+                        <td class="header" style="max-height: 250px;text-align:left ;margin: auto;">
+                            <span class="small"><apex:image value="{!$Resource.BVC_New_Doc}" alt="MEMBER" width="200" height="60px"/></span>
+                        </td>
+                        <td class="barcode" style="max-height: 250px;text-align:center ;margin: auto;">
+                            <apex:image url="{!ShipmentRecord.SNN_Bar_Code__c}" alt="{!ShipmentRecord.Shipping_Note_Number__c}" width="200px" height="50px"/>
+                        </td>
+                    </tr>
+                
+                    <!-- Title -->
+                    <tr>
+                        <td colspan="2" class="center">{!ShipmentRecord.Payment_Mode__c}</td>
+                    </tr>
+                
+                    <!-- Section Headers -->
+                    <tr>
+                        <td style="text-align:left;margin: auto;">Consignee and Delivery Address</td>
+                        <td style="text-align:left;margin: auto;">Shipment Type : {!ShipmentRecord.Payment_Mode__c}</td>
+                    </tr>
+                
+                    <!-- Address + Details -->
+                    <tr>
+                        <td style="text-align:left;margin: auto;max-height: 250px;">
+                            <b>R</b> <br/>
+                            NO 5/24 SATHANIPET 2ND STREET <br/>
+                            MADUVANKARAI GUINDY CHENNAI,GUINDY <br/>
+                            GUINDY <br/>
+                            600032, India <br/>
+                            <b>Contact No :</b> 9840407902
+                        </td>
+                        <td style="text-align:left;margin: auto;max-height: 250px;">
+                            <b>Shipment No :</b> 200285303 <br/>
+                            <b>Shipping Partner :</b> BVC eship <br/>
+                            <b>Waybill No :</b> GP285303 <br/>
+                            <b>GST No :</b> 06AAFCM3576K1Z5 <br/>
+                        </td>
+                    </tr>
+                
+                    <!-- Return Address -->
+                    <tr>
+                        <td colspan="2" style="text-align:left;margin: auto;">
+                            <b>If undelivered, return to : MMTC PAMP INDIA PVT LTD</b> 
+                            221, GROUND FLOOR PHASE III, OKHLA INDUSTRIAL ESTATE DELHI - 110020, DELHI, 110020, India<br/>
+                            <b>Contact No :</b> 7291996771
+                        </td>
+                    </tr>
+                
+                    <!-- Product Details Header -->
+                    <tr>
+                        <td colspan="2" class="center">Product Details</td>
+                    </tr>
+                
+                    <!-- Product Table Header -->
+                    <tr>
+                        <th>Product Type</th> 
+                        <th style="text-align:left;margin: auto;">Gross Weight | Shipment Value | Total Amount</th>
+                    </tr>
+                
+                    <!-- Product Row -->
+                    <tr>
+                        <td style="text-align:left;margin: auto;">
+                            31.10 gm Gold 999.9 Minted Bar Lotus Minted Card
+                        </td>
+                        <td style="text-align:left;margin: auto;">
+                            0.310 &nbsp;&nbsp;&nbsp;&nbsp; 536150.00 &nbsp;&nbsp;&nbsp;&nbsp; 536150.00
+                        </td>
+                    </tr>
+                
+                    <!-- COD -->
+                    <tr>
+                        <td colspan="2" style="text-align:left;margin: auto;">
+                            <b>COD Amount Collected : 0</b>
+                        </td>
+                    </tr>
+                
+                </table>
+
+               </body>    
+                <br/>
+                </div>
+            </apex:repeat>               
+        </body>          
+        <!-- ESHIP END -->
+    </apex:outputPanel>
+    	<apex:outputPanel rendered="{!recordTypeName != 'eSHIP'}">
+        
+           <body style="margin: 0.1px;padding: 0px;font-size :7.4pt;line-height: 1.6;">
+                <apex:repeat value="{!shipmentList}" var="ShipmentRecord"> 
+                     <apex:variable value="{!iterationCount+1}" var="iterationCount"/>
+                          <apex:variable value="{!count+2}" var="count"/>         
+                             <div style=  "media:print;page-break-inside: avoid ">
+                              <table style="border-collapse: collapse;width: 100%;margin: 0px;padding: 0px; font-family: Arial, Helvetica, sans-serif;word-wrap: break-word;">
+                                
+                        <tr class="bvc-logo-row">
+                            <td colspan="3" rowspan="1" style="max-height: 250px;text-align:left ;"><apex:image value="{!$Resource.BVC_New_Doc}" alt="MEMBER" width="200" height="60px"/><br/>
+                             <!--
+                                <div style="font-size:6px">
+                                    Email: {!$Label.TMS_BVCEmail}
+                                </div>
+                                <div style="font-size:6px">
+                                    Phone:<b>{!$Label.TMS_BVCPhone}   </b>
+                                     
+                                </div>
+                                <div style="font-size:6px">
+                                    GST &amp; Address:<br/>
+                                    27AAACB2350H3Z0, 1102, Solitaire Corporate Park,
+                                    Andheri East, Mumbai 400093, Maharashtra, India.
+
+                                </div>   -->
+                            </td>
+                         <!--   <th colspan="3" rowspan="2" scope="colgroup" style="border-right: none;"></th>  -->
+                            <th colspan="6" rowspan="1" scope="colgroup" style="border-left: none;">
+                               <apex:image url="{!ShipmentRecord.SNN_Bar_Code__c}" alt="{!ShipmentRecord.Shipping_Note_Number__c}" width="200px" height="50px"/> 
+                            </th>
+                            <th colspan="2" rowspan="1" scope="colgroup" style="max-height: 250px;">
+                                     
+                             
+                                <div  style="font-size: 8px;">   
+                                    <apex:outputPanel style="font-size: 8px;" rendered="{!MOD(iterationCount, 2) == 1}">1/4<br/>SHIPPER COPY</apex:outputPanel>
+                                    <apex:outputPanel rendered="{!MOD(iterationCount, 2) == 0}">3/4<br/>DESTINATION HUB COPY</apex:outputPanel>
+                                </div>
+                                
+                                                   
+                            </th>
+                        </tr>
+                        
+                        <tr>
+                            <th  colspan="3" rowspan="8" scope="row" style="vertical-align: top;max-height: 170px;text-align: left;word-wrap: break-word;"><span  class="main-header">
+                                 <span class="main-header"  style="display: block;text-align: Left;font-size: 9px;">Bill To,</span> 
+                            </span>
+                                
+                               
+                             <!--   <span style="font-style: normal; padding: 0px; text-align: left; display: inline-block; text-align: left; word-wrap: break-word;">
+                                                    {!ShipmentRecord.Billing_Address__r.ADDRESS1__c}<br/>
+                                                    {!ShipmentRecord.Billing_Address__r.ADDRESS2__c}<br/>
+                                                    {!ShipmentRecord.Billing_Address__r.CITY__c}, {!ShipmentRecord.Billing_Address__r.STATE__c},{!ShipmentRecord.Billing_Address__r.PINCODE__c}<br/>
+                                                    Mobile: {!ShipmentRecord.Billing_Address__r.MOBILE1__c}</span>  -->
+                                
+                                <span style="font-style: normal;font-size: 9px;"> 
+                                    <strong>{!ShipmentRecord.Billing_Account__r.name}</strong><br/>
+                                    {!ShipmentRecord.Billing_Address__r.ADDRESS1__c}<br/>
+                                    {!ShipmentRecord.Billing_Address__r.ADDRESS2__c}<br/>
+                                    {!ShipmentRecord.Billing_Address__r.CITY__c}, {!ShipmentRecord.Billing_Address__r.STATE__c},{!ShipmentRecord.Billing_Address__r.PINCODE__c}<br/>
+                                    Mobile: {!ShipmentRecord.Billing_Address__r.MOBILE1__c}
+                                </span>
+                            
+                            </th>
+                            <th scope="col" >Reference Number</th>
+                            <th scope="col">Product Description</th>
+                            <th scope="col" style="width: 50px;">Value <br/>({!ShipmentRecord.CurrencyIsoCode})</th>
+                            <th scope="col" >Net Weight<br/>({!ShipmentRecord.Net_Weight_UOM_TMS__c })</th>
+                            <th scope="col" >Package Identifier</th>
+                            <th scope="col"><b>Date</b></th>
+                            <th scope="col" style="text-align: left; font-size: 9px;"><b><apex:outputText value="{0,date,dd/MMM/yyyy}"> <apex:param value="{!ShipmentRecord.Shipment_Date__c}" /> </apex:outputText></b></th>
+                        </tr>
+                       
+                        <tr class="bill-to-row">
+                            
+                           <td  style="text-align:left ;">
+                              
+                             {!IF(AND(allrefs != null,allrefs.size > 0, allrefs[0] != null), allrefs[0], '')}                            
+                            </td>
+                            <td  style="text-align:left ;"> {!IF(AND(allProdDesc != null,allProdDesc.size > 0, allProdDesc[0] != null), allProdDesc[0], '')} 
+                                                             {!IF(ISNULL(proddescription), '', proddescription)} </td>
+                            <td style="text-align:left ;">
+                               
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 0, allvalues[0] != null), allvalues[0], '')))}" />
+                               </apex:outputText>
+                                                     
+                            </td>
+                            <td style="text-align:left ;"> 
+                             
+                               <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 0, allNetWeight[0] != null), allNetWeight[0], ''))}" />  
+                               </apex:outputText>    
+                                 
+                            </td>
+                            <td  style="text-align:left ;">
+                                 {!IF(AND(allBags != null,allBags.size > 0, allBags[0] != null), allBags[0], '')}
+                            </td>
+                            <td><b>Origin City</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Origin_Address_City__c}</b></td>
+                        </tr>
+                            
+                 
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;"> 
+                                {!IF(AND(allrefs != null,allrefs.size > 1, allrefs[1] != null), allrefs[1], '')}
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 1, allProdDesc[1] != null), allProdDesc[1], '')}</td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 1, allvalues[1] != null), allvalues[1], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 1, allNetWeight[1] != null), allNetWeight[1], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allBags != null,allBags.size > 1, allBags[1] != null), allBags[1], '')} </td>
+                            <td><b>Origin Hub</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Origin_Hub__r.name}</b></td>
+                        </tr>
+                        <tr class="bill-to-row">
+                            
+                           <td  style="text-align:left ;">
+                              {!IF(AND(allrefs != null,allrefs.size > 2, allrefs[2] != null), allrefs[2], '')}
+                                                       
+                            </td>
+                            <td  style="text-align:left ;"> {!IF(AND(allProdDesc != null,allProdDesc.size > 2, allProdDesc[2] != null), allProdDesc[2], '')} </td>
+                            <td style="text-align:left ;">
+                               
+                                <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 2, allvalues[2] != null), allvalues[2], '')))}" />
+                               </apex:outputText>
+                                                     
+                            </td>
+                            <td style="text-align:left ;"> 
+                             
+                              <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 2, allNetWeight[2] != null), allNetWeight[2], ''))}" />  
+                               </apex:outputText>   
+                                 
+                            </td>
+                            <td  style="text-align:left ;">
+                              {!IF(AND(allBags != null,allBags.size > 2, allBags[2] != null), allBags[2], '')} 
+                            </td>
+                            <td><b>Origin Type</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Origin_Type__c}</b></td>
+                        </tr>          
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 3, allrefs[3] != null), allrefs[3], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 3, allProdDesc[3] != null), allProdDesc[3], '')}</td>
+                            <td style="text-align:left ;">
+                                 
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 3, allvalues[3] != null), allvalues[3], '')))}" />
+                               </apex:outputText>
+                                
+                            </td>
+                            <td style="text-align:left ;">
+                               
+                               <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 3, allNetWeight[3] != null), allNetWeight[3], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;"> {!IF(AND(allBags != null,allBags.size > 3, allBags[3] != null), allBags[3], '')}</td>
+                            <td><b>Destination City</b></td>
+                           
+                             <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Destination_Address_City__c}</b></td>
+                        </tr>
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 4, allrefs[4] != null), allrefs[4], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 4, allProdDesc[4] != null), allProdDesc[4], '')}</td>
+                            <td style="text-align:left ;">
+                                 
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 4, allvalues[4] != null), allvalues[4], '')))}" />
+                               </apex:outputText>
+                                
+                            </td>
+                            <td style="text-align:left ;"> 
+                               
+                               <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 4, allNetWeight[4] != null), allNetWeight[4], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;"> {!IF(AND(allBags != null,allBags.size > 4, allBags[4] != null), allBags[4], '')}</td>
+                            <td><b>Destination Hub</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Destination_Hub__r.name}</b></td>
+                        </tr>
+                         <tr class="bill-to-row">
+                            
+                           <td  style="text-align:left ;">
+                              {!IF(AND(allrefs != null,allrefs.size > 5, allrefs[5] != null), allrefs[5], '')}
+                             
+                            </td>
+                            <td  style="text-align:left ;"> {!IF(AND(allProdDesc != null,allProdDesc.size > 5, allProdDesc[5] != null), allProdDesc[5], '')} </td>
+                            <td style="text-align:left ;">
+                                  
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 5, allvalues[5] != null), allvalues[5], '')))}" />
+                               </apex:outputText> 
+                             
+                            </td>
+                            <td style="text-align:left ;"> 
+                             
+                                <apex:outputText value="{0, number} " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 5, allNetWeight[5] != null), allNetWeight[5], ''))}" />  
+                               </apex:outputText>   
+                                 
+                            </td>
+                            <td  style="text-align:left ;">
+                             {!IF(AND(allBags != null,allBags.size > 5, allBags[5] != null), allBags[5], '')}   
+                            </td>
+                            <td><b>Destination Type</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Destination_Type__c}</b></td>
+                        </tr>                   
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 6, allrefs[6] != null), allrefs[6], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 6, allProdDesc[6] != null), allProdDesc[6], '')}</td>
+                            <td style="text-align:left ;">
+                                 
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 6, allvalues[6] != null), allvalues[6], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;"> 
+                               
+                               <apex:outputText value="{0, number} " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 6, allNetWeight[6] != null), allNetWeight[6], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allBags != null,allBags.size > 6, allBags[6] != null), allBags[6], '')} </td>
+                            <td><b>Delivery Route No </b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Delivery_Route_Number__r.name}</b></td>
+                        </tr>
+                        <tr>
+                            <th  colspan="3" rowspan="7" scope="row" style="vertical-align: top;max-height: 170px;text-align: left;word-wrap: break-word;" >
+                                <span class="main-header"  style="display: block;text-align: left;font-size: 9px;">Shipper,</span>
+                                
+                             <!--   <span style="font-style: normal; text-align: left; display: inline-block; text-align: left;">
+                                   <b> <strong>{!ShipmentRecord.Shipper_Name_TMS__r.name}</strong><br/>
+                                                {!ShipmentRecord.Origin_Address_Line_1__c}<br/>
+                                                {!ShipmentRecord.Origin_Address_Line_2__c}<br/>
+                                                {!ShipmentRecord.Origin_Address_City__c},{!ShipmentRecord.Origin_Address_State__c},{!ShipmentRecord.Origin_Address_Pincode__c}<br/>
+                                                Mobile: {!ShipmentRecord.Origin_Address_Phone__c} </b>
+                                </span>-->
+                                
+                                <span style="font-style: normal;font-size: 9px;">
+                                  <strong>{!ShipmentRecord.Shipper_Name_TMS__r.name}</strong><br/>
+                                                {!ShipmentRecord.Origin_Address_Line_1__c}<br/>
+                                                {!ShipmentRecord.Origin_Address_Line_2__c}<br/>
+                                                {!ShipmentRecord.Origin_Address_City__c},{!ShipmentRecord.Origin_Address_State__c},{!ShipmentRecord.Origin_Address_Pincode__c}<br/>
+                                                Mobile: {!ShipmentRecord.Sender_Name__r.MobilePhone}
+                                </span>
+                                
+                            </th>
+                        </tr>
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 7, allrefs[7] != null), allrefs[7], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 7, allProdDesc[7] != null), allProdDesc[7], '')}</td>
+                            <td style="text-align:left ;">
+                                 
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 7, allvalues[7] != null), allvalues[7], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0, number} " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 7, allNetWeight[7] != null), allNetWeight[7], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allBags != null,allBags.size > 7, allBags[7] != null), allBags[7], '')} </td>
+                            <td><b>BVC Service</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Customer_Product_Category__c}</b></td>
+                        </tr>
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 8, allrefs[8] != null), allrefs[8], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 8, allProdDesc[8] != null), allProdDesc[8], '')}</td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 8, allvalues[8] != null), allvalues[8], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 8, allNetWeight[8] != null), allNetWeight[8], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allBags != null,allBags.size > 8, allBags[8] != null), allBags[8], '')} </td>
+                            <td><b>E-Waybill Number</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.E_Waybill_Number__c}</b></td>
+                        </tr>
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 9, allrefs[9] != null), allrefs[9], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 9, allProdDesc[9] != null), allProdDesc[9], '')}</td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 9, allvalues[9] != null), allvalues[9], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0, number} " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 9, allNetWeight[9] != null), allNetWeight[9], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allBags != null,allBags.size > 9, allBags[9] != null), allBags[9], '')} </td>
+                            <td><b>Total Value ({!ShipmentRecord.CurrencyIsoCode})<br/></b></td>
+                            <td  style="text-align:left ;font-size: 9px;" >
+                                <b>
+                               <apex:outputText value="{0} ">
+                                  <apex:param value="{!formatCurrency('', ShipmentRecord.Shipment_Value__c)}" />  
+                               </apex:outputText>
+                                </b>
+                            </td>
+                        </tr>
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 10, allrefs[10] != null), allrefs[10], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 10, allProdDesc[10] != null), allProdDesc[10], '')}</td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 10, allvalues[10] != null), allvalues[10], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0, number} " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 10, allNetWeight[10] != null), allNetWeight[10], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allBags != null,allBags.size > 10, allBags[10] != null), allBags[10], '')} </td>
+                            <td><b>Liability by BVC</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Liability_Cover_By_BVC__c}</b></td>
+                        </tr>
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 11, allrefs[11] != null), allrefs[11], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 11, allProdDesc[11] != null), allProdDesc[11], '')}</td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 11, allvalues[11] != null), allvalues[11], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 11, allNetWeight[11] != null), allNetWeight[11], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;"> {!IF(AND(allBags != null,allBags.size > 11, allBags[11] != null), allBags[11], '')}</td>
+                            <td><b>Net Weight ({!ShipmentRecord.Net_Weight_UOM_TMS__c })</b></td>
+                            <td  style="text-align:left ;font-size: 9px;">
+                                <b>
+                               <apex:outputText value="{0, number} " > 
+                                   <apex:param value="{!ShipmentRecord.Net_Weight__c}" />  
+                               </apex:outputText>
+                                </b>
+                            </td>
+                        </tr>
+                         <tr>
+                            <th colspan="5">Accepting BVC's Terms and Conditions on www.bvclogistics.com</th>
+                            <td rowspan="1"><b>Customer Gross Weight<br/>(Grams)</b></td>
+                            <td rowspan="1"  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Customer_Gross_Weight__c}</b> </td>
+                         </tr>
+                        <tr>
+                            <th  colspan="3" rowspan="14" scope="row" style="vertical-align: top;text-align: left; word-wrap: break-word;">
+                                <span class="main-header"  style="display: block;text-align: left;font-size: 9px;">Consignee,
+                                </span >
+                             <!--   <span style="font-style: normal; text-align: left; display: inline-block; text-align: left;">
+                                    <b> <strong>{!ShipmentRecord.Consignee_Name_TMS__r.name}</strong><br/>
+                                                {!ShipmentRecord.Destination_Address_Line1__c}<br/>
+                                                {!ShipmentRecord.Destination_Address_Line_2__c}<br/>
+                                                {!ShipmentRecord.Destination_Address_City__c},{!ShipmentRecord.Destination_Address_State__c},{!ShipmentRecord.Destination_Address_Pincode__c}<br/>
+                                                Mobile: {!ShipmentRecord.Destination_Address_Phone__c} </b>
+                                </span>-->
+                                  
+                                     <span style="font-style: normal;font-size: 9px;">
+                                  <strong>{!ShipmentRecord.Consignee_Name_TMS__r.name}</strong><br/>
+                                                {!ShipmentRecord.Destination_Address_Line1__c}<br/>
+                                                {!ShipmentRecord.Destination_Address_Line_2__c}<br/>
+                                                {!ShipmentRecord.Destination_Address_City__c},{!ShipmentRecord.Destination_Address_State__c},{!ShipmentRecord.Destination_Address_Pincode__c}<br/>
+                                                Mobile: {!ShipmentRecord.Reciever_Name__r.MobilePhone} 
+                                </span>
+                                
+                            </th>
+                           
+                        </tr>
+                        <tr class="bill-to-row">
+                        <td colspan="3" style="border-bottom: none;"><b>Shipper Acknowledgement:<br/>
+                            
+                              Date, ID, Full name, Sign &amp;
+                                  Stamp
+                            </b>
+                        </td> 
+                        <td colspan="2" style="border-bottom: none;width: 150px;"><b>Delivery Acknowledgement:<br/>
+                            
+                            Date, ID, Full name, Sign &amp;
+                                Stamp 
+                            </b>
+                        </td> 
+                        <td rowspan="1"><b>No Of Packages</b></td>
+                        <td rowspan="1"  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Number_of_Packages__c}</b></td>
+                    </tr>
+                   
+                    <tr class="bill-to-row">
+                
+                        <td colspan="3" style="border-bottom: none;border-top:none"></td>
+                        <td colspan="2" style="border-bottom: none;border-top:none"></td>
+                        <th colspan="1">BVC Chargeable Weight (Grams)</th>
+                        <td colspan="1"  style="text-align:left ;font-size: 9px;">
+                              <b><apex:outputText value="{0, number}">  
+                                   <apex:param value="{!ShipmentRecord.Gross_Weight__c}" />  
+                                 </apex:outputText> </b>                              
+                             <br/>
+                        </td> 
+                    </tr>
+                    <tr class="bill-to-row">   
+                        <td colspan="3" style="border-bottom: none;border-top:none;"></td> 
+                        <td colspan="2" style="border-bottom: none;border-top:none"></td>
+                        <th colspan="1">Other Info 1</th>
+                        <td colspan="1"  style="text-align:left ;font-size: 9px;"></td>
+                    </tr>
+                    <tr class="bill-to-row">  
+                        <td colspan="3" style="border-bottom: none;border-top:none;"></td>
+                        <td colspan="2" style="border-bottom: none;border-top:none"></td>
+                        <th colspan="1" rowspan="1">Other Info 2</th>
+                        <td colspan="1" rowspan="1"  style="text-align:left ;font-size: 9px;"></td>
+                    </tr>
+                    
+                    <tr>
+                        <th colspan="5" style="text-align: center;padding-left: 50px" >BVC Acknowledgement</th>
+                        <th colspan="4" >Additional Information</th>
+                    </tr>
+                    <tr class="bill-to-row">
+                        <td colspan="3" style=" padding-bottom: 40px;" ><b>Received By:<br/>
+                             Full Name, Stamp, Employee ID &amp;
+                            Sign &nbsp;<br/>
+                         
+                                <b>{!ShipmentRecord.Pickup__r.Receiver_Name__c}</b>
+
+                            <br/><br/><br/><br/><br/>
+                             </b> 
+                              
+                        </td>
+                        <td colspan="2" style=" padding-bottom: 40px;" ><b>Delivered By:<br/>
+                             Full Name, Stamp, Employee ID &amp;
+                            Sign &nbsp;<br/><br/><br/><br/><br/><br/><br/><br/>
+                             
+                           </b>
+                        </td>
+                        <td colspan="4" rowspan="4">  {!ShipmentRecord.Additional_Remarks__c}</td>
+                    </tr>
+                                       
+                        </table>
+                  </div>
+                
+                 <apex:outputpanel rendered="{!MOD(count, 2) != 0}">
+                    <div style="height: 22px;">&nbsp;</div>
+                </apex:outputpanel>
+             
+                <apex:outputpanel rendered="{!IF((MOD(count, 2) != 0),true,false)}">                  
+                    <div style=" height:22px;"> &nbsp;<br/> &nbsp; </div>
+                </apex:outputpanel>  
+                
+                  <apex:outputpanel rendered="{!IF(count > 1 && (MOD(count, 2) == 0),true,false)}">                      
+                        <div style="width: 960px;">&nbsp;</div>
+                 </apex:outputpanel>      
+                    
+                   <!--second block-->
+                            <apex:variable value="{!count+2}" var="count"/>         
+                             <div style=  "media:print;page-break-inside: avoid ">
+                              <table style="border-collapse: collapse;width: 100%;margin: 0px;padding: 0px; font-family: Arial, Helvetica, sans-serif;word-wrap: break-word;">
+                                
+                        <tr class="bvc-logo-row">
+                            <td colspan="3" rowspan="1" style="max-height: 250px;text-align:left ;"><apex:image value="{!$Resource.BVC_New_Doc}" alt="MEMBER" width="200" height="60px"/><br/>
+                             <!--
+                                <div style="font-size:6px">
+                                    Email: {!$Label.TMS_BVCEmail}
+                                </div>
+                                <div style="font-size:6px">
+                                    Phone:<b>{!$Label.TMS_BVCPhone}   </b>
+                                     
+                                </div>
+                                <div style="font-size:6px">
+                                    GST &amp; Address:<br/>
+                                    27AAACB2350H3Z0, 1102, Solitaire Corporate Park,
+                                    Andheri East, Mumbai 400093, Maharashtra, India.
+
+                                </div>   -->
+                            </td>
+                         <!--   <th colspan="3" rowspan="2" scope="colgroup" style="border-right: none;"></th>  -->
+                            <th colspan="6" rowspan="1" scope="colgroup" style="border-left: none;">
+                               <apex:image url="{!ShipmentRecord.SNN_Bar_Code__c}" alt="{!ShipmentRecord.Shipping_Note_Number__c}" width="200px" height="50px"/> 
+                            </th>
+                            <th colspan="2" rowspan="1" scope="colgroup" style="max-height: 250px;">
+                                     
+                             
+                                <div  style="font-size: 8px;">
+                                    <apex:outputPanel rendered="{!MOD(iterationCount, 2) == 0}">4/4<br/>CONSIGNEE COPY</apex:outputPanel>
+                                    <apex:outputPanel rendered="{!MOD(iterationCount, 2) == 1}">2/4<br/>ORIGIN HUB COPY</apex:outputPanel>
+                                </div>
+                                
+                                                   
+                            </th>
+                        </tr>
+                        
+                        <tr>
+                            <th  colspan="3" rowspan="8" scope="row" style="vertical-align: top;max-height: 170px;text-align: left;word-wrap: break-word;"><span  class="main-header">
+                                 <span class="main-header"  style="display: block;text-align: Left;font-size: 9px;">Bill To,</span> 
+                            </span>
+                                
+                               
+                             <!--   <span style="font-style: normal; padding: 0px; text-align: left; display: inline-block; text-align: left; word-wrap: break-word;">
+                                                    {!ShipmentRecord.Billing_Address__r.ADDRESS1__c}<br/>
+                                                    {!ShipmentRecord.Billing_Address__r.ADDRESS2__c}<br/>
+                                                    {!ShipmentRecord.Billing_Address__r.CITY__c}, {!ShipmentRecord.Billing_Address__r.STATE__c},{!ShipmentRecord.Billing_Address__r.PINCODE__c}<br/>
+                                                    Mobile: {!ShipmentRecord.Billing_Address__r.MOBILE1__c}</span>  -->
+                                
+                                <span style="font-style: normal;font-size: 9px;"> 
+                                    <strong>{!ShipmentRecord.Billing_Account__r.name}</strong><br/>
+                                    {!ShipmentRecord.Billing_Address__r.ADDRESS1__c}<br/>
+                                    {!ShipmentRecord.Billing_Address__r.ADDRESS2__c}<br/>
+                                    {!ShipmentRecord.Billing_Address__r.CITY__c}, {!ShipmentRecord.Billing_Address__r.STATE__c},{!ShipmentRecord.Billing_Address__r.PINCODE__c}<br/>
+                                    Mobile: {!ShipmentRecord.Billing_Address__r.MOBILE1__c}
+                                </span>
+                            
+                            </th>
+                            <th scope="col" >Reference Number</th>
+                            <th scope="col">Product Description</th>
+                            <th scope="col" style="width: 50px;">Value <br/>({!ShipmentRecord.CurrencyIsoCode})</th>
+                            <th scope="col" >Net Weight<br/>({!ShipmentRecord.Net_Weight_UOM_TMS__c })</th>
+                            <th scope="col" >Package Identifier</th>
+                            <th scope="col"><b>Date</b></th>
+                            <th scope="col" style="text-align: left;font-size: 9px; "><b><apex:outputText value="{0,date,dd/MMM/yyyy}"> <apex:param value="{!ShipmentRecord.Shipment_Date__c}" /> </apex:outputText></b></th>
+                        </tr>
+                       
+                        <tr class="bill-to-row">
+                            
+                           <td  style="text-align:left ;">
+                                {!IF(AND(allrefs != null,allrefs.size > 0, allrefs[0] != null), allrefs[0], '')}
+                            </td>
+                            <td  style="text-align:left ;"> {!IF(AND(allProdDesc != null,allProdDesc.size > 0, allProdDesc[0] != null), allProdDesc[0], '')} 
+                                                            {!IF(ISNULL(proddescription), '', proddescription)}
+
+                            </td>
+                            <td style="text-align:left ;">
+                               
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 0, allvalues[0] != null), allvalues[0], '')))}" />
+                               </apex:outputText>
+                                                     
+                            </td>
+                            <td style="text-align:left ;"> 
+                             
+                               <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 0, allNetWeight[0] != null), allNetWeight[0], ''))}" />  
+                               </apex:outputText>    
+                                 
+                            </td>
+                            <td  style="text-align:left ;">
+                                 {!IF(AND(allBags != null,allBags.size > 0, allBags[0] != null), allBags[0], '')}
+                            </td>
+                            <td><b>Origin City</b></td>
+                         
+                             <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Origin_Address_City__c}</b></td>
+                        </tr>
+                 
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;"> 
+                                {!IF(AND(allrefs != null,allrefs.size > 1, allrefs[1] != null), allrefs[1], '')}
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 1, allProdDesc[1] != null), allProdDesc[1], '')}  </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 1, allvalues[1] != null), allvalues[1], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 1, allNetWeight[1] != null), allNetWeight[1], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allBags != null,allBags.size > 1, allBags[1] != null), allBags[1], '')} </td>
+                            <td><b>Origin Hub</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Origin_Hub__r.name}</b></td>
+                        </tr>
+                         <tr class="bill-to-row">
+                            
+                           <td  style="text-align:left ;">
+                              {!IF(AND(allrefs != null,allrefs.size > 2, allrefs[2] != null), allrefs[2], '')}
+                                                     
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 2, allProdDesc[2] != null), allProdDesc[2], '')} </td>
+                            <td style="text-align:left ;">
+                               
+                                <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 2, allvalues[2] != null), allvalues[2], '')))}" />
+                               </apex:outputText>
+                                                     
+                            </td>
+                            <td style="text-align:left ;"> 
+                             
+                                <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 2, allNetWeight[2] != null), allNetWeight[2], ''))}" />  
+                               </apex:outputText> 
+                                 
+                            </td>
+                            <td  style="text-align:left ;">
+                               {!IF(AND(allBags != null,allBags.size > 2, allBags[2] != null), allBags[2], '')}  
+                            </td>
+                            <td><b>Origin Type</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Origin_Type__c}</b></td>
+                        </tr>         
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 3, allrefs[3] != null), allrefs[3], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 3, allProdDesc[3] != null), allProdDesc[3], '')} </td>
+                            <td style="text-align:left ;">
+                                 
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 3, allvalues[3] != null), allvalues[3], '')))}" />
+                               </apex:outputText>
+                                
+                            </td>
+                            <td style="text-align:left ;">
+                               
+                               <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 3, allNetWeight[3] != null), allNetWeight[3], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;"> {!IF(AND(allBags != null,allBags.size > 3, allBags[3] != null), allBags[3], '')}</td>
+                            <td><b>Destination City</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Destination_Address_City__c}</b></td>
+                        </tr>
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 4, allrefs[4] != null), allrefs[4], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 4, allProdDesc[4] != null), allProdDesc[4], '')}</td>
+                            <td style="text-align:left ;">
+                                 
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 4, allvalues[4] != null), allvalues[4], '')))}" />
+                               </apex:outputText>
+                                
+                            </td>
+                            <td style="text-align:left ;"> 
+                               
+                               <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 4, allNetWeight[4] != null), allNetWeight[4], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;"> {!IF(AND(allBags != null,allBags.size > 4, allBags[4] != null), allBags[4], '')}</td>
+                            <td><b>Destination Hub</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Destination_Hub__r.name}</b></td>
+                        </tr>
+                         <tr class="bill-to-row">
+                            
+                           <td  style="text-align:left ;">
+                              
+                             {!IF(AND(allrefs != null,allrefs.size > 5, allrefs[5] != null), allrefs[5], '')}
+                            </td>
+                            <td  style="text-align:left ;"> {!IF(AND(allProdDesc != null,allProdDesc.size > 5, allProdDesc[5] != null), allProdDesc[5], '')} </td>
+                            <td style="text-align:left ;">
+                                    <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 5, allvalues[5] != null), allvalues[5], '')))}" />
+                               </apex:outputText>
+                             
+                            </td>
+                            <td style="text-align:left ;"> 
+                             
+                              <apex:outputText value="{0, number} " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 5, allNetWeight[5] != null), allNetWeight[5], ''))}" />  
+                               </apex:outputText>   
+                                 
+                            </td>
+                            <td  style="text-align:left ;">
+                              {!IF(AND(allBags != null,allBags.size > 5, allBags[5] != null), allBags[5], '')}  
+                            </td>
+                            <td><b>Destination Type</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Destination_Type__c}</b></td>
+                        </tr>         
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 6, allrefs[6] != null), allrefs[6], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 6, allProdDesc[6] != null), allProdDesc[6], '')}</td>
+                            <td style="text-align:left ;">
+                                 
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 6, allvalues[6] != null), allvalues[6], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;"> 
+                               
+                               <apex:outputText value="{0, number} " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 6, allNetWeight[6] != null), allNetWeight[6], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allBags != null,allBags.size > 6, allBags[6] != null), allBags[6], '')} </td>
+                            <td><b>Delivery Route No </b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Delivery_Route_Number__r.name}</b></td>
+                        </tr>
+                        <tr>
+                              <th  colspan="3" rowspan="7" scope="row" style="vertical-align: top;max-height: 170px;text-align: left;word-wrap: break-word;" >
+                                <span class="main-header"  style="display: block;text-align: left;font-size: 9px;">Shipper,</span>
+                                
+                             <!--   <span style="font-style: normal; text-align: left; display: inline-block; text-align: left;">
+                                   <b> <strong>{!ShipmentRecord.Shipper_Name_TMS__r.name}</strong><br/>
+                                                {!ShipmentRecord.Origin_Address_Line_1__c}<br/>
+                                                {!ShipmentRecord.Origin_Address_Line_2__c}<br/>
+                                                {!ShipmentRecord.Origin_Address_City__c},{!ShipmentRecord.Origin_Address_State__c},{!ShipmentRecord.Origin_Address_Pincode__c}<br/>
+                                                Mobile: {!ShipmentRecord.Origin_Address_Phone__c} </b>
+                                </span>-->
+                                
+                                <span style="font-style: normal;font-size: 9px;">
+                                  <strong>{!ShipmentRecord.Shipper_Name_TMS__r.name}</strong><br/>
+                                                {!ShipmentRecord.Origin_Address_Line_1__c}<br/>
+                                                {!ShipmentRecord.Origin_Address_Line_2__c}<br/>
+                                                {!ShipmentRecord.Origin_Address_City__c},{!ShipmentRecord.Origin_Address_State__c},{!ShipmentRecord.Origin_Address_Pincode__c}<br/>
+                                                Mobile: {!ShipmentRecord.Sender_Name__r.MobilePhone}
+                                </span>
+                                
+                            </th>
+                        </tr>
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 7, allrefs[7] != null), allrefs[7], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 7, allProdDesc[7] != null), allProdDesc[7], '')}</td>
+                            <td style="text-align:left ;">
+                                 
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 7, allvalues[7] != null), allvalues[7], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0, number} " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 7, allNetWeight[7] != null), allNetWeight[7], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allBags != null,allBags.size > 7, allBags[7] != null), allBags[7], '')} </td>
+                            <td><b>BVC Service</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Customer_Product_Category__c}</b></td>
+                        </tr>
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 8, allrefs[8] != null), allrefs[8], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 8, allProdDesc[8] != null), allProdDesc[8], '')}</td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 8, allvalues[8] != null), allvalues[8], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 8, allNetWeight[8] != null), allNetWeight[8], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allBags != null,allBags.size > 8, allBags[8] != null), allBags[8], '')} </td>
+                            <td><b>E-Waybill Number</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.E_Waybill_Number__c}</b></td>
+                        </tr>
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 9, allrefs[9] != null), allrefs[9], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 9, allProdDesc[9] != null), allProdDesc[9], '')}</td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 9, allvalues[9] != null), allvalues[9], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0, number} " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 9, allNetWeight[9] != null), allNetWeight[9], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allBags != null,allBags.size > 9, allBags[9] != null), allBags[9], '')} </td>
+                            <td><b>Total Value ({!ShipmentRecord.CurrencyIsoCode})<br/></b></td>
+                            <td  style="text-align:left ;font-size: 9px;" >
+                                <b>
+                               <apex:outputText value="{0} ">
+                                  <apex:param value="{!formatCurrency('', ShipmentRecord.Shipment_Value__c)}" />  
+                               </apex:outputText>
+                                </b>
+                            </td>
+                        </tr>
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 10, allrefs[10] != null), allrefs[10], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 10, allProdDesc[10] != null), allProdDesc[10], '')}</td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 10, allvalues[10] != null), allvalues[10], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0, number} " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 10, allNetWeight[10] != null), allNetWeight[10], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;">{!IF(AND(allBags != null,allBags.size > 10, allBags[10] != null), allBags[10], '')} </td>
+                            <td><b>Liability by BVC</b></td>
+                            <td  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Liability_Cover_By_BVC__c}</b></td>
+                        </tr>
+                        <tr class="bill-to-row">
+                            <td  style="text-align:left ;">{!IF(AND(allrefs != null,allrefs.size > 11, allrefs[11] != null), allrefs[11], '')}</td>
+                            <td  style="text-align:left ;">{!IF(AND(allProdDesc != null,allProdDesc.size > 11, allProdDesc[11] != null), allProdDesc[11], '')}</td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0}">
+                                 <apex:param value="{!formatCurrency('',VALUE(IF(AND(allvalues != null,allvalues.size > 11, allvalues[11] != null), allvalues[11], '')))}" />
+                               </apex:outputText>
+                            </td>
+                            <td style="text-align:left ;">
+                                
+                               <apex:outputText value="{0, number}  " > 
+                                    <apex:param value="{!VALUE(IF(AND(allNetWeight != null,allNetWeight.size > 11, allNetWeight[11] != null), allNetWeight[11], ''))}" />  
+                               </apex:outputText>   
+                            </td>
+                            <td  style="text-align:left ;"> {!IF(AND(allBags != null,allBags.size > 11, allBags[11] != null), allBags[11], '')}</td>
+                            <td><b>Net Weight ({!ShipmentRecord.Net_Weight_UOM_TMS__c })</b></td>
+                            <td  style="text-align:left ;font-size: 9px;">
+                                <b>
+                               <apex:outputText value="{0, number} " > 
+                                   <apex:param value="{!ShipmentRecord.Net_Weight__c}" />  
+                               </apex:outputText>
+                                </b>
+                            </td>
+                        </tr>
+                         <tr>
+                            <th colspan="5">Accepting BVC's Terms and Conditions on www.bvclogistics.com</th>
+                            <td rowspan="1"><b>Customer Gross Weight<br/>(Grams)</b></td>
+                            <td rowspan="1"  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Customer_Gross_Weight__c}</b> </td>
+                         </tr>
+                        <tr>
+                            <th  colspan="3" rowspan="14" scope="row" style="vertical-align: top;text-align: left; word-wrap: break-word;">
+                                <span class="main-header"  style="display: block;text-align: left;font-size: 9px;">Consignee,
+                                </span >
+                             <!--   <span style="font-style: normal; text-align: left; display: inline-block; text-align: left;">
+                                    <b> <strong>{!ShipmentRecord.Consignee_Name_TMS__r.name}</strong><br/>
+                                                {!ShipmentRecord.Destination_Address_Line1__c}<br/>
+                                                {!ShipmentRecord.Destination_Address_Line_2__c}<br/>
+                                                {!ShipmentRecord.Destination_Address_City__c},{!ShipmentRecord.Destination_Address_State__c},{!ShipmentRecord.Destination_Address_Pincode__c}<br/>
+                                                Mobile: {!ShipmentRecord.Destination_Address_Phone__c} </b>
+                                </span>-->
+                                  
+                                     <span style="font-style: normal;font-size: 9px;">
+                                  <strong>{!ShipmentRecord.Consignee_Name_TMS__r.name}</strong><br/>
+                                                {!ShipmentRecord.Destination_Address_Line1__c}<br/>
+                                                {!ShipmentRecord.Destination_Address_Line_2__c}<br/>
+                                                {!ShipmentRecord.Destination_Address_City__c},{!ShipmentRecord.Destination_Address_State__c},{!ShipmentRecord.Destination_Address_Pincode__c}<br/>
+                                                Mobile: {!ShipmentRecord.Reciever_Name__r.MobilePhone} 
+                                </span>
+                                
+                            </th>
+                           
+                        </tr>
+                        <tr class="bill-to-row">
+                        <td colspan="3" style="border-bottom: none;"><b>Shipper Acknowledgement:<br/>
+                            
+                              Date, ID, Full name, Sign &amp;
+                                  Stamp
+                            </b>
+                        </td> 
+                        <td colspan="2" style="border-bottom: none;width: 150px;"><b>Delivery Acknowledgement:<br/>
+                            
+                            Date, ID, Full name, Sign &amp;
+                                Stamp 
+                            </b>
+                        </td> 
+                        <td rowspan="1"><b>No Of Packages</b></td>
+                        <td rowspan="1"  style="text-align:left ;font-size: 9px;"><b>{!ShipmentRecord.Number_of_Packages__c}</b></td>
+                    </tr>
+                   
+                    <tr class="bill-to-row">
+                
+                        <td colspan="3" style="border-bottom: none;border-top:none"></td>
+                        <td colspan="2" style="border-bottom: none;border-top:none"></td>
+                        <th colspan="1">BVC Chargeable Weight (Grams)</th>
+                        <td colspan="1"  style="text-align:left ;font-size: 9px;">
+                              <b><apex:outputText value="{0, number}">  
+                                   <apex:param value="{!ShipmentRecord.Gross_Weight__c}" />  
+                                 </apex:outputText> </b>                              
+                                <br/>
+                        </td> 
+                    </tr>
+                    <tr class="bill-to-row">   
+                        <td colspan="3" style="border-bottom: none;border-top:none;"></td> 
+                        <td colspan="2" style="border-bottom: none;border-top:none"></td>
+                        <th colspan="1">Other Info 1</th>
+                        <td colspan="1"  style="text-align:left ;font-size: 9px;"></td>
+                    </tr>
+                    <tr class="bill-to-row">  
+                        <td colspan="3" style="border-bottom: none;border-top:none;"></td>
+                        <td colspan="2" style="border-bottom: none;border-top:none"></td>
+                        <th colspan="1" rowspan="1">Other Info 2</th>
+                        <td colspan="1" rowspan="1"  style="text-align:left ;font-size: 9px;"></td>
+                    </tr>
+                    
+                    <tr>
+                        <th colspan="5" style="text-align: center;padding-left: 50px" >BVC Acknowledgement</th>
+                        <th colspan="4" >Additional Information</th>
+                    </tr>
+                    <tr class="bill-to-row">
+                        <td colspan="3" style=" padding-bottom: 40px;" ><b>Received By:<br/>
+                             Full Name, Stamp, Employee ID &amp;
+                            Sign &nbsp;<br/>
+                            <b>{!ShipmentRecord.Pickup__r.Receiver_Name__c}</b>
+                            <br/><br/><br/><br/><br/>
+                             </b>
+                             
+                        </td>
+                        <td colspan="2" style=" padding-bottom: 40px;" ><b>Delivered By:<br/>
+                             Full Name, Stamp, Employee ID &amp;
+                            Sign &nbsp;<br/><br/><br/><br/><br/><br/><br/><br/>
+                             
+                           </b>
+                        </td>
+                        <td colspan="4" rowspan="4">
+                         {!ShipmentRecord.Additional_Remarks__c}</td>
+                    </tr>
+                                       
+                        </table>
+                  </div>
+                
+                 <apex:outputpanel rendered="{!MOD(count, 2) != 0}">
+                    <div style="height: 22px;">&nbsp;</div>
+                </apex:outputpanel>
+             
+                <apex:outputpanel rendered="{!IF((MOD(count, 2) != 0),true,false)}">                  
+                    <div style=" height:22px;"> &nbsp;<br/> &nbsp; </div>
+                </apex:outputpanel>  
+                
+                  <apex:outputpanel rendered="{!IF(count > 1 && (MOD(count, 2) == 0),true,false)}">                      
+                        <div style="width: 960px;">&nbsp;</div>
+                 </apex:outputpanel>      
+                    
+                   
+            </apex:repeat>               
+        </body>       
+        </apex:outputPanel>
+    </html>
+</apex:page>

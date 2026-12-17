@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BVC_CB_Invoice_Series__c</fullName>
+    <externalId>false</externalId>
+    <formula>BVC_LegalEntity__r.GSTIN_State_Code__c   + &apos;CB&apos;+ CASE( Invoice_Type__c , &apos;Tax Invoice&apos;,&apos;TI&apos;, &apos;Commercial Invoice&apos;, &apos;CI&apos;,&apos;Bill of Supply Invoice&apos;,&apos;BI&apos;,&apos;&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>CB Invoice Series</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

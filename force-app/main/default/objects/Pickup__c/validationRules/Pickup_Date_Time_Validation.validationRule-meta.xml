@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pickup_Date_Time_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISNEW() &amp;&amp; (Pickup_Date_and_Time__c &lt; (NOW() - (1/1440)))</errorConditionFormula>
+    <errorDisplayField>Pickup_Date_and_Time__c</errorDisplayField>
+    <errorMessage>Selected date/time cannot be earlier than the current time.</errorMessage>
+</ValidationRule>

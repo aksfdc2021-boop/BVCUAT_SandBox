@@ -1,0 +1,717 @@
+<apex:page renderAs="pdf" cache="false"  Controller="BVC_HAWB_DocumentController"  showHeader="false" sidebar="false"
+           standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false" docType="html-5.0">
+    <html > 
+        <head>
+       
+        <style>
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+        
+            body {
+                font-family: Arial;
+                font-size: 9px;
+            }
+        
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+            }
+        
+            td {
+                border: 1px solid #000;
+                padding: 4px;
+                vertical-align: top;
+            }
+        
+            .center { text-align: center; }
+            .right { text-align: right; }
+            .bold { font-weight: bold; }
+            .small { font-size: 8px; }
+        </style>
+         </head>
+        
+        <table>
+        
+        <!-- ================= MASTER GRID ================= -->
+        <colgroup>
+            <col span="24" style="width:4.16%;" />
+        </colgroup>
+        
+        <!-- ================= HEADER ================= -->
+        <tr>
+            <td colspan="14" class="bold" style="font-size:7px">
+               
+                {!shipment.MAWB__r.MAPREFIX__c} &nbsp; {!shipment.Origin_Ieship__c} &nbsp;{!shipment.MAWB__r.MAMAWBNO1__c}  &nbsp; {!shipment.MAWB__r.MAMAWBNO2__c}
+           
+            </td>
+        
+            <td colspan="10" class="center bold" style="font-size:7px;text-align:Right">
+               {!shipment.HAWB_No__c} &nbsp;&nbsp;
+                {!TEXT(TODAY())}
+            </td>
+        </tr>
+        
+        <!-- ================= SHIPPER HEADER ================= -->
+        <tr>
+            <td colspan="10" style=" border-left: 1px solid #000;border-bottom: 0px solid #000;">
+                Shipper's Name and Address
+            </td>
+        
+            <td colspan="4" class="small">
+                Shipper's Account Number : 
+            </td>
+        
+            <td colspan="10" rowspan="4">
+                            <apex:image value="{!$Resource.HAWB}" alt="MEMBER" width="270" height="100px"/>
+                         
+            </td>
+        </tr>
+        
+        <!-- ================= SHIPPER BODY ================= -->
+        <tr>
+            <td colspan="14" rowspan="2" style=" border-left: 1px solid #000;border-top: 0px solid #000;">
+                <apex:outputText value="{!shipment.Shipper_Name_TMS__r.name}" /><br/><br/>
+                <apex:outputText value="{!shipment.Origin_Address_Name__r.name}" />
+                IEC NO :  &nbsp;&nbsp;
+                PAN NO : 
+            </td>
+        
+            
+        </tr>
+        
+        <tr></tr>
+        
+        <!-- ================= CONSIGNEE HEADER ================= -->
+        <tr>
+            <td colspan="10" style=" border-left: 1px solid #000;border-bottom: 0px solid #000;">
+                Consignee's Name and Address
+            </td>
+        
+            <td colspan="4" class="small"> 
+                Consignee's Account Number : 
+            </td>
+        </tr>
+        
+        <!-- ================= CONSIGNEE BODY ================= -->
+        <tr>
+            <td colspan="14" rowspan="2" style="height:50px;border-left: 1px solid #000;border-top: 0px solid #000;">
+                {!shipment.Consignee_Address_Book__r.name}   <br/>
+                {!shipment.Consignee_Address_Name__c}  
+            </td>
+        
+            <td colspan="10" rowspan="1" class="center">
+        
+                <div class="bold" style="font-size:14px;">
+                    HOUSE AIRWAY BILL
+                </div>
+        
+             
+            </td>  
+        </tr>
+            <tr>
+                <td colspan="10"  rowspan="1" style="font-size: 7px" >
+                 It is agreed that the shipment/s described herein are accepted in apparent good order and condition for carriage subject to the conditions of contract on the reverse hereof. Customer hereby request <b> B.V.C. LOGISTICS PVT. LTD. (BVC)</b>  to arrange for the forwarding of the shipment described herein in accordance with the instructions and information here under and subject to the <b> TERMS AND CONDITIONS</b> on the reverse side hereof.
+                </td>
+                
+            </tr>
+          
+           
+            <tr>
+                <td colspan="4"  rowspan="1" >
+                    Agent's IATA Code: 14-03-2809
+                </td>
+                 <td colspan="10"  rowspan="1" >
+                     Account Number: 
+                </td>
+                      <td colspan="10"  rowspan="1" >
+                  Accounting Information:
+                          
+                      <div style="text-align: center;font-weight: bold;">
+                          FREIGHT :{!shipment.Fright_Type__c}<br/>
+                          CHA : <br/>
+                          TRK NO:{!shipment.Tracking_No__c}
+                      
+                  </div>  
+                </td>
+                
+            </tr>
+         
+
+        <tr>
+            <td colspan="14">Airport of Departure (Addr. of First Carrier) and Requested Routing<br/> <b>{!shipment.Origin_Hub__r.airport__r.name}</b>
+            
+            </td>
+            <td colspan="5"> Reference Number<br/><b></b> </td>
+            <td colspan="5">Optional Shipping Information<br/><b></b> </td>
+            
+        </tr>
+        <tr>
+             <td  colspan="2">To</td>
+             <td  colspan="2">By First Carrier (Routing and Destination)</td>
+             <td  colspan="2">To</td>
+             <td  colspan="2">By</td>
+             <td  colspan="2">To</td>
+             <td  colspan="2">By</td> 
+             <td  colspan="2">Currency</td>
+             <td  colspan="2">CHGS Code</td>
+             <td  colspan="2">WT/VAL
+                  <table>
+                     <tr>
+                        <td >
+                           PPD
+                         </td>
+                         <td>
+                            Call
+                         </td>
+                     </tr>
+                     
+                 </table> 
+            </td>
+             <td  colspan="2">Other
+                   <table>
+                     <tr>
+                        <td >
+                           PPD
+                         </td>
+                         <td >
+                            Call
+                         </td>
+                     </tr>
+                     
+                 </table> 
+            </td>
+             <td  colspan="2">declaired value for Carriage</td>
+             <td  colspan="2">Declared value for Insurance</td>
+        </tr>
+              <tr>
+             <td  colspan="2" style="text-align: center">{!masterIssue.Port_Code__r.name}</td>
+             <td  colspan="2" style="text-align: center">{!masterIssue.Carrier_Code__c}</td>
+             <td  colspan="2" style="text-align: center"></td>
+             <td  colspan="2" style="text-align: center"></td>
+             <td  colspan="2" style="text-align: center"></td>
+             <td  colspan="2" style="text-align: center"></td> 
+             <td  colspan="2" style="text-align: center">INR</td>
+             <td  colspan="2" style="text-align: center"> </td>
+             <td  colspan="2" style="text-align: center">
+                 <table>
+                     <tr>
+                        <td style="text-align: center">
+                          x
+                         </td>
+                         <td style="text-align: center">
+                           x
+                         </td>
+                     </tr>
+                     
+                 </table> 
+              </td>
+             <td  colspan="2">
+                    <table>
+                     <tr>
+                        <td style="text-align: center">
+                          x
+                         </td>
+                         <td style="text-align: center">
+                           x
+                         </td>
+                     </tr>
+                     
+                 </table> 
+             </td>
+             <td  colspan="2" style="text-align: center"> {!shipment.Declaired_Value_For_Carriage__c}  </td>
+             <td  colspan="2" style="text-align: center">  {!shipment.Declared_value_For_Insurance__c}  </td>
+        </tr>
+        <tr>
+            <td colspan="6">Airport of Destination</td>
+            <td  colspan="6">Request Flight/Date</td>
+            <td  colspan="6">Amount of Insurance</td>
+            <td  colspan="6">Insurance Covered By</td>
+            
+       </tr>   
+        <tr>
+            <td colspan="6" style="text-align: center;font-weight: bold;">{!shipment.port_code__r.Country_Name__c}</td>
+            <td  colspan="6" style="text-align: center"> 
+               {!masterIssue.Flight_Number__c} - <apex:outputText value="{0,date,dd/MM/yy}"><apex:param value="{!masterIssue.Flight_Date__c}" /></apex:outputText>
+            </td>
+            <td  colspan="6" style="text-align: center"></td>
+            <td  colspan="6" style="text-align: center">{!shipment.Agent_Code__r.name}</td>
+            
+       </tr>  
+       <tr>
+           <td colspan="22" rowspan="2" >Handling Information: {!masterIssue.Handling_Info__c} </td>
+            
+       </tr> 
+        <tr>
+            <td colspan="2" rowspan="1" >SCI:</td>
+            
+            
+       </tr> 
+      
+        
+        <!-- ================= MAIN GRID HEADER ================= -->
+       <tr>
+            <td colspan="1" style="text-align: center">No of Pieces RCP</td>
+            <td colspan="2" style="text-align: center">Gross Weight</td>
+            <td colspan="1" style="text-align: center">Kg<br/>lb</td>
+            <td colspan="3" style="text-align: center">Rate Class /Commodity Item No. </td>
+            <td colspan="2" style="text-align: center">Chargeable weight</td>
+            <td colspan="2" style="text-align: center">Rate / charge</td>
+           
+            <td colspan="2" style="text-align: center">Total</td>
+            <td colspan="11" style="text-align: center">Nature and Quantity of Goods <br/> incl. Dimensions and Volume</td>
+        </tr>
+        
+        <!-- ================= MAIN DATA ================= -->
+        <tr style="height:20px;">
+            <td colspan="1" rowspan ="1" style="text-align: center">{!shipment.Pkgs__c}</td>
+            <td colspan="2"  rowspan ="1" style="text-align: center"> {!shipment.Gr_Wt_and_UOM_By_default_its_KGS__c}</td>
+            <td colspan="1"  rowspan ="2" style="text-align: center">K</td>
+            <td colspan="1" rowspan ="2"  style="text-align: center">Q</td>
+            <td colspan="2" rowspan ="2"  style="text-align: center"></td>
+            <td colspan="2" rowspan ="2"  style="text-align: center">1</td>
+            <td colspan="2" rowspan ="2"  style="text-align: center"></td> 
+            <td colspan="2"  rowspan ="1" style="text-align: center"></td>
+            <td colspan="11" rowspan ="2" style="text-align: center">VALUABLE CARGO <br/> {!shipment.Multi_Product_Description__c}
+                <br/> <br/>
+                <div style="text-align: left;  vertical-align: bottom;">
+                    INV VAL:{!shipment.Invoice_Value__c}<br/>
+                    CIF:{!shipment.CIF_Rs__c}-<br/>
+                    WT:{!shipment.Net_Weight__c}<br/>
+                    Valumetric Weight :{!shipment.Vm_Wt__c}
+                    
+                    
+                </div>
+               
+            </td>
+        </tr>
+         <tr>
+            <td  colspan="1" rowspan ="1" style="text-align: center">
+              
+            </td>
+            <td  colspan="2" rowspan ="1" style="text-align: center">
+             
+            </td>
+             <td  colspan="2" rowspan ="1" style="text-align: center">  
+            
+            </td>
+        </tr>
+          <tr>
+                <td colspan="6" style="text-align: center">GR.NO </td>
+                <td colspan="4" style="text-align: center">DATE</td>
+                <td colspan="6" style="text-align: center">S/BILL NO</td>
+                <td colspan="4" style="text-align: center">DATE</td>
+                <td colspan="4" style="text-align: center">CCNO</td>
+            
+          </tr>
+              <tr>
+                  <td colspan="6" style="text-align: center">{!shipment.GR_No__c}</td>
+                  <td colspan="4" style="text-align: center">{!shipment.Shipping_Bill_Date__c}</td>
+                  <td colspan="6" style="text-align: center">{!shipment.Bill_Number__c}</td>
+                  <td colspan="4" style="text-align: center">{!shipment.Shipping_Bill_Date__c}</td>
+                  <td colspan="4" style="text-align: center"></td>
+            
+          </tr>
+                    
+        <!-- ================= CHARGES ================= -->
+        <tr>
+            <td colspan="6"  class="center bold">Prepaid</td>
+            <td colspan="6"  class="center bold">Collect</td>
+            <td colspan="12" class="center bold">Other Charges</td> 
+        </tr>
+        
+        <tr>
+            <td colspan="5"  rowspan="1" class="center">
+                
+                 <apex:outputPanel rendered="{!IsPrepaid}">{!shipment.Freight__c}</apex:outputPanel> </td>
+            <td colspan="2"  rowspan="1" style= "font-size: 7px;text-align:center;" >Weight Charge</td>
+            <td colspan="5"  rowspan="1">
+                <apex:outputPanel rendered="{!IsCollect}">{!shipment.Freight__c}</apex:outputPanel>
+            </td>
+            <td colspan="12" rowspan="3"> IPSPS:{!shipment.IPSPS__c} &nbsp; IPSACC:{!shipment.IPSASC__c}  &nbsp; IPSWTC:{!shipment.Weight_Charges_IeShip__c}
+            </td>
+        </tr>
+        
+        <tr>
+             <td colspan="5"  rowspan="1" class="center">
+                 <apex:outputPanel rendered="{!IsPrepaid}">{!shipment.Val_Chgs__c}</apex:outputPanel></td>
+            <td colspan="2"  style= "font-size: 7px;text-align:center" >Valuation Charge</td>
+             <td colspan="5"  rowspan="1">
+                 <apex:outputPanel rendered="{!IsCollect}">{!shipment.Val_Chgs__c}</apex:outputPanel>
+            </td>
+        </tr>
+        
+        <tr>
+             <td colspan="5"  rowspan="1" class="center">
+                   <apex:outputPanel rendered="{!IsPrepaid}">{!shipment.Total_Tax__c}</apex:outputPanel> </td>
+            <td colspan="2"  style= "font-size: 7px;text-align:center" >Tax</td>
+             <td colspan="5"  rowspan="1">
+                 <apex:outputPanel rendered="{!IsCollect}">{!shipment.Total_Tax__c}</apex:outputPanel>
+            </td>
+        </tr>
+        
+        <tr>
+            
+             <td colspan="5"  rowspan="1" class="center">
+                   <apex:outputPanel rendered="{!IsPrepaid}">{!shipment.Due_BVC__c}</apex:outputPanel>  </td>
+            <td colspan="2"  style= "font-size: 7px;text-align:center" > Total Other Charges Due Agent</td>
+             <td colspan="5"  rowspan="1">
+                 <apex:outputPanel rendered="{!IsCollect}">{!shipment.Due_BVC__c}</apex:outputPanel>
+            </td>
+            <td colspan="12" rowspan="3" >
+                <div  style= "font-size: 7px;text-align:left">
+                      Shipper certifies that the particulars on the face thereof are correct and that insofar as any part of the consignment contains dangerous goods, such part is properly described by name and is in proper condition for carriage by Air according to the applicable Goods Regulations.<br/>
+               
+                </div>
+               <div style= "font-size: 9px;text-align:center">
+                    <b >B.V.C LOGISTICS PVT.LTD.</b><br/><br/>
+                   
+                </div>
+               <div style= "font-size: 8px;text-align:center">
+                    This is Computer Generated HAWB So No Signature Required<br/>
+              --------------------------------------------------------------------------------- <br/>
+                Signature of Shipper or his Agent<br/>
+                </div>
+               
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="5"  rowspan="1" class="center">
+             <apex:outputPanel rendered="{!IsPrepaid}">{!shipment.Due_UPS__c}</apex:outputPanel> </td>
+            <td colspan="2" style= "font-size: 7px;text-align:center" >Total Other Charges Due Carrier</td>
+            <td colspan="5"  rowspan="1"><apex:outputPanel rendered="{!IsCollect}">{!shipment.Due_UPS__c}</apex:outputPanel></td>
+        </tr>
+        
+        <!-- ================= FOOTER ================= -->
+        <tr>
+            <td colspan="6" class="center">
+                
+                Total Prepaid<br/>
+               
+            </td>
+             <td colspan="6" class="center">
+                Total Collect
+             
+            </td>
+        </tr>
+            <tr>
+            <td colspan="6" rowspan="1" class="center">
+                 <apex:outputPanel rendered="{!IsPrepaid}">{!shipment.Tot_Chgs__c}</apex:outputPanel>
+               <br/>
+               
+            </td>
+             <td colspan="6" rowspan="1" class="center">
+                <apex:outputPanel rendered="{!IsCollect}">{!shipment.Tot_Chgs__c}</apex:outputPanel>
+                </td>
+             
+             <td  colspan="3" rowspan="2"  style="width:30%;text-align:center;">
+                 <apex:outputText value="{0,date,dd/MM/yyyy}"> <apex:param value="{!TODAY()}" /> </apex:outputText> 
+                </td>
+             <td  colspan="3" rowspan="2" style="width:30%;text-align:center;"></td>
+             <td  colspan="6" rowspan="2"  style="width:40%;text-align:center;"></td>
+             
+        </tr>
+        
+        <tr>
+            <td colspan="6" class="center">
+              Currency Conversion rates
+            </td>
+            <td colspan="6" class="center">
+               CC Charges in Dest.Currency
+            </td>
+            
+        </tr>
+            <tr>
+            <td colspan="6" class="center">
+              
+            </td>
+            <td colspan="6" class="center">
+              
+            </td>
+                 <td colspan="3" class="center">
+                  Executed on (date)
+            </td>
+             <td colspan="3" class="center">
+              at (place)
+            </td>
+             <td colspan="6" class="center">
+               Signature of Issuing Carrier or its Agent
+            </td>
+        </tr>
+       <tr>
+            <td colspan="6"  rowspan="2" class="center">
+              For carriers use only at Destination
+            </td>
+            <td colspan="6"  rowspan="1"  class="center">
+              Charges at Destination
+            </td>
+            <td colspan="6"  rowspan="1"  class="center">
+               Total Collect Charges
+            </td>
+            <td colspan="6"  rowspan="2"  class="center bold" style="font-size:7px">
+               M#:{!shipment.MAWB_No__c} &nbsp; H#:{!shipment.HAWB_No__c}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6"  rowspan="1"  class="center">
+             
+            </td>
+            <td colspan="6"  rowspan="1"  class="center">
+              
+            </td>
+        </tr>
+        
+        </table>
+        
+        <!--  Terms and condition --->
+        
+       
+        
+        <apex:outputPanel rendered="{!printType == 'T'}"> 
+          <div style="page-break-after: always;"></div>
+            <table>
+            <tr>
+                <td  colspan="2" style="text-align:center;">TERMS &amp; CONDITIONS OF CONTRACT </td>
+            </tr>
+            <tr>
+              <td colspan="2" style="font-size:6px;" >
+                  The particulars on the front page of this House Air Way Bill (HAWB) and terms defined therein, together with terms and conditions appended below, form an integral part of the HAWB, herein after collectively referred to as the "Contract".<br/><br/>
+                1) All business undertaken by B.V.C. Logistics Pvt. Ltd. (hereinafter referred to as BVC) is transacted subject to the following terms and conditions as set forth 
+                  herein. <br/>
+                2) BVC acting as Customer's Forwarding Agents shall arrange the forwarding of the shipment described herein in accordance with the terms and conditions of this 
+                  contract.   <br/>
+                3) BVC shall be entitled to assume authenticity of, and to act in reliance upon, any document appearing to it to be authentic, in accordance with, the customs and 
+                  practice of the trade, including without limitation any written receipt acknowledging receipt of the shipment, or any return release order by consignee bank. <br/>
+               4) Customer agrees that any of the companies, persons or entities, an their agents, servants or employees hired by BVC to fulfill its obligations under this contract, 
+   including but not limited to, any business associate of BVC, shall have the benefit of every exemption from and limitation of liability and defense to which BVC is 
+                  entitled.<br/>
+              5) Customer agrees and acknowledges that BVC may engage, on behalf of customer, subcontractors, including but not limited to, armored car / truck services, armed guard 
+                  services, couriers and/or commercial airlines/ carriers, to perform services pursuant to this contract. <br/>
+              6) BVC agrees to receive and arrange for the carriage and delivery of the shipment in accordance with the information on the face of this contract and subject to the 
+   other terms of this contract to the consignee, or its designee (Notify Party) or return of the shipment to the Customer (or its designee), when the shipment was not 
+                  delivered to the consignee (or its designee). <br/>
+              7) A "Shipment" for the purpose of this contract shall be deemed to mean any distinctively and securely sealed parcel (or parcels) which is (are) packaged as specified 
+                  and described on the face of this Contract.<br/>
+              8) A Shipment under this Contract shall be deemed to have been received into BVC physical possession only upon the shipment being received into BVC physical possession 
+   and a receipt acknowledging acceptance being issued by BVC and given therefore by an expressly authorized employee, servant or agent of BVC. Customer is responsible 
+   for ensuring that the person giving such receipt is expressly authorized to do so by BVC. Delivery to the consignee (or its designee) or, on a shipment returned to 
+   the Customer (or its designee), shall be conclusively evidenced by a singed receipt being given therefore by consignee, Notify Party or the Customer (or its 
+   designee).To the extent that BVC is liable for loss of or damage to a Shipment pursuant to the Contract, and subject to the provisions of paragraph 11 b), BVC shall 
+   only be liable for such loss or damage as shall have occurred after the Shipment was received into BVC physical possession and before delivery of the Shipment to 
+                  the consignee (or its designee) in accordance with the foregoing provisions.<br/>
+                  
+             9) Any acknowledgement of receipt or a delivery order signed by the consignee or Notify Party confirming receipt of the shipment, without exception, shall be 
+   conclusive proof that the shipment was delivered. In accordance with this contract, in good order and condition, in an intact parcel(s) / shipment(s), without any 
+   shortages, damages or loss and shall further constitute final and absolute release of all undertaking, obligations and liabilities of BVC. 10) The customer 
+                  expressly acknowledges, warrants, represents, agrees and undertakes the following:<br/>
+                  
+                  a. That he is authorized to accept this contract not only for himself, but also as agent for, and on behalf of, all other persons or entities who are or may become 
+   interested in the property, including, but not limited to, the shipper, exporter, importer, sender, financing bank or banker, local bank, Notify Party, receiver, 
+                  owner, consignor, consignee, transferor or transferee. The Customer and any other parties interested in the property are bound by the terms of this contract; and  <br/>
+                  b. That Customer is either the owner, or the authorized agent of the owner, of the goods described on the face of this Contract (hereinafter from time to time referred 
+                  to as "property").<br/>
+                  c. That the necessary permits, franchises, licenses, or other authorities required to lawful effect the exportation or importation of the property to be transported 
+   between countries under this Contract have been secured by Customer and the Consignee, at their own expenses, prior to delivery of the shipment to BVC for 
+   transportation under this Contract. In the event BVC or other business associates are required to clear or make arrangements for the clearance of a shipment through 
+   customs, the Customer hereby authorizes BVC to complete any document required to comply with customs laws and regulations and Customer undertakes to provide BVC 
+   and/or their business associates with all accurate and complete documents and information necessary for customs clearance. Customer shall be bound by and warrants 
+                  the accuracy of all documents and information furnished to BVC for customs clearance. <br/>
+                  d. That notwithstanding the above, for exportation from India, Customer shall through his own customs house agent, arrange for the customs examination and depositing 
+   of the customs sealed parcel with the custodian /warehousing agency appointed by the customs at their cost. BVC shall arrange for transportation of the parcel only 
+                  after receipt of the customs approved shipping bill bearing the customs code number issued by Customs as per prevailing customs practices/procedures. <br/>
+                  e. That Customer will never conceal or misrepresent any fact or circumstances concerning the property or any Shipment to be received into 'BVC' possession and shall be 
+   bound, for purpose of determining the extent of BVC's maximum liability in Indian Rupees under the contract, by the Value for insurance of the Shipment stated on 
+   the front page of this Contract in Section 6 or no Value for Insurance is stated, then the Declared Value for Customs stated in the respective Section on the front 
+                  page of this Contract.<br/>
+                  f. That customer shall not submit to BVC any Shipment for transportation, the transportation of which is, or would be, in violation of, or prohibited by, any 
+   applicable international laws or treaties or federal state, provincial, municipal or local laws, or may be dangerous or corrosive or may cause damage of any type to 
+                  other property, life or health.<br/>
+                  g. That Customer is solely responsible and warrants to ensure (i) that the property is properly placed in each parcel (ii) that each parcel is distinctively and 
+   securely sealed, (iii) that each parcel comprising the Shipment is securely packaged as indicated below, (iv) that the outside of each parcel is clearly labeled 
+   with the name and address of the designated consignee and Notify Party and (v) that the shipment is received by BVC as specified in Paragraph 4 hereof. Customer 
+   shall undertake to cause all parcels to be packaged in such a manner so that the property enclosed therein will not be susceptible to any loss during the 
+   transference thereof by land, or air. BVC shall be under no obligation whatsoever to ascertain or check the contents of any parcel forming part of the shipment. If 
+   any parcel received by BVC is not secured in accordance with this paragraph. BVC, its business associates, servants and/or employees, shall not be liable for any 
+                  loss or damage sustained to any such Parcel(s) or its (their), contents. <br/>
+                  h. That Customer must set forth the Value for insurance of the Shipment on the front page of this contract in Section 6. The customer warrants that said representation 
+                  is the full actual value of the Shipment described. <br/>
+i. Notwithstanding the above, for Shipments exported from India, it is agreed that the value for insurance shall be the value declared and approved by customs in the 
+                  export shipping bill.<br/>
+                  j. That the Customer is responsible for indicating the value of the parcel to be declared to the airline (Declared Value for Carriage). If the Customer fails to 
+   indicate the Declared value for Carriage on the front page column provided for. BVC will not declare any value to the airline and BVC will not bear any liability in 
+                  connection therewith or as a consequence thereof. <br/>
+                  k. For export Shipments from India, it is agreed that the Declared Value for Carriage shall be 5% of the customs value in Indian Rupees for all CIF. (cost, insurance &amp;
+   freight) Shipments, and Indian Rupees One Thousand (1,000/-) only for Shipments other than CIF Shipments, unless otherwise advised by the Customer in writing at the 
+                  time of booking the export Shipments.<br/>
+                  l. That Customer retains ultimate responsibility and liability for all taxes, freight, duties, charges and other expenses, as well as any penalties, relating to the 
+                  Shipment, notwithstanding that all such fees or costs might be payable by the consignee or Notify Party.<br/>
+                  m. That the Customer grants to BVC or their affiliates a general lien on the shipment for sums due at any time from the Customer to BVC or their affiliates shall be 
+   entitled to retain possession of the Shipment and suspend its further transit without incurring liability until all sums due to BVC or their affiliates have been 
+                  paid. BVC or their affiliates reserves the right to claim interest at 1.5% per month or part thereof for delayed payment. <br/>
+                  n. That it is contemplated by the parties to this Contract that in connection with the exercise of its rights or fulfillment of its obligations, BVC may from time to 
+   time provide serve to, or have dealing with one or more consignors or consignees (other than Customer). It is specifically understood and agreed that, for all 
+   purposes of this Contract, any such consignor or consignee shall be construed as, and conclusively be deemed to be, an authorized agent of Customer for whose acts 
+   or omissions Customer shall be deemed hereby to be fully responsible. Without limiting the generality of the forgoing, BVC does not undertake this Contract or 
+   otherwise assume any liability or obligation to any such consignor or consignee Customer shall be solely responsible to any such consignor or consignee for any loss 
+   of or damage to property received into BVC 'Possession' under this contract or with respect to any other services to be provided hereunder and Customer agrees to 
+                  indemnify BVC from and against any such claim by any such Consignor or Consignee or Notify Party.<br/>
+                  o. That the Customer is responsible for verifying the correctness of any document issued pursuant to this contract, for the transportation of the subject Shipment, and 
+   any errors and/or amendments, if required, should be reported in writing to the office issuing such document not later than on the next working day, failing which 
+                  the contents of such documents shall be deemed to be correct and shall be binding. <br/>
+                  p. That Customer agrees to hold harmless and indemnify BVC from any and all loss, damage, liability, cost, expense, penalty, fine or attorney fees, resulting directly 
+                  or indirectly from a failure to comply with or provide information as required. <br/>
+                  11. a. Unless it is specified on the front page of this Contract, that the shipment is insured under the BVC's Insurance Policy in the page as column provided for. BVC  
+       shall not be liable for any loss of, or damage to the Shipment resulting from the negligence or fault of BVC, occurring while the shipment is in the actual 
+       possession of BVC. In such cases, BVC's liability for any loss of or damage to a Shipment shall also be limited in accordance with the limitations of liability 
+                  set. <br/>
+                    b. In the event, while the Shipment is in the actual possession of BVC or its business associates the Shipment was not or could not be delivered to the consignee or     alternate designee within 30 (thirty) days of arrival in the country of destination, and cannot be returned to the shipper, for whatever reason, including but       
+       not limited to, failure of the consignee or Notify Party to accept or arrange for delivery of the Shipment at country of destination, without any fault of BVC,  
+       then, notwithstanding anything to the contrary contained in this Contract, BVC's liability shall cease and the Shipment or any undeliverable part thereof shall 
+       be held at the sole risk and expenses of the owner of the goods. In the event a Shipment remains undeliverable as stated above. BVC's liability shall be if 
+                  insured value of the parcels of actual value of the property lost / damaged / undelivered, whichever is less; <br/>
+                  12. BVC shall not be liable under any circumstances whatsoever for<br/>
+                  a. direct or indirect consequential losses or damages, to the shipment or any document shipped therewith whether or not caused by BVC fault or neglect and whether or 
+                  not BVC had knowledge that such losses or damages might be incurred; or <br/>
+                  b. (i) non performance or delay or (ii) shortage or mysterious disappearance or unexplained loss from or damage to the contents within any parcel described herein; or<br/>
+                  C. losses on any Shipment of illegal or prohibited item; or any loss or damage of any kind whatsoever arising from the negligence or willful misconduct of the 
+   Customer, its employees or agents; or any loss or damage of any kind whatsoever to the Shipment or its contents, resulting from: (ordinary leakage, ordinary loss in 
+                  weight or volume, shrinkage, or ordinary wear and tear or inherent vice, detect or nature of the Shipment or its contents; or<br/>
+                  d. any loss or damage sustained to a Shipment and/or parcel, which is occasioned and/or caused by breach of, or the failure of the Customer, its agents, employees, 
+   and/or servants to comply with or fulfill any of its obligations and/ or warranties under this Contract to the extent such breach of failure interferes directly or 
+                  indirectly, with performance of BVC obligation.<br/>
+                  e. Unless it is specified on the front page of this Contract that the Shipment is automatically insured subject to the BVC' Insurance Policy. BVC's will not be liable 
+                  under any circumstances whatsoever, for<br/>
+                  f. Loss or damage, to the Shipment arising from (i) acts of God; or (ii) means beyond BVC's control; or shortage or damage occurred as a result of the parcel being 
+                  opened and inspected by appraisers, customs officials or diamond authorities or other governmental or quasi governmental authority.<br/>
+                  g. Loss of or damage to the Shipment that occurs while the Shipment was not in BVC actual physical possession, and undertakes only to use reasonable care in the 
+   selection of business associates carriers, armored truck/couriers, customs brokers, agents, warehousemen and others to whom the shipment may be entrusted for 
+                  transportation, carriage, handling, delivery and/or storage or otherwise, in performance of this Contract.<br/>
+                  13 a) "Acts of Terrorism" shall mean an act, including the use of force or violence, of any person, or group (s) of persons, whether acting alone or on behalf of or in 
+      connection with any organization (s), or government(s), committed for political, religious or ideological purposes including the intention to influence any  
+                  government and / or to put the public in fear.<br/>
+                  b) "Uninsured Risks" shall mean :<br/>
+                  (i)    ionizing radiation from or contamination by radioactivity from any nuclear fuel or from any nuclear waste or from the combustion of nuclear fuel;<br/>
+                  (ii)   radioactive, toxic, explosive or other hazardous or contaminating properties of any nuclear installation, reactor or other nuclear assembly or nuclear  
+           component thereof;<br/>
+                  (iii)  any weapon or device employing atomic or nuclear fission and/or fusion or other like reaction or radioactive force or matter;<br/>
+                   (iv)   radioactive, toxic, explosive or other hazardous or contaminating properties of any radioactive matter unless it is a radioactive isotope (other than 
+                       nuclear fuel)  being prepared, carried, stored or used for commercial, agricultural, medical, scientific or other similar peaceful purposes;<br/>
+                (v)    chemical, biological or electromagnetic weapons used in connection with an act of terrorism;<br/>
+                (vi)   natural aging, gradual deterioration, inherent defect, rust or oxidization, moth or vermin;<br/>
+                (vii)  any repairing, restoring, retouching or similar process;<br/>
+                (viii) aridity, humidity, exposure to light or extremes of temperature unless such loss or damage is caused by fire, lightening, explosion, storm, flood, or 
+                       earthquake;<br/>
+                (ix)   Acts of Terrorism to the extent not covered by BVC's Insurance; and <br/>
+                (x)    War Risks, to the extent not covered by BVC's Insurance.<br/>
+                 c) "War Risks" shall mean loss arising from destruction or physical damage directly or indirectly occasioned by, by happening through or in consequence of war,  
+                invasion, acts of foreign enemies, hostilities (whether war be declared or not), civil war, rebellion, revolution, insurrection, military or usurped power; <br/>
+                13.2  Notwithstanding anything to the contrary in this Contract, BVC shall not be liable for:<br/>
+                a) loss arising directly or indirectly from the Uninsured Risks;<br/>
+                b) loss consisting or breakage of articles of a brittle or fragile nature unless such breakage is caused by fire, lightening, theft or attempted theft, cyclone, 
+                   tornado, windstorm, earthquake, flood, explosion, malicious mischief or overturning of conveyance;<br/>
+                c) loss or damage caused by or resulting from action taken by governmental authority in hindering, seizure or destruction under quarantine or customs regulations, or 
+                   confiscation by order of any government or public authority, or risks of contraband or illegal transportation or trade including, without limitation, under the 
+                   Convention on International Trade in Endangered Species of Wild Fauna and Flora (CITIES);<br/>
+                d) loss or damage arising directly or indirectly from any act, default, negligence or willful misconduct of customer, its employees, officers, agents or 
+                   representatives;<br/>
+                e) loss or damage arising directly or indirectly from any debt of the Customer, failure on the part of the Customer to pay customs duties, failure on the part of the 
+                   Customer to provide bond or security, or any financial cause on the Customer's part, whether under court order or otherwise;<br/>
+                f) loss or damage arising directly or indirectly from any failure by the Customer to comply in all respects with the laws (local or otherwise) of any country within 
+                   whose jurisdiction the property may be.<br/>
+                g) non-performance or delay caused by road, street or weather conditions, BVC is not a guarantor of any pickup or delivery times and such times are approximations or 
+                   estimates;<br/>
+                h) indirect, incidental or consequential loss or damages and / or loss of profits, business or anticipated savings, whether or not caused by G4S's fault or neglect and     
+                   whether or not BVC had knowledge that such loss or damage might be incurred; <br/>
+                i) without prejudice to (c) above, any loss of or damage to any Shipment which consists of or includes any illegal or prohibited items;<br/>
+                j) any loss or damage sustained to a Shipment which is occasioned and/or caused by breach or, or the failure of the Customer, its agents, employees and/or servants, to 
+                   comply with or fulfill, any other Customer's obligations under these Terms and Conditions to the extent that such breach or failure interferes, directly or  
+                   indirectly, with the performance by BVC of its obligations hereunder; <br/>
+                k) any loss or damage resulting from an inherent defect in a Shipment or any item forming part thereof.<br/>
+                13.3 BVC will not be held responsible in any way for any loss, delay or damage resulting from any inaccuracy in the values or other information relating to a Shipment 
+                    declared by the shipper or consignee to customs both at the origin or destination. The Customer takes full responsibility to declare the currect value of  
+                    merchandise. Any fines or penalties arising from false declaration will be payable by shipper or consignee and the Customer will indemnify BVC against any costs, 
+                    claims or liability arising from the same, including, without limitation, any legal or other costs which BVC may incur in relation thereto. BVC may make a 
+                    declaration to customs, but any such declaration will only be based on the Customer's invoice given by the customer to BVC and the fact that BVC has made such 
+                    declaration shall not absolve the Customer from responsibility for the contents thereof".<br/>
+                14. In the event that it is specified on the front page of this Contract, that the Shipment is automatically insured subject to the BVC option as further described in 
+                    10 BVC will arrange for the insurance of War, Strike Riots and Civil Commotions (War &amp;C) and Confiscation and Expropriation risks with respect to overseas 
+                    Shipments in accordance with terms and conditions of the Institute War Clauses and Confiscation and Expropriation Wording agreed between BVC and its insurer as if 
+                    a separate policy had been formed in respect of such risks. The aforesaid war and confiscation and expropriation risks coverage are subject to cancellation at any 
+                    time at BVC or its insurer's sole option, provided however, that cancellation of such insurance shall not affect risks which have already attached to any Shipment      
+                    in transit under this contract.<br/>
+                15. It is specifically understood and agreed that to the extent BVC is liable for loss or damage pursuant to the terms of this contract BVC's maximum liability for any 
+                    one Shipment shall not in any event exceed the actual damage sustained or the Value for Insurance, stated in Section 6 on the front page of this Contract, 
+                    whichever is less. In the event that no Value for insurance is stated then BVC's liability, if any, shall never exceed the Declared Value for Custom as set forth 
+                    on the front page of this Contract or, the actual damage sustained, whichever is less. If no Value for insurance and no declared Value for Customs of the Shipment 
+                    is stated then BVC liability, if any, for loss of or damage to the Shipment, shall not exceed the amount payable under the airlines liability.<br/>
+                16. BVC liability for any loss of or damage to a Shipment that occurs while the Shipment is in the care, custody or control of any designated commercial air carrier or 
+                    airline, shall be governed and limited by the terms and conditions set forth in any air waybill or other Contract of carriage issued for the transportation of the 
+                    Shipment, and may be subject to the Montreal Convention/Protocol, which governs and in most cases, limits the liability of the air carrier in respect of loss, 
+                    damage or delay to cargo to 17 Special Drawing Rights (SDR) per kilogram, unless a higher value is declared for air carriage in respective Section on the face of 
+                    this Contract, in advance, by the Customer and a supplementary charge is paid or the value declared for Carriage to the airline whichever is more.<br/>
+                17. BVC is neither an insurer nor an Insurance intermediary nor an insurance broker hereunder :<br/>
+                18. BVC shall obtain and maintain, at all times during performance of this Contract, an insurance policy or policies payable to BVC in such amount and against such 
+                    risks as shall adequately cover the liability assumed by BVC under this contract or by I aw. Upon request to BVC. Customer may receive an Evidence of Insurance at 
+                    the issuing BVC office.<br/>
+                19. In consideration of BVC obtaining the insurance coverage required pursuant to this Contract and as a fundamental condition of BVC providing services hereunder, the 
+                    Customer agrees and understands that BVC's liability for any loss, shortage or damage to Shipments under this Contract or in tort or otherwise shall be further 
+                    limited to the amount of any insurance proceeds approved and paid by Insurers of BVC. The Customer agrees that it will not seek additional recovery from BVC      
+                    including, but not limited to, for any claims not approved by the Insurers of BVC, in whole or in part, or for claims in excess of the limits of BVC's Insurance 
+                    Policy.<br/>
+                20. The Customer shall notify BVC immediately, in writing, upon discovery of any loss of or damage to the Shipment, but in no event late than seven (7) days after 
+                    delivery or anticipated delivery of the Shipment in accordance with the terms and conditions set forth herein.<br/>
+                21. Unless such written notice of a claim shall have been given within the above time periods, such claims shall be deemed to have been waived. The Customer agrees 
+                    that any claim against BVC shall expire and be forever barred if not sued upon within two (2) years after the date upon which the property was received by BVC.<br/>
+                22. Customer agrees to maintain a record of all property placed in any parcel and to promptly and diligently assist BVC and/or its insurers to establish the 
+                    identification of any property lost, mutilated or damaged in any Shipment and to unremittingly take such other steps as may be necessary to assure the maximum 
+                    amount of salvage at a minimum cost.<br/>
+                23. Affirmative written proof of any loss or damage to property subscribed and sworn to by Customer and substantiated by the books, records and, accounts of Customer 
+                    shall be furnished to BVC and/or its insurers.<br/>
+                24. To the extent BVC is liable for a loss pursuant to this Contract and, if, and to the extent, Customer has submitted to BVC sworn proof of loss, regarding the 
+                    property contained in any parcel, BVC shall pay, to the extent of its liability hereunder, said claim to Customer only after receipt of the amount from its 
+                    insurers, in the same legal currency, as set forth in the Value of the Shipment Section on the front page of this Contract, subject to the terms and conditions of 
+                    this Contract.<br/>
+                25. Upon such settlement of any loss or damage, BVC or its insurers shall become subrogated to the extent of such payment to all of the Customer's right of recovery 
+                    against any responsible party in respect of such loss or damage. The Customer undertakes to execute and) deliver all documents required by BVC or its insurers, and 
+                    to co-operate and assist them fully in connection with the prosecution of such rights, including but not limited to the maintenance of any legal proceeding in the 
+                    Customer's name. The Customer further undertakes that neither it nor its agents shall do anything to prejudice these rights.<br/>
+                26. The laws and competent courts of the state in India in which the Customer executed this Contract to the exclusion of the laws of any other state or country, shall 
+                    govern the validity of this contract, the construction of its terms and the interpretation of the rights and duties of the parties hereto. The competent courts of 
+                    said state in India shall have exclusive jurisdiction to the exclusion of all other courts, to determine any claim, dispute or disagreement arising under or in 
+                    connection with this Contract, whether raised by way of claim counter-claim, third party claim, inter-pleader or in any other manner whatsoever.<br/>
+                27. If any provision contained or referred to herein is declared by a competent court to be contrary to applicable law or otherwise invalid or unenforceable, the 
+                    validity and enforceability of the remaining provisions contained or referred to herein shall not be affected thereby and shall remain in full force and effect.<br/>
+                28. Customer and BVC hereby knowingly voluntarily and intentionally waive the right either of them may have to a trial by jury in respect of any litigation based 
+                    hereon, or arising out of, under or in connection with this Contract or any course of conduct, course of dealing statements whether verbal or written, or action of 
+                    or by either party. This provision is a material inducement for the parties to enter into this Contract.<br/>
+                29. This Contract, including all attachments thereto constitutes the entire agreement between the parties with respect to the subject matter contained herein and shall 
+                    supersede all prior and/or contemporaneous oral offers, negotiations, promises, exceptions, understandings, agreements and Contracts, between the parties hereto.     
+                    Any modification of this Contract cannot be made orally and must be made in writing, duty acknowledged by Customer and BVC. The parties hereto expressly 
+                    acknowledge that BVC is not a bailee under this Contract and that BVC assumes no obligations of any kind whatsoever other than as expressly set forth in this 
+                    Contract.<br/>
+                30. Any singular word or term herein shall also be read as in the plural and the neuter shall include the masculine and feminine gender, whenever the sense of this 
+                    Contract may require it.
+                </td>
+              
+            </tr>
+                 <tr>
+                   <td rowspan="3" style="text-align:center">
+                       <br/><br/><br/><br/>
+                     For SHIPPER   
+                    </td>
+                   <td rowspan="3" style="text-align:center"> 
+                       <br/><br/><br/><br/>
+                     For B.V.C.LOGISTICS PVT. LTD.
+                   </td>
+            </tr>
+         
+        </table>
+         
+        
+        </apex:outputPanel>
+       
+  </html>
+</apex:page>

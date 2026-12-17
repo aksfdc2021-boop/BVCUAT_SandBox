@@ -1,0 +1,55 @@
+.status-box {
+    padding: 0.5rem;
+    margin: 0.25rem 0;
+    background: #d8e8f7;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #2e844a;
+}
+.table-header {
+    background-color: #f3f6f9;
+    font-weight: bold;
+    color: #16325c;
+}
+
+.row-highlight {
+    background-color: #fdfdfd;
+    transition: background 0.3s;
+}
+
+.row-highlight:hover {
+    background-color: #e3fcef; 
+}
+
+.table-section {
+    margin-top: 1rem;
+}
+.bckclr {
+    background-color: #114c79; /* light green */
+    color: #fbfefe;
+    font-size: 1rem;   /* text size only */
+    font-weight: bold;
+    padding: 2px 6px; 
+    padding: 2px 6px; /* spacing around text */
+    border-radius: 4px; /* rounded corners */
+}
+.booking-box {
+    background-color: #e6f4fa; /* faint sky blue */
+    border-radius: 6px;
+    padding: 1rem;
+}
+.booking-box h3 {
+    margin-bottom: 0.75rem;
+    color: #014486; /* darker blue text */
+}
+.awb-header {
+    display: flex;
+    gap: 2rem; /* space between the two items */
+    align-items: center; /* vertical alignment */
+}
+.awb-header h2 {
+    margin: 0; /* remove default margin */
+}
+.slds-m-top_small {
+    margin-top: 1rem;
+}

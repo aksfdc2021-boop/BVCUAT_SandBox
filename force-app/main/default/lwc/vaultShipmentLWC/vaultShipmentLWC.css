@@ -1,0 +1,25 @@
+.custom-container{
+	color : black;
+}
+
+.set-margins{
+	margin-right: 100px;
+	margin-left: 40px;
+	
+}
+.setformobile
+{
+	text-align: center;
+}
+.colored-box {
+    border: 2px solid #881492; /* Salesforce Blue */
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+
+table {
+  width: 100%;
+}
+.ten {
+  width: 20%
+}

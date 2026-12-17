@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Slab_Level_3_Discount_Percent__c</fullName>
+    <formula>IF( NOT( ISBLANK( Exhibition_Standard_Price__c ) ) ,
+(( Exhibition_Standard_Price__r.Level_3_Rate__c - Slab_3_Rate__c ) / ( Exhibition_Standard_Price__r.Level_3_Rate__c )),
+0.0
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Slab 3(%)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_billing_users_for_manualCreatn</fullName>
+    <active>true</active>
+    <description>Billing Users cannot create quote manually.</description>
+    <errorConditionFormula>ISNEW() &amp;&amp; NOT(Created_through_Automation__c) &amp;&amp; $Profile.Name = &quot;Billing User&quot;</errorConditionFormula>
+    <errorMessage>You cannot create a Quote manually. Please use the button on the Customer.</errorMessage>
+</ValidationRule>

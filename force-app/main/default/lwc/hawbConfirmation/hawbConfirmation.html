@@ -1,0 +1,137 @@
+<template>
+    <template  if:true={isAuthorized}>
+  <template if:true={isLoading}>
+    <lightning-spinner alternative-text="Saving..."
+                       size="medium">
+    </lightning-spinner>
+</template>
+    <div class="page-header">
+        <h1>HAWB Confirmation</h1>
+    </div>
+    
+    <div class="filter-box slds-grid slds-gutters">
+      
+        <div class="slds-col">
+            <lightning-input label="MAWB Number" value={mawb}  onchange={handleMawbChange} placeholder="Enter MAWB Number" ></lightning-input>
+        </div>
+
+        <div class="slds-col">
+            <lightning-combobox label="Partner"
+                                value={selectedPartner}
+                                options={partnerOptions}
+                                onchange={handlePartnerChange}>
+            </lightning-combobox>
+        </div>
+
+        <div class="slds-col slds-align-bottom">
+            <lightning-button label="Search" variant="brand" onclick={handleSearch}></lightning-button>
+            <lightning-button label="Clear" variant="destructive-text" class="slds-m-left_small" onclick={handleClear}></lightning-button>
+        </div>
+
+    </div>
+  
+    <div class="info-box">
+        Check HAWBs to mark MAWBCOMPLETEYN = "Y". Only checked HAWBs will appear in MAWB Finalization.
+    </div>
+  
+    <div class="table-card">
+       
+        <div class="table-header">
+            <span>HAWBs Linked To MAWB - ({totalRecords})</span>
+            <span class="count-badge"></span>
+
+            <div class="right-actions">
+                <lightning-button label="Select all" onclick={handleSelectAll}></lightning-button>
+                
+            </div>
+        </div>
+       
+        <table class="custom-table">
+
+            <thead>
+                <tr>
+                    <th>
+                        <lightning-input type="checkbox"
+                            onchange={handleSelectAll}>
+                        </lightning-input>
+                    </th>
+                    <th>HAWB NO.</th>
+                    <th>GR NO.</th>
+                    <th>Shipper</th>
+                    <th>Pkgs</th>
+                    <th>Grs wt (kg)</th>
+                    <th>Value (US$)</th>
+                    <th>MAWBCOMPLETEYN</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <template for:each={shipments} for:item="row" for:index="index">
+                    <tr key={row.id} class={rowClass}>
+                       <td>
+                         <lightning-input type="checkbox"
+                            checked={row.selected}
+                            data-id={row.id}
+                            onchange={handleCheckboxChange}>
+                        </lightning-input>
+                       </td>              
+                        <td>{row.hawbNo}</td>
+                        <td>{row.grNo}</td>
+                        <td>{row.shipper}</td>
+                        <td>{row.pkgs}</td>
+                        <td>{row.weight}</td>
+                        <td>{row.value}</td>
+                       <td>
+                            <span class={row.mawbClass}>
+                                {row.mawbcomplete}
+                            </span>  
+                        </td>
+
+                        <td>
+                            <span class={row.statusClass}>
+                                {row.status}
+                            </span>
+                        </td>
+
+                    </tr>
+                </template>
+            </tbody>
+
+        </table>
+
+        <div class="total-bar">
+            <span>Total weight: <b>{totalWeight} kg</b></span>
+            <span>Total value: <b>{totalValue}</b></span>
+            <span>No. of pkgs: <b>{totalPkgs}</b></span>
+
+            <span class="right-mawb">
+                MAWB: {mawb}
+            </span>
+        </div>
+
+        <div class="button-row" >
+
+            <lightning-button label="Save" variant="success" onclick={handleSave} disabled={isLoading}></lightning-button>
+            <lightning-button label="Cancel" variant="destructive" onclick={handleCancel} class="slds-m-left_small"></lightning-button>
+
+            <lightning-button label="Proceed to MAWB finalization →"
+                              variant="brand"
+                              class="slds-m-left_medium"
+                              onclick={handleProceed}>
+            </lightning-button>
+
+            
+
+        </div>
+
+    </div>
+   </template>
+   <template if:false={isAuthorized}>
+    <div class="slds-text-align_center slds-m-top_large">
+        <h2 class="slds-text-heading_medium slds-text-color_error">
+            You are not authorized to access this page
+        </h2>
+    </div>
+</template>
+</template>

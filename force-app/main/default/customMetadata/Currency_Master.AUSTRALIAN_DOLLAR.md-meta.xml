@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>AUSTRALIAN DOLLAR</label>
+    <protected>false</protected>
+    <values>
+        <field>CUCODE__c</field>
+        <value xsi:type="xsd:string">AUD</value>
+    </values>
+    <values>
+        <field>CUNAME__c</field>
+        <value xsi:type="xsd:string">AUSTRALIAN DOLLAR</value>
+    </values>
+    <values>
+        <field>CURNO__c</field>
+        <value xsi:type="xsd:double">0.0</value>
+    </values>
+</CustomMetadata>

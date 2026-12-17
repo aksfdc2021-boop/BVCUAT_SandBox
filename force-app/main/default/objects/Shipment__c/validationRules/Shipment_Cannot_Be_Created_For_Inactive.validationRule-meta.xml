@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shipment_Cannot_Be_Created_For_Inactive</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISNEW() &amp;&amp; TEXT(Account__r.Customer_Status__c) = &quot;Inactive&quot;</errorConditionFormula>
+    <errorDisplayField>Account_text__c</errorDisplayField>
+    <errorMessage>You cannot create  shipment for Inactive customer.</errorMessage>
+</ValidationRule>

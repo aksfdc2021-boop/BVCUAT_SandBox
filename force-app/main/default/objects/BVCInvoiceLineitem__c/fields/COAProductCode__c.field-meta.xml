@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>COAProductCode__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE( Product_Code__c, &quot;SILVER-MM-1&quot;, &apos;1276&apos;, &quot;VAL-MM-20&quot;, &apos;1216&apos;, &quot;VAL-WC&quot; ,&apos;1211&apos;,&quot;VAL-WC-20&quot;,&apos;1211&apos;,&quot;VAL-WC-25&quot;,&apos;1211&apos;,&quot;VAL-WC-1&quot;,&apos;1211&apos;,&quot;VAL-EX-C2C&quot;,&apos;1212&apos;,&quot;VAL-S-C2C&quot;,&apos;1214&apos;,&quot;VAL-WR-1&quot;,&apos;1214&apos;,&quot;VAL-WR-20&quot;,&apos;1214&apos;,&quot;VAL-WR-25&quot;,&apos;1214&apos;,&quot;VAL-SS&quot;,&apos;1215&apos;,&quot;VAL-MM-1&quot;,&apos;1216&apos;,&quot;VAL-MM-20&quot;,&apos;1216&apos;,&quot;VAL-MM-25&quot;,&apos;1216&apos;,&quot;VAL-ROI-1&quot;,&apos;1217&apos;,&quot;VAL-ROI-20&quot;,&apos;1217&apos;,&quot;VAL-ROI-25&quot;,&apos;1217&apos;,&quot;ACR&quot;,&apos;1241&apos;,&quot;ACR-50&quot;,&apos;1241&apos;,&quot;ACR-1L&quot;,&apos;1241&apos;,&quot;ACR-2.5L&quot;,&apos;1241&apos;,&quot;ACR-5L&quot;,&apos;1241&apos;,&quot;ACR-22.5L&quot;,&apos;1241&apos;,&quot;ACR-7.5L&quot;,&apos;1241&apos;,&quot;ACR-10L&quot;,&apos;1241&apos;,&quot;ACR-15L&quot;,&apos;1241&apos;,&quot;ACR-30L&quot;,&apos;1241&apos;,&quot;GOLD-WC&quot;,&apos;1251&apos;,&quot;GOLD-EX-C2C&quot;,&apos;1252&apos;,&quot;GOLD-S-C2C&quot;,&apos;1254&apos;,&quot;GOLD-SS&quot;,&apos;1255&apos;,&quot;SILVER-WC&quot;,&apos;1271&apos;,&quot;SILVER-WC-20&quot;,&apos;1271&apos;,&quot;SILVER-WC-25&quot;,&apos;1271&apos;,&quot;SILVER-WC-1&quot;,&apos;1271&apos;,&quot;SILVER-EX-C2C&quot;,&apos;1272&apos;,&quot;SILVER-S-C2C&quot;,&apos;1273&apos;,&quot;SILVER-WR-1&quot;,&apos;1273&apos;,&quot;SILVER-WR-20&quot;,&apos;1273&apos;,&quot;SILVER-WR-25&quot;,&apos;1273&apos;,&quot;SILVER-MM-20&quot;,&apos;1276&apos;,&quot;SILVER-MM-25&quot;,&apos;1276&apos;,&quot;SILVER-MM-1&quot;,&apos;1276&apos;,&quot;SILVER-ROI-1&quot;,&apos;1277&apos;,&quot;SILVER-ROI-20&quot;,&apos;1277&apos;,&quot;SILVER-ROI-25&quot;,&apos;1277&apos;,&apos;&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>COA ProductCode</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

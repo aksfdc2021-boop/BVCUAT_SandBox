@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>charge_head_type_null</name>
+        <label>charge head type null</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>chargen_head_error_message</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>charge_head_not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_over_lineItem_recoords.Charge_Head_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_over_lineItem_recoords</targetReference>
+            </connector>
+            <label>charge head not null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_COA_Revenue_Account_Code</name>
+        <label>check COA Revenue Account Code</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>error_for_COA_revenue_Acct</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>COA_Revenue_Account_Code_not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_over_lineItem_recoords.COA_Revenue_Account_Code__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>check_COA_Revenue_sub_Acct</targetReference>
+            </connector>
+            <label>COA Revenue Account Code not null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_COA_Revenue_sub_Acct</name>
+        <label>check COA Revenue sub Acct</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>COA_sub_acct_error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>COA_revenue_not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_over_lineItem_recoords.COA_Revenue_Sub_Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>check_line_number_null</targetReference>
+            </connector>
+            <label>COA revenue not null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_line_number_null</name>
+        <label>check line number null</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>line_number_error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>line_number_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_over_lineItem_recoords.Line_Number__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>charge_head_type_null</targetReference>
+            </connector>
+            <label>line number null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_null_for_product_code_linitems</name>
+        <label>cbeck null for product code  linitems</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>COA_product_code_null_check</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>NotNullsandblank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_over_lineItem_recoords.COAProductCode__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.BVCInvoice__r.BVC_CB_Is_CB_Invoice__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>check_COA_Revenue_Account_Code</targetReference>
+            </connector>
+            <label>not null</label>
+        </rules>
+        <rules>
+            <name>cb_credit_note</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.BVCInvoice__r.BVC_CB_Is_CB_Invoice__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>check_COA_Revenue_Account_Code</targetReference>
+            </connector>
+            <label>cb credit note</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_oracle_Account_Code</name>
+        <label>check oracle Account Code</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>oracle_account_code_error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>get_account_record.Oracle_Account_Code__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>check_oracle_site_id</targetReference>
+            </connector>
+            <label>not null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_oracle_site_id</name>
+        <label>check oracle site id</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>oracle_site_id_error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Not_nullandblank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Oracle_Site_ID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>check_product_code</targetReference>
+            </connector>
+            <label>Not null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_product_code</name>
+        <label>check product code</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>product_code_error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Not_null_productcode</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Product_Code__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>check_product_Name</targetReference>
+            </connector>
+            <label>Not null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_product_Name</name>
+        <label>check product Name</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>product_Name_error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Not_Null_Porduct_Name</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Product_Name__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_ready_to_RDS_to_true</targetReference>
+            </connector>
+            <label>Not Null</label>
+        </rules>
+    </decisions>
+    <description>This flow update ready for RDS on bvc creditnote</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>chargeheadnullerror</name>
+        <dataType>String</dataType>
+        <expression>&apos;Charge Head Type should not Null Or Blank  on Line Item record &apos; +{!Loop_over_lineItem_recoords.Name}</expression>
+    </formulas>
+    <formulas>
+        <name>COA_Product_Code</name>
+        <dataType>String</dataType>
+        <expression>&apos;COA product code should not blank on Line Item &apos; + {!Loop_over_lineItem_recoords.Name}</expression>
+    </formulas>
+    <formulas>
+        <name>COA_Revenue_Account</name>
+        <dataType>String</dataType>
+        <expression>&apos;COA Revenue Account Code Should Not Blank on LineI Item&apos; + {!Loop_over_lineItem_recoords.Name}</expression>
+    </formulas>
+    <formulas>
+        <name>LineNumberError</name>
+        <dataType>String</dataType>
+        <expression>&apos;Line Number should Not Null or Blank  on &apos; + {!Loop_over_lineItem_recoords.Name}</expression>
+    </formulas>
+    <formulas>
+        <name>subaccounterror</name>
+        <dataType>String</dataType>
+        <expression> &apos;COA Revenue Account should not blank on line item &apos; + {!Loop_over_lineItem_recoords.Name}</expression>
+    </formulas>
+    <interviewLabel>Update ready for RDS for BVCcreditNote {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update ready for RDS for BVCcreditNote</label>
+    <loops>
+        <name>Loop_over_lineItem_recoords</name>
+        <label>Loop over lineItem recoords</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_lineitem_records_of_BVC_credit_Note</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>check_null_for_product_code_linitems</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>check_oracle_Account_Code</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>get_account_record</name>
+        <label>get account record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_lineitem_records_of_BVC_credit_Note</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>update_get_record_error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_lineitem_records_of_BVC_credit_Note</name>
+        <label>Get lineitem records of BVC credit Note</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_over_lineItem_recoords</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>not_get_lineItems_records</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>BVCCreditNote__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>BVCCredit_Note_Line__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>chargen_head_error_message</name>
+        <label>chargen head error message</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <elementReference>chargeheadnullerror</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>COA_product_code_null_check</name>
+        <label>COA product code error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <elementReference>COA_Product_Code</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>COA_sub_acct_error</name>
+        <label>COA sub acct error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <elementReference>subaccounterror</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>error_for_COA_revenue_Acct</name>
+        <label>error for COA revenue Acct</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <elementReference>COA_Revenue_Account</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>line_number_error</name>
+        <label>line number error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <elementReference>LineNumberError</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>not_get_lineItems_records</name>
+        <label>not get lineItems records</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <stringValue>Not Found Line Item Record on Credit Note record.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>oracle_account_code_error</name>
+        <label>oracle account code error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <stringValue>Oracle Account Code is Null or Blank on Account.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>oracle_site_id_error</name>
+        <label>oracle site id error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <stringValue>Oracle site Id should not blank on CreditNote record.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>product_code_error</name>
+        <label>product code error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <stringValue>Product Code should Not Blank on CreditNote</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>product_Name_error</name>
+        <label>product Name error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <stringValue>Product Name Should Not Blank.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_get_record_error</name>
+        <label>update get record error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <stringValue>Account details not Found.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_ready_to_RDS_to_true</name>
+        <label>update ready to RDS to true</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>get_account_record</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CreditNote_Doc_URL__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Ready_For_RDS__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>BVCCreditNote__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

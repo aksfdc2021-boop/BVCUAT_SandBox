@@ -1,0 +1,151 @@
+<apex:page renderAs="PDF" cache="false" controller="VaultShipmentPrintLabelPdfController"
+           showHeader="false" sidebar="false" standardStylesheets="false"
+           applyBodyTag="false" applyHtmlTag="false" docType="html-5.0">
+
+<html>
+    <head>
+        <style type="text/css" media="print"> 
+            @page { size: 8.30in 12.10in; margin: 0.5cm; } 
+            table { border-collapse: collapse; width: 100%; }
+            th, td { 
+                border: 1px solid black; 
+                padding: 2px;
+                text-align: center; 
+                font-size: 7px;
+                max-height: 25px; 
+                max-width: 240px; 
+            }  
+            th { background-color: white; }
+            .bvc-logo-row { font-weight: bold; }
+            .main-header {
+                vertical-align: top;                
+                word-wrap: break-word;
+                text-align: left;                
+            }
+            .page-break {
+                page-break-after: always;
+            }
+        </style>            
+    </head>
+
+    <body style="margin: 0.1px; padding: 0px; font-size: 7.4pt; line-height: 1.6; font-family: Arial, Helvetica, sans-serif;">  
+
+        <apex:repeat value="{!wrappedList}" var="wrap">
+            <apex:repeat value="{!twoCopies}" var="i">
+                <table border="1" style="border-collapse: collapse; width: 100%; margin: 0px; padding: 0px; word-wrap: break-word;">
+                    
+                    <!-- Header -->
+                    <tr class="bvc-logo-row">
+                        <td style="font-size: 10px; text-align: center;">BVC Logistics Pvt Ltd</td>
+                        <td colspan="4" style="font-size: 10px; text-align: center;">Vault Note Number</td>
+                        <td colspan="2" style="font-size: 10px; text-align: center;">Date</td>                    
+                    </tr>
+
+                    <!-- Logo and Barcode -->
+                    <tr class="bvc-logo-row">
+                        <td style="max-height: 250px; text-align: left;"> 
+                            <apex:image url="{!URLFOR($Resource.BVC_Logo_for_VS)}" width="200" height="100"/> 
+                        </td>
+                        <td colspan="4" style="font-size: 20px; text-align: center;"> 
+                            <apex:image url="{!wrap.shipment.BarcodeUrl__c}" alt="{!wrap.shipment.Name}" width="200px" height="100px"/> 
+                        </td>
+                        <td colspan="2" style="font-size: 10px; text-align: center;"> {!wrap.D}-{!wrap.M}-{!wrap.Y} </td>                    
+                    </tr>
+
+                    <!-- Bill To / Shipper / Hub -->
+                    <tr class="bvc-logo-row">
+                        <td style="font-size: 10px; text-align: center;"><b>Bill To</b></td>
+                        <td colspan="3" style="font-size: 10px; text-align: center;">Shipper</td>
+                        <td colspan="3" style="font-size: 10px; text-align: center;">Exhibition / Hub</td>                    
+                    </tr>
+
+                    <tr class="bvc-logo-row" style="height: 50px;">
+                        <td style="font-size: 8px; text-align: left;">{!wrap.BillingAccount}<br/>{!wrap.BillingAddress}</td>
+                        <td colspan="3" style="font-size: 8px; text-align: left;">{!wrap.ShippingAccount}<br/>{!wrap.ShippingAddress}</td>
+                        <td colspan="3" style="font-size: 8px; text-align: left;">{!wrap.ExhibitionName}<br/>{!wrap.NewExhibitionName}<br/>{!wrap.HubName}</td>                    
+                    </tr> 
+
+                    <!-- Product Table Header -->
+                    <tr class="bvc-logo-row">
+                        <td style="font-size: 10px;">Product Description</td>
+                        <td style="font-size: 10px;">No of Packages</td>
+                        <td style="font-size: 10px;">Net Wt-Gms</td> 
+                        <td style="font-size: 10px;">Gross Wt-Kgs</td>
+                        <td style="font-size: 10px;">Total Value</td>
+                        <td style="font-size: 10px;">Insurance</td>
+                        <td style="font-size: 10px;">BVC Service</td>
+                    </tr>
+
+                    <tr class="bvc-logo-row">
+                        <td>{!wrap.shipment.Product_Description__c}</td>
+                        <td>{!wrap.shipment.Number_of_Packages__c}</td>
+                        <td>{!wrap.shipment.Net_Weight_in_Kgs__c}</td>
+                        <td>{!wrap.shipment.Gross_Weight_Kgs__c}</td>
+                        <td>{!wrap.shipment.Product_Value__c}</td>
+                        <td>{!wrap.shipment.Insurance_by_BVC__c}</td>
+                        <td>{!wrap.shipment.Insurance_by_BVC__c}</td>
+                    </tr>	
+
+                    <!-- Acknowledgements -->
+                    <tr class="bvc-logo-row"> 
+                        <td colspan="2" style="font-size: 12px;">Shipment Acknowledgement</td>
+                        <td colspan="2" style="font-size: 12px;">Delivery Acknowledgement</td>
+                        <td colspan="3" style="font-size: 12px;">Additional Information</td> 
+                    </tr>
+
+                    <tr class="bvc-logo-row">
+                        <td>Date</td><td>&nbsp;</td>
+                        <td>Date</td><td>&nbsp;</td>                    
+                        <td colspan="3" rowspan="3" style="font-size: 10px; text-align: left;"> 
+                            {!wrap.AuthPerIdDetails}<br/>
+                            {!wrap.AuthPerName}
+                        </td>
+                    </tr>
+
+                    <tr class="bvc-logo-row">
+                        <td>Sender ID and Full Name</td><td>&nbsp;</td>
+                        <td>Receiver ID and Full Name</td><td>&nbsp;</td>
+                    </tr>
+
+                    <tr class="bvc-logo-row">
+                        <td>Sign and Company Stamp</td><td>&nbsp;</td>
+                        <td>Sign and Company Stamp</td><td>&nbsp;</td>
+                    </tr>                  
+
+                    <!-- BVC Acknowledgement / Secure Bags -->
+                    <tr class="bvc-logo-row">
+                        <td colspan="4" style="font-size: 10px;">BVC Acknowledgement</td>
+                        <td colspan="3" style="font-size: 10px;">BVC Secure Bags</td>
+                    </tr>
+
+                    <tr class="bvc-logo-row">
+                        <td colspan="2">Received By</td>
+                        <td colspan="2">Delivered By</td>
+                        <td colspan="3" rowspan="3" style="font-size: 10px; text-align: left;">
+                           
+                            {!wrap.SecureBagsCommaSeparated}
+                        </td>
+                    </tr>
+
+                    <tr class="bvc-logo-row">
+                        <td>Full Name and Employee ID</td><td>&nbsp;</td>
+                        <td>Full Name and Employee ID</td><td>&nbsp;</td>
+                    </tr>
+
+                    <tr class="bvc-logo-row">
+                        <td>Signature</td><td>&nbsp;</td>
+                        <td>Signature</td><td>&nbsp;</td>
+                    </tr>
+
+                </table>
+                <br/><br/>
+            </apex:repeat>
+
+            <apex:outputPanel rendered="{!NOT(wrap.isLast)}">
+                <div class="page-break"></div>
+            </apex:outputPanel>
+
+        </apex:repeat>             
+    </body>       
+</html>
+</apex:page>

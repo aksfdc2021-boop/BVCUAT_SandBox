@@ -1,0 +1,11 @@
+.dummy{
+	color : black;
+}
+.custom-button1 {
+    --sds-c-button-brand-color-background:green; /* Custom background color */
+    --sds-c-button-brand-color-border: #0a500a;     /* Custom border color */
+    --sds-c-button-color-text: #ffffff;             /* Custom text color */
+    --sds-c-button-size:small;
+    font-size: 12px;
+    
+}

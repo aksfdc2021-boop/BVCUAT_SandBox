@@ -1,0 +1,56 @@
+<template>
+    <lightning-card title="Customer Consumption Dashboard">
+
+        <!-- FILTERS -->
+        <div class="slds-grid slds-gutters slds-p-around_medium">
+            <div class="slds-col">
+                <lightning-input 
+                    type="search"
+                    label="Search Customer"
+                    onchange={handleSearch}>
+                </lightning-input>
+            </div>
+
+            <div class="slds-col">
+                <lightning-combobox
+                    label="Category"
+                    value={category}
+                    options={categoryOptions}
+                    onchange={handleCategory}>
+                </lightning-combobox>
+            </div>
+        </div>
+
+        <!-- KPI -->
+        <div class="slds-grid slds-wrap slds-p-around_medium">
+            <div class="kpi">Total: {kpis.total}</div>
+            <div class="kpi excess">Excess: {kpis.excess}</div>
+            <div class="kpi high">Above 90%: {kpis.above90}</div>
+            <div class="kpi medium">Medium: {kpis.medium}</div>
+            <div class="kpi low">Low: {kpis.low}</div>
+        </div>
+
+        <!-- BULK BUTTON -->
+        <div class="slds-p-around_medium">
+            <lightning-button 
+                label="Create Tasks for Selected"
+                variant="brand"
+                onclick={handleBulkTask}
+                disabled={isBulkDisabled}>
+            </lightning-button>
+        </div>
+
+        <!-- TABLE -->
+        <lightning-datatable
+            key-field="id"
+            data={data}
+            columns={columns}
+            onrowaction={handleRowAction}
+            onrowselection={handleSelection}
+            onsort={handleSort}
+            sorted-by={sortedBy}
+            sorted-direction={sortedDirection}>
+        </lightning-datatable>
+
+    </lightning-card>
+</template>

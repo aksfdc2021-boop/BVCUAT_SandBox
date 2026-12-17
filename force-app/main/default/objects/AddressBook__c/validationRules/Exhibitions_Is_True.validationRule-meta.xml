@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Exhibitions_Is_True</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  RecordType.Name = &apos;Shipping&apos;,
+  Is_Exhibitions__c = TRUE,
+  ISBLANK(Exhibition__c)
+)</errorConditionFormula>
+    <errorMessage>Please Fill the Exhibition Value.</errorMessage>
+</ValidationRule>

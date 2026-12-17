@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type_2_validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Billing_Type__c, &quot;Type 2&quot;),
+    ISNEW(),
+    Remaining_Shipments__c &lt;&gt; Max_Shipment_Limit__c
+)</errorConditionFormula>
+    <errorDisplayField>Remaining_Shipments__c</errorDisplayField>
+    <errorMessage>Remaining Shipments should same as Max shipment limit</errorMessage>
+</ValidationRule>

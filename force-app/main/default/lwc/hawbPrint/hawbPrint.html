@@ -1,0 +1,30 @@
+<template>
+    <div class="container">
+
+        <div class="title">Print HAWB</div>
+
+        <div class="section">
+
+            <div class="label">Select Print Type</div>
+
+            <lightning-radio-group
+                name="printType"
+                options={options}
+                value={printType}
+                onchange={handleChange}
+                type="radio"
+                class="radio-vertical">
+            </lightning-radio-group>
+
+        </div>
+
+        <div class="button-container">
+            <lightning-button
+                label="Print"
+                variant="brand"
+                onclick={handlePrint}>
+            </lightning-button>
+        </div>
+
+    </div>
+</template>

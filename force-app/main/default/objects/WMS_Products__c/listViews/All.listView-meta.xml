@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Product_Master__c</columns>
+    <columns>Purchase_Order__c</columns>
+    <columns>Hub__c</columns>
+    <columns>PO_Checked__c</columns>
+    <columns>Batch_Number__c</columns>
+    <columns>Batch_Size__c</columns>
+    <columns>Quantity__c</columns>
+    <columns>Sales_Order__c</columns>
+    <columns>Price__c</columns>
+    <columns>Stock_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

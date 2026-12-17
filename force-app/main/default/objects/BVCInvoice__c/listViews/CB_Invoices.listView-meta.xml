@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CB_Invoices</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>BVC_CB_Operation_Type__c</columns>
+    <columns>Invoice_Type__c</columns>
+    <columns>BVC_CB_Invoice_Type__c</columns>
+    <columns>BVC_CB_Customer_Invoice_Number__c</columns>
+    <columns>EY_Tax_Calculation_Status__c</columns>
+    <columns>Product_Name__c</columns>
+    <columns>ST_Invoice_Series__c</columns>
+    <columns>BVC_CB_Pre_Tax_No__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>CB Invoices</label>
+</ListView>

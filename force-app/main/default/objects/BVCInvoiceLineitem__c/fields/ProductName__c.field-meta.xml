@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ProductName__c</fullName>
+    <label>CB Product</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CONSOLIDATED AGENCY CHARGES</fullName>
+                <default>false</default>
+                <label>CONSOLIDATED AGENCY CHARGES</label>
+            </value>
+            <value>
+                <fullName>ONLINE FILING &amp; eSANCHIT SERVI</fullName>
+                <default>false</default>
+                <label>ONLINE FILING &amp; eSANCHIT SERVI</label>
+            </value>
+            <value>
+                <fullName>DOCUMENTATION CHARGES</fullName>
+                <default>false</default>
+                <label>DOCUMENTATION CHARGES</label>
+            </value>
+            <value>
+                <fullName>MISCALLENEOUS CHARGES</fullName>
+                <default>false</default>
+                <label>MISCALLENEOUS CHARGES</label>
+            </value>
+            <value>
+                <fullName>BDB CHARGES RECEIPTS</fullName>
+                <default>false</default>
+                <label>BDB CHARGES RECEIPTS</label>
+            </value>
+            <value>
+                <fullName>CUSTOM DUTY HANDLING CHG.</fullName>
+                <default>false</default>
+                <label>CUSTOM DUTY HANDLING CHG.</label>
+            </value>
+            <value>
+                <fullName>CUSTOM DUTY-REM</fullName>
+                <default>false</default>
+                <label>CUSTOM DUTY-REM</label>
+            </value>
+            <value>
+                <fullName>WAREHOUSE CHARGES</fullName>
+                <default>false</default>
+                <label>WAREHOUSE CHARGES</label>
+            </value>
+            <value>
+                <fullName>XEROX CHARGES</fullName>
+                <default>false</default>
+                <label>XEROX CHARGES</label>
+            </value>
+            <value>
+                <fullName>FREIGHT OTHERS</fullName>
+                <default>false</default>
+                <label>FREIGHT OTHERS</label>
+            </value>
+            <value>
+                <fullName>STAMP DUTY HANDLING CHARGES.</fullName>
+                <default>false</default>
+                <label>STAMP DUTY HANDLING CHARGES.</label>
+            </value>
+            <value>
+                <fullName>KP HANDLING CHARGES.</fullName>
+                <default>false</default>
+                <label>KP HANDLING CHARGES.</label>
+            </value>
+            <value>
+                <fullName>SUNDRY EXPENSES</fullName>
+                <default>false</default>
+                <label>SUNDRY EXPENSES</label>
+            </value>
+            <value>
+                <fullName>TRANSFER CHARGES INC</fullName>
+                <default>false</default>
+                <label>TRANSFER CHARGES INC</label>
+            </value>
+            <value>
+                <fullName>OTC FORMALITY CHARGES</fullName>
+                <default>false</default>
+                <label>OTC FORMALITY CHARGES</label>
+            </value>
+            <value>
+                <fullName>LICENCE REGISTRATION CHARGES</fullName>
+                <default>false</default>
+                <label>LICENCE REGISTRATION CHARGES</label>
+            </value>
+            <value>
+                <fullName>TRAVELLING ALLOWANCE CHG.</fullName>
+                <default>false</default>
+                <label>TRAVELLING ALLOWANCE CHG.</label>
+            </value>
+            <value>
+                <fullName>BOND FORMALITY</fullName>
+                <default>false</default>
+                <label>BOND FORMALITY</label>
+            </value>
+            <value>
+                <fullName>D.O. CHARGES</fullName>
+                <default>false</default>
+                <label>D.O. CHARGES</label>
+            </value>
+            <value>
+                <fullName>COURIER CHARGES</fullName>
+                <default>false</default>
+                <label>COURIER CHARGES</label>
+            </value>
+            <value>
+                <fullName>BDB Handling Charges</fullName>
+                <default>false</default>
+                <label>BDB Handling Charges</label>
+            </value>
+            <value>
+                <fullName>GROUND SUPPORT CHARGES</fullName>
+                <default>false</default>
+                <label>GROUND SUPPORT CHARGES</label>
+            </value>
+            <value>
+                <fullName>COMMISSION FOR HAWB CHG.</fullName>
+                <default>false</default>
+                <label>COMMISSION FOR HAWB CHG.</label>
+            </value>
+            <value>
+                <fullName>COMMISSION FOR MAWB CHG.</fullName>
+                <default>false</default>
+                <label>COMMISSION FOR MAWB CHG.</label>
+            </value>
+            <value>
+                <fullName>D.O.CHARGES (BVC BRINKS)</fullName>
+                <default>false</default>
+                <label>D.O.CHARGES (BVC BRINKS)</label>
+            </value>
+            <value>
+                <fullName>STAMP DUTY-REM</fullName>
+                <default>false</default>
+                <label>STAMP DUTY-REM</label>
+            </value>
+            <value>
+                <fullName>GOLD ASSAY CHARGES</fullName>
+                <default>false</default>
+                <label>GOLD ASSAY CHARGES</label>
+            </value>
+            <value>
+                <fullName>LOADING &amp; UNLOADING CHARGES</fullName>
+                <default>false</default>
+                <label>LOADING &amp; UNLOADING CHARGES</label>
+            </value>
+            <value>
+                <fullName>Transportation Charges</fullName>
+                <default>false</default>
+                <label>Transportation Charges</label>
+            </value>
+            <value>
+                <fullName>AD CODE REG.CHG.</fullName>
+                <default>false</default>
+                <label>AD CODE REG.CHG.</label>
+            </value>
+            <value>
+                <fullName>PACKING &amp; STRAPPING CHARGES</fullName>
+                <default>false</default>
+                <label>PACKING &amp; STRAPPING CHARGES</label>
+            </value>
+            <value>
+                <fullName>D.G.D.C. LTD. CHARGES</fullName>
+                <default>false</default>
+                <label>D.G.D.C. LTD. CHARGES</label>
+            </value>
+            <value>
+                <fullName>D O CHARGES GC-REM</fullName>
+                <default>false</default>
+                <label>D O CHARGES GC-REM</label>
+            </value>
+            <value>
+                <fullName>INTEREST ON CUSTOM DUTY-REM</fullName>
+                <default>false</default>
+                <label>INTEREST ON CUSTOM DUTY-REM</label>
+            </value>
+            <value>
+                <fullName>WAREHOUSE CHARGES-REM</fullName>
+                <default>false</default>
+                <label>WAREHOUSE CHARGES-REM</label>
+            </value>
+            <value>
+                <fullName>CUSTOM AMENDMENT CHARGES-REM</fullName>
+                <default>false</default>
+                <label>CUSTOM AMENDMENT CHARGES-REM</label>
+            </value>
+            <value>
+                <fullName>BOND CANCELLATION CHG.</fullName>
+                <default>false</default>
+                <label>BOND CANCELLATION CHG.</label>
+            </value>
+            <value>
+                <fullName>TSP CHARGES</fullName>
+                <default>false</default>
+                <label>TSP CHARGES</label>
+            </value>
+            <value>
+                <fullName>ATA CARNET HANDLING CHARGES</fullName>
+                <default>false</default>
+                <label>ATA CARNET HANDLING CHARGES</label>
+            </value>
+            <value>
+                <fullName>TESTING CHARGES-REM</fullName>
+                <default>false</default>
+                <label>TESTING CHARGES-REM</label>
+            </value>
+            <value>
+                <fullName>RENT</fullName>
+                <default>false</default>
+                <label>RENT</label>
+            </value>
+            <value>
+                <fullName>FUMIGATION CHARGES-REM</fullName>
+                <default>false</default>
+                <label>FUMIGATION CHARGES-REM</label>
+            </value>
+            <value>
+                <fullName>INSURANCE CHARGES-REM</fullName>
+                <default>false</default>
+                <label>INSURANCE CHARGES-REM</label>
+            </value>
+            <value>
+                <fullName>HAWB FEES</fullName>
+                <default>false</default>
+                <label>HAWB FEES</label>
+            </value>
+            <value>
+                <fullName>CANCELLATION CHARGE</fullName>
+                <default>false</default>
+                <label>CANCELLATION CHARGE</label>
+            </value>
+            <value>
+                <fullName>BACK TO TOWN SURCHARGE</fullName>
+                <default>false</default>
+                <label>BACK TO TOWN SURCHARGE</label>
+            </value>
+            <value>
+                <fullName>BDB CHARGE FACILITATION FEE</fullName>
+                <default>false</default>
+                <label>BDB CHARGE FACILITATION FEE</label>
+            </value>
+            <value>
+                <fullName>AMENDMENT FACILITATION FEE</fullName>
+                <default>false</default>
+                <label>AMENDMENT FACILITATION FEE</label>
+            </value>
+            <value>
+                <fullName>DELIVERY ORDER FACILITATION FE</fullName>
+                <default>false</default>
+                <label>DELIVERY ORDER FACILITATION FE</label>
+            </value>
+            <value>
+                <fullName>EPCG / ADVANCE LICENCE FEE</fullName>
+                <default>false</default>
+                <label>EPCG / ADVANCE LICENCE FEE</label>
+            </value>
+            <value>
+                <fullName>FILE &amp; AWAS CONSULTING</fullName>
+                <default>false</default>
+                <label>FILE &amp; AWAS CONSULTING</label>
+            </value>
+            <value>
+                <fullName>REPLENISHMENT LICENCE FEES</fullName>
+                <default>false</default>
+                <label>REPLENISHMENT LICENCE FEES</label>
+            </value>
+            <value>
+                <fullName>ASI CHARGES</fullName>
+                <default>false</default>
+                <label>ASI CHARGES</label>
+            </value>
+            <value>
+                <fullName>CUSTOM DUTY INTEREST</fullName>
+                <default>false</default>
+                <label>CUSTOM DUTY INTEREST</label>
+            </value>
+            <value>
+                <fullName>CUSTOM DUTY PENALTY.</fullName>
+                <default>false</default>
+                <label>CUSTOM DUTY PENALTY.</label>
+            </value>
+            <value>
+                <fullName>EXHIBITION SHIPMENT SURCHARGE</fullName>
+                <default>false</default>
+                <label>EXHIBITION SHIPMENT SURCHARGE</label>
+            </value>
+            <value>
+                <fullName>TRANSFER CHARGES-REM</fullName>
+                <default>false</default>
+                <label>TRANSFER CHARGES-REM</label>
+            </value>
+            <value>
+                <fullName>VALUATION CHARGES</fullName>
+                <default>false</default>
+                <label>VALUATION CHARGES</label>
+            </value>
+            <value>
+                <fullName>EXAMINATION CHARGES</fullName>
+                <default>false</default>
+                <label>EXAMINATION CHARGES</label>
+            </value>
+            <value>
+                <fullName>AMENDMENT CHARGES</fullName>
+                <default>false</default>
+                <label>AMENDMENT CHARGES</label>
+            </value>
+            <value>
+                <fullName>TRANSPORTATION CHARGES-REM</fullName>
+                <default>false</default>
+                <label>TRANSPORTATION CHARGES-REM</label>
+            </value>
+            <value>
+                <fullName>P.O. O.T.CHARGES CUSTOMS-REM</fullName>
+                <default>false</default>
+                <label>P.O. O.T.CHARGES CUSTOMS-REM</label>
+            </value>
+            <value>
+                <fullName>TP PROCESSING CHARGES</fullName>
+                <default>false</default>
+                <label>TP PROCESSING CHARGES</label>
+            </value>
+            <value>
+                <fullName>AIR FREIGHT CHARGES</fullName>
+                <default>false</default>
+                <label>AIR FREIGHT CHARGES</label>
+            </value>
+            <value>
+                <fullName>Cargo Charges</fullName>
+                <default>false</default>
+                <label>Cargo Charges</label>
+            </value>
+            <value>
+                <fullName>Cargo Charges - Rem</fullName>
+                <default>false</default>
+                <label>Cargo Charges - Rem</label>
+            </value>
+            <value>
+                <fullName>AIRLINE INCENTIVE</fullName>
+                <default>false</default>
+                <label>AIRLINE INCENTIVE</label>
+            </value>
+            <value>
+                <fullName>HANDLING CHARGES</fullName>
+                <default>false</default>
+                <label>HANDLING CHARGES</label>
+            </value>
+            <value>
+                <fullName>CONSULTANCY CHARGES</fullName>
+                <default>false</default>
+                <label>CONSULTANCY CHARGES</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

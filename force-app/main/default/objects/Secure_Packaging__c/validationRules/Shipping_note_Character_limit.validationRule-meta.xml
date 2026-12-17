@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shipping_note_Character_limit</fullName>
+    <active>false</active>
+    <errorConditionFormula>LEN(Name)&gt;8</errorConditionFormula>
+    <errorDisplayField>Name</errorDisplayField>
+    <errorMessage>Name should not Exceed 8 Characters</errorMessage>
+</ValidationRule>

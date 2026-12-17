@@ -1,0 +1,53 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </template>
+
+    <template if:true={shipments}>
+        <center>
+            <template for:each={shipments} for:item="ship">
+                <div key={ship.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+                    <lightning-card class="shipment-card" data-id={ship.Id}  onclick={navigateToRecord}>
+                        <div class="slds-p-around_medium">
+                            <p class="title">{ship.Name}</p>
+                            <p>
+                                <span class="label">Shipping Note:</span>
+                                {ship.Shipping_Note_Number__c}
+                            </p>
+                            <p>
+                                <span class="label">Destination:</span>
+                                <template if:true={ship.Destination_Address_Name__r}>
+                                    {ship.Destination_Address_Name__r.Name}
+                                </template>
+                                <template if:false={ship.Destination_Address_Name__r}>
+                                    --
+                                </template>
+                            </p>
+                            <p>
+                                <span class="label">Receiver:</span>
+                                <template if:true={ship.Reciever_Name__r}>
+                                    {ship.Reciever_Name__r.Name}
+                                </template>
+                                <template if:false={ship.Reciever_Name__r}>
+                                    --
+                                </template>
+                            </p>
+                            <template if:true={ship.Delivery_Reject_Reasons__c}>
+                                <p class="error">
+                                    {ship.Delivery_Reject_Reasons__c}
+                                </p>
+                            </template>
+                        </div>
+                    </lightning-card>
+                </div>
+            </template>
+        </center>
+    </template>
+
+
+    <template if:false={shipments}>
+        <p class="slds-text-align_center slds-m-top_medium">
+            No incomplete shipments found.
+        </p>
+    </template>
+</template>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allocated_to_Debit_Note_Lines__c</fullName>
+    <label>Allocated to Debit Note Lines</label>
+    <summarizedField>BVC_Payment_Allocation_Debit_Note_Line__c.Amount__c</summarizedField>
+    <summaryForeignKey>BVC_Payment_Allocation_Debit_Note_Line__c.BVCPayment__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

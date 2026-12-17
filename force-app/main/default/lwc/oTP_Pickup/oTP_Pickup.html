@@ -1,0 +1,125 @@
+<template>
+
+
+    <template if:true={show1}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse">
+                <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+                <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+                </svg>
+                <span class="slds-assistive-text">Cancel and close</span>
+                </button>
+                <div class="slds-modal__header fontfamily">
+                <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">
+                 <font color='green' size='3'>   Pickup Id : {pickupName}</font>
+                  <font color='blue' size='3'>  <br/>Customer  : {customerName} </font>
+                </h1>
+    
+                <template if:true={ff}>   
+                        <template if:true={spinnerbox}>
+                        <lightning-spinner alternative-text="Loading" size="x-small"></lightning-spinner>
+                        </template>                                
+                       <center> OTP Shared to <b>{currentUserName}</b></center>
+                        <div class="otpbox1">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col">
+                                <span><input size="1" class="number-input pd"  value={v1} required name="v1"  disabled={boxdis}
+                                 type="text" maxlength="1"  data-index="0"  oninput={handleInput}  /></span>
+                            </div>
+                            <div class="slds-col">
+                                <span><input size='1' class="number-input pd" required value={v2} name="v2" disabled={boxdis}
+                                type="text" maxlength="1" data-index="1" oninput={handleInput} /></span>
+                            </div>
+                            <div class="slds-col">
+                                <span><input size='1' class="number-input pd" required value={v3} name="v3" disabled={boxdis}
+                                type="text" maxlength="1"  data-index="2"  oninput={handleInput}  /></span>
+                            </div>
+                            <div class="slds-col">
+                                <span><input size='1' class="number-input pd" required value={v4} name="v4" disabled={boxdis}
+                                type="text" maxlength="1" data-index="3" oninput={handleInput} /></span>
+                            </div>
+                        </div>
+                        </div>
+                        <template if:true={errorshow}>
+                                <p class='errorRed'> <b style='font-size:30px;'>&#129402;</b> All 3 Attempts Over, Regenerate OTP and Try</p>
+                        </template>
+                        
+                        <template if:true={showResendButton}>
+                            <div class="cen">
+                                <br/>
+                                <button class="slds-button slds-button_neutral"
+                                        onclick={handleResendOtp}
+                                        disabled={spinnerbox}>
+                                    Resend OTP
+                                </button>
+                            </div>
+                        </template>
+                        
+
+                                    
+    
+    
+                </template>           
+                <template if:true={ll}>
+                        <template if:true={spinnerbox}>
+                        <lightning-spinner alternative-text="Loading" size="x-small"></lightning-spinner>
+                        </template>
+                    <p class='cen1'>
+                        <br/>
+                     OTP Shared to <b>{currentUserName}</b><br/>
+                    </p>
+                      <!--   
+                      <lightning-input type="text" value={otp_input} label="Enter OTP" size='5' max-length='4'  onchange={otpchange}></lightning-input> 
+                        <br/> --> 
+                        <div class="slds-grid">
+                            <div class="slds-col pd">
+                                <span>
+                                    <input size="1" class="number-input pd" disabled={boxdis}  value={v1} required name="v1" type="text" maxlength="1"  data-index="0"  oninput={handleInput}/>
+                                </span>
+                            </div>
+                            <div class="slds-col pd">
+                                <span>
+                                    <input size='1' class="number-input pd" disabled={boxdis} required value={v2} name="v2" type="text" maxlength="1" data-index="1" oninput={handleInput} />
+                                </span>
+                            </div>
+                            <div class="slds-col pd ">
+                                <span>
+                                    <input size='1' class="number-input pd" disabled={boxdis} required value={v3} name="v3" type="text" maxlength="1"  data-index="2"  oninput={handleInput}  />
+                                </span>
+                            </div>
+                            <div class="slds-col pd">
+                                <span>
+                                    <input size='1' class="number-input pd" disabled={boxdis} required value={v4} name="v4" type="text" maxlength="1" data-index="3" oninput={handleInput} />
+                                </span>
+                            </div>
+                        </div>
+                                               
+                        <template if:true={errorshow}> 
+                        <p class='errorRed'><b style='font-size:30px;'>&#129402;</b> All 3 Attempts Over, Regenerate OTP and Try </p>
+                        </template>           
+                        </template>
+    <br/><br/>
+                  <div class="cen">
+                        <button class="slds-button slds-button_brand" disabled={boxdis}  onclick={verify_otp}>Verify OTP</button> <br/><br/>
+    
+                     <!--   <button class="slds-button slds-button_brand" disabled={boxdis} onclick={closeWindow}>Continue Without OTP</button> -->
+                  </div>
+                <template if:false={isOtpRequired}>
+                    <button class="slds-button slds-button_brand" disabled={boxdis} onclick={closeWindow}>Continue Without OTP</button>
+                </template> 
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">                
+    
+                  </div>    
+    
+    <!--
+                <div class="slds-modal__footer cen">
+                </div> -->
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        
+    </template>
+    
+    </template>

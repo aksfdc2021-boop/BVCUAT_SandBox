@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recovered_Reason__c</fullName>
+    <label>Recovered Reason</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Customer Paid (Customer Insurance Claim)</fullName>
+                <default>false</default>
+                <label>Customer Paid (Customer Insurance Claim)</label>
+            </value>
+            <value>
+                <fullName>BVC Paid (BVC Insurance Claim)</fullName>
+                <default>false</default>
+                <label>BVC Paid (BVC Insurance Claim)</label>
+            </value>
+            <value>
+                <fullName>BVC Paid (No Insurance / Goodwill)</fullName>
+                <default>false</default>
+                <label>BVC Paid (No Insurance / Goodwill)</label>
+            </value>
+            <value>
+                <fullName>Customer Paid (No Insurance)</fullName>
+                <default>false</default>
+                <label>Customer Paid (No Insurance)</label>
+            </value>
+            <value>
+                <fullName>Written Off / Unrecoverable</fullName>
+                <default>false</default>
+                <label>Written Off / Unrecoverable</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

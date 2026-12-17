@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hyperlocal</fullName>
+    <active>true</active>
+    <label>Hyperlocal</label>
+    <picklistValues>
+        <picklist>Delivery_Cancellation_Reason__c</picklist>
+        <values>
+            <fullName>Consignee address not accessible</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consignee authorised person not available</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consignee premises closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consignee shifted to another address</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consignment held as per instructions of statutory authorities</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consignment held at BVC office as per shipper instructions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consignment partially received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consignment received in damage condition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer refused Delivery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delivery could not be made due to natural disasters</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Load received late due to flight delay%2C scheduled for next day trip</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Market Holiday</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Network Trip schedule for other day</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-Serviceable Location</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Political disturbance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trip rescheduled</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Created</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Delivered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Out for Delivery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partially Delivered</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

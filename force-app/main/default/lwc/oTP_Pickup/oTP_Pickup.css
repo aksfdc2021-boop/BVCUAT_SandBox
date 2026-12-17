@@ -1,0 +1,50 @@
+.dummy{
+	color : blue;
+}
+.cen{
+text-align: center;
+}
+
+.cen1{
+text-align: left;
+}
+
+.otpbox{
+padding-left: 250px;
+padding-right: 250px;
+}
+.errorRed
+{
+	text-decoration-color: red;
+	color: red;
+	margin-top: 10px;
+	font-family: monospace;
+}
+.fontfamily
+{
+	font-family: monospace;
+}
+
+.otpbox1
+{
+	margin-top: 10px;
+ margin-left: 160px;
+ margin-right: 160px;
+}
+
+.pd
+{
+	padding-left: 5px;
+	padding-right: 5px;
+}
+
+.input-container {
+    display: flex;
+    gap: 10px;
+}
+
+.number-input {
+    width: 50px; /* Adjust the width as needed */
+    text-align: center;
+    font-size: 1.2em; /* Adjust the font size as needed */
+}

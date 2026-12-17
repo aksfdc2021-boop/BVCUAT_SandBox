@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="Bulk Approve Accounts" icon-name="standard:account">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </template>
+        <lightning-datatable
+            key-field="Id"
+            data={accounts}
+            columns={columns}
+            onrowselection={handleRowSelection}
+            show-row-number-column
+            row-number-offset="0">
+        </lightning-datatable>
+        <div class="slds-m-top_medium">
+            <lightning-button label="Approve Selected" onclick={handleApprove} variant="success"></lightning-button>
+            <lightning-button label="Reject Selected" onclick={handleReject} variant="destructive" class="slds-m-left_small"></lightning-button>
+        </div>
+    </lightning-card>
+</template>

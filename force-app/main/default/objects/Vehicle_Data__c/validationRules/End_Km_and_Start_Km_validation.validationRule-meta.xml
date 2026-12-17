@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>End_Km_and_Start_Km_validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR( NOT(ISNUMBER(End_KM__c)) , NOT( ISNUMBER( Start_KM__c ) ) )</errorConditionFormula>
+    <errorMessage>Start KM and End KM Accept only Numeric Values</errorMessage>
+</ValidationRule>

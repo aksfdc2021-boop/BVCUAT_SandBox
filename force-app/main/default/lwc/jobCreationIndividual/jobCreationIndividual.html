@@ -1,0 +1,182 @@
+<template>
+    <div class="slds-m-around_xx-large">
+        <template if:true={jobWindow}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse">
+                <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+                <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+                </svg>
+                <span class="slds-assistive-text">Cancel and close</span>
+                </button>
+                <div class="slds-modal__content slds-p-around_medium slds-modal__content_headless" id="modal-content-id-1">
+                
+                    <template if:true={isLoading}>
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </template>
+                    
+                    <lightning-record-edit-form id="recordViewForm5"
+                                            record-id="" 
+                                            object-api-name="FleetXJob__c" onsuccess={handleSuccess}                               
+                                            >
+                    <lightning-messages></lightning-messages>
+                    <div class="slds-form-element">
+                        <lightning-input-field field-name="vehicleNumber__c"  name ="vehicleNumber" value={vehicleNumber} onchange={changeValues}
+                                    variant="label-stacked" ></lightning-input-field>
+                    </div>
+                    <!-- Driver -->
+                    <div class="slds-form-element">
+                        <lightning-input-field field-name="FleetX_Driver__c" name ="FleetX_Driver" value={FleetX_Driver} onchange={changeValues}
+                        required="true" variant="label-stacked" ></lightning-input-field>
+                    </div>
+                    <div class="slds-form-element">
+                            <table>
+                                <tr>
+                                    <td>
+                                        <!--
+                                            <lightning-input-field field-name="FleetX_RouteName__c" onchange={changeroute}
+                                            value={routeId} variant="label-stacked" label="Route Name">                    
+                                            </lightning-input-field>
+                                            -->
+                                            <c-custom-lookup 
+                                            obj-name="Route_List__c"
+                                            filter-field="Name"
+                                            onselect={handleLookupSelect}
+                                            >
+                                            </c-custom-lookup>
+                                    </td>
+                                    <td>
+                                        <div class="mar1">
+                                            <lightning-button-icon icon-name="utility:add" 
+                                                onclick={addRoute} class="iconStyle" variant="brand"
+                                                alternative-text="Settings" 
+                                                title="Settings">
+                                            </lightning-button-icon>
+                                        </div>
+                                    </td>                            
+                                </tr>
+                                <template if:true={routeRecords}>
+                                    <div class="mar2">
+                                    <template for:each={routeRecords} for:item="route" for:index="index">
+                                        <tr key={route.Id}>
+                                            <td colspan="2">
+                                                {route.Name}
+                                            </td>
+                                        </tr>
+                                    </template>
+                                    </div>
+                                </template>
+                            </table>
+                    </div>
+
+                    <!-- Escorter -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="Escorter__c" name ="Escorter" value={Escorter} onchange={changeValues}
+                required="true" variant="label-stacked" label="Escorter"></lightning-input-field>
+            </div>
+            <!-- Gunmen -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="FleetX_Gunmen__c" name ="FleetX_Gunmen" value={FleetX_Gunmen} onchange={changeValues} 
+                required="true" variant="label-stacked" label="Gunmen"></lightning-input-field>
+            </div>
+            <!-- Loader 1 -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="Loader_1__c" name ="Loader_1" value={Loader_1} onchange={changeValues}
+                variant="label-stacked" label="Loader 1"></lightning-input-field>
+            </div>
+            <!-- Custodian 2 -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="Escorter2__c" name ="Escorter2" value={Escorter2} onchange={changeValues}
+                 variant="label-stacked" label="Custodian 2"></lightning-input-field>
+            </div>
+            <!-- Driver 2 -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="Driver_2__c" name ="Driver_2" value={Driver_2} onchange={changeValues}
+                         variant="label-stacked" label="Driver 2"></lightning-input-field>
+            </div>
+            <!-- Armed Guard 2 -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="Armed_Guard_2__c" variant="label-stacked" name ="Armed_Guard_2" value={Armed_Guard_2} onchange={changeValues}
+                            label="Armed Guard 2"></lightning-input-field>
+            </div>
+            <!-- Loader 2 -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="Loader_2__c" variant="label-stacked" name ="Loader_2" value={Loader_2} onchange={changeValues}
+                        label="Loader 2" placeholder="Enter loader 2's name"></lightning-input-field>
+            </div>
+
+        <!--   new Fields Added Here   -->
+        <div class="slds-form-element">
+            <lightning-input-field field-name="Mode__c" variant="label-stacked" name ="Mode" value={Mode} onchange={changeValues}
+                    label="Loader 2" placeholder="Enter loader 2's name"></lightning-input-field>
+        </div>
+        <div class="slds-form-element">
+            <lightning-input-field field-name="Start_KM__c" variant="label-stacked" name ="Start_KM" value={Start_KM} onchange={changeValues}
+                    label="Loader 2" placeholder="Enter loader 2's name"></lightning-input-field>
+        </div>       
+        <div class="slds-form-element">
+            <lightning-input-field field-name="Time_in__c" variant="label-stacked" name ="Time_in" value={Time_in} onchange={changeValues}
+                    label="Loader 2" placeholder="Enter loader 2's name"></lightning-input-field>
+        </div>
+        <div class="slds-form-element">
+            <lightning-input-field field-name="Number_of_Staff_in_vehicle__c" variant="label-stacked" name ="Number_of_Staff_in_vehicle" value={Number_of_Staff_in_vehicle} onchange={changeValues}
+                    label="Loader 2" placeholder="Enter loader 2's name"></lightning-input-field>
+        </div>  
+        <div class="slds-form-element">
+            <lightning-input-field field-name="End_KM__c" variant="label-stacked" name ="End_KM" value={End_KM} onchange={changeValues}
+                    label="Loader 2" placeholder="Enter loader 2's name"></lightning-input-field>
+        </div>
+        <div class="slds-form-element">
+            <lightning-input-field field-name="Time_out__c" variant="label-stacked" name ="Time_out" value={Time_out} onchange={changeValues}
+                    label="Loader 2" placeholder="Enter loader 2's name"></lightning-input-field>
+        </div>                               
+     <!--   new Fields Added Here   -->
+
+            <!-- Schedule Departure -->
+            
+                <lightning-input-field field-name="scheduleDeparture__c" name ="scheduleDeparture" value={scheduleDeparture} 
+                        onchange={changeValues}  variant="label-stacked" label="Schedule Departure"></lightning-input-field>
+
+                        <div class="custom-input">
+                            <lightning-input type="file" name ={selectedRecord}
+                                        label="Upload Speedometer Image" accept=".jpg, .jpeg, .png" onchange={fileUplaodChange} multiple class="custom-label">
+                            </lightning-input>
+                            <template if:true={isImageUploaded}>
+                                <div>{uploadedMessage}</div>
+                            </template>
+                        </div>
+                                <div class="c-container slds-align_absolute-center">
+                                    <lightning-layout vertical-align="center" class="x-large">
+                                        <lightning-layout-item flexibility="auto" padding="around-small">
+                                            <div class="custom-box">
+                                                <lightning-button variant="brand" onclick={saveFXJob} label="Save" disabled={saveDisable}></lightning-button> 
+                                                <!-- <lightning-button variant="brand" type="submit" label="Save"></lightning-button>   -->
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item flexibility="auto" padding="around-small">
+                                            <div class="custom-box">
+                                                <lightning-button variant="brand" label="Cancel" onclick={closeModal}></lightning-button>
+                                            <!-- <button variant="destructive" class="slds-button slds-button_brand"  onclick={closeModal}>Cancel</button>
+                                                -->
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                        </div>                 
+                    </lightning-record-edit-form>                     
+                </div>
+                <!--
+                <div class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={closeModal}>Cancel</button>
+                <button class="slds-button slds-button_brand">Save</button>
+                </div> 
+                -->
+                </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+            
+
+        </template>        
+    </div>
+   
+</template>

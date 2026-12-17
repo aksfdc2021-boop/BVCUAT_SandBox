@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Billing_Shipping_Account_Mismatch__c</fullName>
+    <formula>AND(
+    Weighing_Completed__c = TRUE,
+    NOT(
+        OR(
+            AND(
+                NOT(ISBLANK(Shipper_Name_TMS__c)),
+                Shipper_Name_TMS__r.PAN_Number_of_Entity__c = Customer__r.PAN_Number_of_Entity__c
+            ),
+            AND(
+                NOT(ISBLANK(Consignee_Name_TMS__c)),
+                Consignee_Name_TMS__r.PAN_Number_of_Entity__c = Customer__r.PAN_Number_of_Entity__c
+            )
+        )
+    ),
+    Customer__r.Exclude_Billing_Automation__c = FALSE,
+    NOT(
+        OR(
+            Customer__r.Name = &quot;MALABAR GOLD AND DIAMONDS LIMITED ( formerly known as Malabar Gold Limited) - Billing AADCM9043R&quot;,
+            Customer__r.Name = &quot;MALABAR GEMS AND JEWELLERY MANUFACTURING PVT.LTD - Billing AAQCM0518C&quot;,
+            Customer__r.Name = &quot;QWIK SUPPLY CHAIN PRIVATE LIMITED - Billing AAACF5232A&quot;
+        )
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Billing Shipping Account Mismatch</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

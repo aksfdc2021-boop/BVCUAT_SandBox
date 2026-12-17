@@ -1,0 +1,247 @@
+<!--
+  @description       : 
+  @author            : Imran
+  @group             : 
+  @last modified on  : 07-08-2023
+  @last modified by  : Imran
+  Modifications Log 
+  Ver   Date         Author                               Modification
+  1.0   07-08-2023   Imran                              Initial Version
+-->
+
+<template>
+
+    <template if:true={isLoad}>
+        <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+    </template> 
+   
+    <template if:true={isShipmentPage}> 
+        <lightning-card title="Secure Bags" icon-name="standard:shipment">
+        <lightning-button variant="brand" label="Scan Secure Bags" onclick={addSecureBags}></lightning-button>            
+        </lightning-card>
+    </template>
+  
+    <template if:true={isBagPage}>  
+        <lightning-card title="Secure Bag" icon-name="standard:scan_card">
+            <lightning-messages> </lightning-messages>
+            <div class="slds-p-around_x-small"> 
+                <lightning-record-edit-form object-api-name="Secure_Bag__c"> 
+                    <!--
+                    <h4>Shipping Note Number : {barCodeData}</h4>  
+                    -->
+                    <template if:true={isBagIdManual}>
+                        <div
+                            class="slds-form-element slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="secureBagsManual">Secure Bag Id (Manual)</label>
+                                <div class="slds-form-element__control">
+                                    <input type="text" id="secureBagsManual" data-id="secureBagsManualID"
+                                        onchange={handleSecureBagsManualChange} placeholder="Secure Bag Id (Manual)" class="slds-input" />
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="text-input-id-1">Secure Bag Id</label>
+                        <div class="slds-form-element__control">
+                            {secureBagsID}
+                        </div>
+                    </div>
+                    <!--
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="text-input-id-1">Becon Id</label>
+                        <div class="slds-form-element__control">
+                            {beconId}
+                        </div>
+                    </div>
+                        -->
+                    <div class="slds-form-element">
+<!--                        <label class="slds-form-element__label" for="text-input-id-1">Number of Secure Bag Left </label>  -->
+                        <div class="slds-form-element__control">
+<!--                            {numberofbags}  -->
+                            <br/>
+                            Total Bags Scanned : {totBags}
+                        </div>
+                        <!--
+                        <div class="slds-form-element__control">
+                            <br/>
+                            Total Beacons Scanned : {totBcons}
+                        </div> -->                       
+                    </div> 
+                    
+                </lightning-record-edit-form>
+
+            </div> 
+            <lightning-button variant="brand" label="Continue Scanning" disabled={scanButton}  onclick={addSecureBags}> </lightning-button> 
+            <br/> <br/><br/>
+            <lightning-button variant="brand" label="Complete Scanning" onclick={scanCompleted}></lightning-button>
+        </lightning-card> 
+    </template>
+<!-- Started Code for Becon Scanner -->
+<template if:true={Becondisplay}>    
+  <!--  <lightning-button variant="brand" label="Add Becon"   onclick={addBecon}> </lightning-button> <br/><br/><br/>  -->
+    <lightning-button variant="brand" label="Skip"   onclick={skipBeacon}> </lightning-button> 
+</template>    
+
+<!-- Ended Code for Becon Scanner -->
+
+    <template if:true={scanButton}>
+        <!-- <lightning-card title="Shipping Note Photo" icon-name="standard:scan_card"> -->
+
+        <lightning-card title="FILES UPLOAD" icon-name="standard:scan_card">  
+
+            <!-- display All Securebags -->
+            
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="col">
+                        Secure Bag
+                    </th>
+                    <th class="" scope="col">
+                        Upload File
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <template if:true={allSB}>
+                    <template for:each={allSB} for:item="SB">
+                        <tr class="slds-hint-parent" key={SB.Id}>
+                            <td data-label="Spec File">
+                                <div class="slds-cell-wrap">{SB.Name}</div>
+                                {SB.Secure_Packaging_Identifier__c}<br/>                                
+                                <template if:true={SB.Allocated_To__c}>
+                                {SB.Allocated_To__r.Name}
+                                </template> 
+                            </td>
+                            <td data-label="Spec File">
+                                <lightning-input type="file" label="" name={SB.Id}  
+                                accept={acceptedFormats} onchange={uploadSecureBagPhoto} 
+                                multiple></lightning-input>
+                                  <!-- <lightning-file-upload class="slds-file-selector__text_integrated" name="fileUploader" accept={acceptedFormats} record-id={SB.Id} onuploadfinished={uploadSecureBagPhotoUploadFinished} multiple>  
+                                  </lightning-file-upload> -->
+                                
+                            </td>                        
+                        </tr>
+                    </template>
+                </template>
+            </tbody>
+            </table>
+            <!--div>
+                <lightning-button variant="brand" label="Add Secure Bags" onclick={addSB}></lightning-button>
+            </div--> <br/>        <br/> <br/>    
+           
+
+            <div >                    
+             <table width='100%'>
+                <tr>
+                    <th>
+                        <lightning-button variant="brand" label="Create Shipment" onclick={endProcess}></lightning-button>
+                    </th>
+                    <th>
+                        <lightning-button class="buttonColor" label="Back" onclick={backToScan}></lightning-button>
+                    </th>
+                </tr>
+            </table>               
+            </div>
+
+
+           
+           <!--
+            <h4>Shipping Note Number : {sNoteNo}</h4>              
+            <h5>Last secure bag : {secureBagsID}</h5> 
+            -->  
+            <div class="slds-welcome-mat">
+                <div class="slds-welcome-mat__content slds-grid">
+                    <ul class="slds-p-around_xx-small slds-size_1-of-1"> 
+                        <div if:true={hide}>
+                        <li class="slds-welcome-mat__tile">
+                            <h3 class="slds-welcome-mat__tile-title slds-size_1-of-1">Upload Shipping Note Photo</h3>
+                            <div class="slds-box slds-media"> 
+                                <div class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-size_1-of-2">
+                                    <div class="slds-welcome-mat__tile-figure">
+                                        <div class="slds-welcome-mat__tile-icon-container">
+                                            <span class="slds-icon_container slds-icon-utility-upload">
+                                                <lightning-file-upload name="fileUploader" accept={acceptedFormats} record-id={shipmentRecordId} onuploadfinished={shippingNotePhotoUploadFinished} multiple></lightning-file-upload>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-media__body slds-size_1-of-2">
+                                    <div class="slds-welcome-mat__tile-body">  
+                                        <p class="slds-welcome-mat__tile-description">Number of Photos Uploaded : {sploadShippingNotePhoto}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </li> 
+                        
+                        <li class="slds-welcome-mat__tile">
+                            <h3 class="slds-welcome-mat__tile-title slds-size_1-of-1">Upload Invoice Photo</h3>
+                            <div class="slds-box slds-media"> 
+                                <div class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-size_1-of-2">
+                                    <div class="slds-welcome-mat__tile-figure">
+                                        <div class="slds-welcome-mat__tile-icon-container">
+                                            <span class="slds-icon_container slds-icon-utility-upload">
+                                                <div class="slds-welcome-mat__tile-icon-container"> 
+                                                    <lightning-file-upload name="fileUploader" accept={acceptedFormats} record-id={C_Doc_Id} onuploadfinished={uploadInvoicePhotoUploadFinished} multiple></lightning-file-upload>
+                                                </div>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-media__body slds-size_1-of-2">
+                                    <div class="slds-welcome-mat__tile-body">  
+                                        <p class="slds-welcome-mat__tile-description">Number of Photos Uploaded : {sploadInvoicePhoto}</p>
+                                    </div>
+                                </div>
+                            </div> 
+                        </li>
+    
+                        <li class="slds-welcome-mat__tile">
+                            <h3 class="slds-welcome-mat__tile-title slds-size_1-of-1">Upload Secure Bag Photo</h3>
+                            <div class="slds-box slds-media"> 
+                                <div class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-size_1-of-2">
+                                    <div class="slds-welcome-mat__tile-figure">
+                                        <div class="slds-welcome-mat__tile-icon-container">
+                                            <span class="slds-icon_container slds-icon-utility-upload">
+                                                <div class="slds-welcome-mat__tile-icon-container">
+                                                    <lightning-file-upload class="slds-file-selector__text_integrated" name="fileUploader" accept={acceptedFormats} record-id={SBID} onuploadfinished={uploadSecureBagPhotoUploadFinished} multiple>
+                                                    </lightning-file-upload>
+                                                </div>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div> 
+                                <div class="slds-media__body slds-size_1-of-2">
+                                    <div class="slds-welcome-mat__tile-body">  
+                                        <p class="slds-welcome-mat__tile-description">Number of Photos Uploaded : {sploadSecureBagPhoto}</p>
+                                    </div>
+                                </div>
+                            </div> 
+                        </li> 
+                    </div> 
+                    </ul>
+                </div>
+            </div>
+
+
+<!--
+            <lightning-card title="Secure Bags" >
+                <div class="slds-m-around_medium">
+                    <template if:true={allSB}>
+                        <template for:each={allSB} for:item="SB">
+                            <p key={SB.Id}>{SB.Name}</p>
+                        </template>
+                    </template>
+                    <template if:true={error}>
+                        <p>Error</p>                        
+                    </template>
+                </div>
+            </lightning-card>
+            -->
+
+
+        </lightning-card>  
+    </template>  
+</template>

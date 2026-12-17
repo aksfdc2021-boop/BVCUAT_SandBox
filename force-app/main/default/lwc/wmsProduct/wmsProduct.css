@@ -1,0 +1,43 @@
+/* Card Styling */
+.custom-card {
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Search Inputs */
+.search-container {
+    display: flex;
+    justify-content: left;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.search-input {
+    max-width: 250px;
+    border-radius: 8px;
+    padding: 8px;
+    border: 1px solid #d1d1d1;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #0176d3;
+    box-shadow: 0 0 5px rgba(1, 118, 211, 0.5);
+}
+
+/* Table Enhancements */
+.custom-table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.custom-table lightning-datatable {
+    --slds-c-table-stripe-bg-color: #f8f9fa;  /* Row striping */
+    --slds-c-table-color-border: #e0e0e0;  /* Softer borders */
+}
+
+/* Row Hover Effect */
+.custom-table tr:hover {
+    background-color: #eef6ff;
+    transition: background-color 0.2s ease-in-out;
+}

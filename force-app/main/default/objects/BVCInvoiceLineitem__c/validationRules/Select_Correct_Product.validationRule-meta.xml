@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Select_Correct_Product</fullName>
+    <active>false</active>
+    <description>Show error message for selecting wrong Product.</description>
+    <errorConditionFormula>AND(
+NOT(ISBLANK(Product_Name__c)),
+NOT(BEGINS(Product_Code__c, &quot;CB&quot;)),
+$Profile.Name = &quot;Billing User CB&quot;
+)</errorConditionFormula>
+    <errorMessage>User has selected wrong Product</errorMessage>
+</ValidationRule>

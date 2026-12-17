@@ -1,0 +1,26 @@
+.custom-container{
+	color : black;
+}
+.customBTN
+{
+	background-color: #ff5733; /* Custom orange color */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.customBTN1
+{
+	background-color: #df0b47c9; /* Custom orange color */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.edit-brand {
+    background-color: #34df16; /* Brand color */
+    color: white;
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fields_Restrict</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(PO_Status__c, &quot;Verified&quot;),
+    OR(
+        ISCHANGED(Shipping_Partner__c),
+        ISCHANGED(Customer_Address__c),
+        ISCHANGED(Billing_Address__c),
+ ISCHANGED(Invoice_No__c),
+ISCHANGED(Product_Master__c),
+ISCHANGED(Amount__c),
+        ISCHANGED(Invoice_Date__c),
+        ISCHANGED(Invoice_Amount__c),
+ ISCHANGED(Hub__c),
+ISCHANGED(Received_By__c),
+
+
+ISCHANGED(Customer__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Fields Cannot Be Edited In Verified Stage</errorMessage>
+</ValidationRule>

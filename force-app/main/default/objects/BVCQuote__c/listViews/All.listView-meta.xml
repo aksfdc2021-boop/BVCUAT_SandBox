@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Business_Type__c</columns>
+    <columns>BVC_Service__c</columns>
+    <columns>BVC_Previous_Quote__c</columns>
+    <columns>Previous_Quote_MaxDiscount__c</columns>
+    <columns>Status__c</columns>
+    <columns>DocumentId__c</columns>
+    <columns>RequestId__c</columns>
+    <columns>Document_status__c</columns>
+    <columns>Customer_Sign_Action_Status__c</columns>
+    <columns>Inperson_Sign_Action_Status__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CREATED_DATE</field>
+        <operation>equals</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>All</label>
+</ListView>

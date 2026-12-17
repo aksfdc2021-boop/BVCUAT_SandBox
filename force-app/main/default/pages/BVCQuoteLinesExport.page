@@ -1,0 +1,7 @@
+<apex:page controller="BVCQuoteLinesExportCtrl"
+           contentType="text/csv#QuoteLines.csv"
+           cache="true">
+
+    {!csvData}
+
+</apex:page>

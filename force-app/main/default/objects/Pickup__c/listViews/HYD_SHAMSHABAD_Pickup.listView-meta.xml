@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HYD_SHAMSHABAD_Pickup</fullName>
+    <filterScope>Queue</filterScope>
+    <label>HYD - SHAMSHABAD</label>
+    <queue>HYD_SHAMSHABAD</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

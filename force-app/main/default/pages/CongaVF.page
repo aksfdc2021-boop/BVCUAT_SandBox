@@ -1,0 +1,47 @@
+<!--
+<apex:page standardController="SBQQ__Quote__c"
+           extensions="CongaComposerCtrl"
+           action="{!congaReq}">
+-->
+
+<!--
+    CPQ + Conga references removed to allow CPQ uninstall.
+    This page is intentionally disabled.
+-->
+
+<apex:page >
+
+    <!--
+    <apex:slds />
+
+    <apex:form>
+        <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+            <span class="slds-assistive-text">error</span>
+
+            <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small">
+                <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                    <use xlink:href="/apexpages/slds/latest/assets/icons/utility-sprite/svg/symbols.svg#error"/>
+                </svg>
+            </span>
+
+            <h2>
+                {!errorMessage}
+                <a href="{!quoteReturnURL}">Back to Quote</a>
+            </h2>
+
+            <div class="slds-notify__close">
+                <button class="slds-button slds-button_icon slds-button_icon-small slds-button_icon-inverse">
+                    <svg class="slds-button__icon" aria-hidden="true">
+                        <use xlink:href="/apexpages/slds/latest/assets/icons/utility-sprite/svg/symbols.svg#close"/>
+                    </svg>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+            </div>
+        </div>
+    </apex:form>
+    -->
+
+    <!-- Placeholder content to keep page valid -->
+    <apex:outputText value="This page has been disabled as part of CPQ package removal." />
+
+</apex:page>

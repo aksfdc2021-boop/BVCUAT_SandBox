@@ -1,0 +1,62 @@
+<!--
+  @description       : ChangeMeIn@UserSettingsUnder.SFDoc
+  @last modified on  : 11-22-2021
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+  Modifications Log 
+  Ver   Date         Author                               Modification
+  1.0   07-16-2021   ChangeMeIn@UserSettingsUnder.SFDoc   Initial Version
+-->
+
+<template>
+
+    <template if:true={isShipmentPage}> 
+        <lightning-card title="Shipment Details" icon-name="standard:shipment">
+            <div class="slds-p-around_x-small"> 
+
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label" for="text-input-id-1">Shipping Note Number</label>
+                    <div class="slds-form-element__control">
+                        {barCodeData}
+                    </div>
+                </div> 
+
+            </div> 
+            <div slot="footer">
+                <lightning-button variant="brand" label="Add Secure Bags" onclick={addSecureBags}></lightning-button>
+            </div>
+            
+        </lightning-card>
+    </template>
+  
+    <template if:true={isBagPage}> 
+        <lightning-card title="Secure Bag" icon-name="standard:scan_card">
+            <div class="slds-p-around_x-small"> 
+                <lightning-record-edit-form object-api-name="Secure_Bag__c">
+                    <h4>Shipping Note Number : {barCodeData}</h4>
+                    
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="text-input-id-1">Secure Bag Id</label>
+                        <div class="slds-form-element__control">
+                            {secureBagsID}
+                        </div>
+                    </div>
+                    
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="text-input-id-1">Number of Secure Bag Left </label>
+                        <div class="slds-form-element__control">
+                            {numberofbags}
+                        </div>
+                    </div>
+                    
+                </lightning-record-edit-form>
+            </div> 
+            
+            <div slot="footer">
+                <lightning-button variant="brand" label="Continue Scanning" disabled={scanButton}  onclick={addSecureBags}></lightning-button>
+                <lightning-button variant="brand" label="End Process" disabled = {completeButton} onclick={endProcess}></lightning-button>
+            </div>
+        </lightning-card>
+    
+    </template>
+        
+</template>

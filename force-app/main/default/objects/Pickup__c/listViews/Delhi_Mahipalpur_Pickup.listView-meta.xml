@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Delhi_Mahipalpur_Pickup</fullName>
+    <filterScope>Queue</filterScope>
+    <label>Delhi - Mahipalpur</label>
+    <queue>Delhi_Mahipalpur</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unit_Price_Missing</fullName>
+    <active>true</active>
+    <errorConditionFormula>(ISNULL( BVCInvoice__r.BVCOrder__c )
+&amp;&amp; ISNULL( BVCInvoice__r.BVC_Invoice_Run__c )) &amp;&amp; (ISNULL( UnitPrice__c  )
+|| UnitPrice__c  &lt;=0
+|| ISNULL( Subtotal__c  )
+|| Subtotal__c  &lt;=0
+|| ISNULL( Total_Charge__c  )
+|| Total_Charge__c  &lt;=0)</errorConditionFormula>
+    <errorMessage>Uh.. Oh ! Charge Details are Missing !!!</errorMessage>
+</ValidationRule>

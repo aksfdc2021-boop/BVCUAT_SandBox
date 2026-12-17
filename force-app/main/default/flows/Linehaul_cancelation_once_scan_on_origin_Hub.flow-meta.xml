@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Fault_Message</name>
+        <label>Fault Message</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>check_current_scan_location</name>
+        <label>check current scan location</label>
+        <locationX>314</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>check_old_value_and_new_value</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Current_Scan_Loction__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Linehaul finalised</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Current_Scan_Loction__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Origin Hub</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_secure_fields_to_Null</targetReference>
+            </connector>
+            <label>check old value and new value</label>
+        </rules>
+    </decisions>
+    <description>This flow updated finalized AWB and AWB number field to null once bag scan on origin hub again for linehaul cancelation.</description>
+    <environments>Default</environments>
+    <interviewLabel>Linehaul cancelation one scan on origin Hub {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Linehaul cancelation once scan on origin Hub</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>update_secure_fields_to_Null</name>
+        <label>update secure fields to Null</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <faultConnector>
+            <targetReference>Fault_Message</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>AWB_Number__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Airline_Trunk__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Finalised_Linehaul_Number__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Flight_Date_Time__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Linehaul_Type__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Next_Destination__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Oversize_Trunk__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Oversize_bag__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Trunk_Id__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>check_current_scan_location</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Current_Scan_Loction__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Origin Hub</stringValue>
+            </value>
+        </filters>
+        <object>Secure_Bag__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

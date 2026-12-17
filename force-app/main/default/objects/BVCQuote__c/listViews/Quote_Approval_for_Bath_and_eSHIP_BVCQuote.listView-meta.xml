@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quote_Approval_for_Bath_and_eSHIP_BVCQuote</fullName>
+    <filterScope>Queue</filterScope>
+    <label>Quote Approval for Bath and eSHIP</label>
+    <queue>Quote_Approval_for_Bath_and_eSHIP</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

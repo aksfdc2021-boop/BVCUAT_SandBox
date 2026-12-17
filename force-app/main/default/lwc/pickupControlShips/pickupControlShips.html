@@ -1,0 +1,53 @@
+<template>
+ <div class="slds-m-around_xx-large">
+<lightning-card  variant="Narrow"  title="Shipments" icon-name="standard:account">
+    <div class="slds-m-around_xx-large">
+        <template if:true={shipList}>
+            
+                <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+
+                        <th class="" scope="col">
+                            <div class="slds-truncate" >Name</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" >SSO</div>
+                        </th>     
+                        <th class="" scope="col">
+                            <div class="slds-truncate">Secure Bags</div>
+                        </th>    
+                        <th class="" scope="col">
+                            <div class="slds-truncate">Action</div>
+                        </th>                
+                        </tr>
+                    </thead>              
+                            <tbody>
+                                <template for:each={shipList} for:item="row" for:index="index">
+                                    <tr class="slds-line-height_reset" key={row.key}>
+                                        <td data-label="Column 1" style="width: 40%;">
+                                            {row.Name}
+                                        </td>
+                                        <td data-label="Column 1" style="width: 10%;">
+                                            {row.Shipping_Note_Number__c}
+                                        </td>
+                                        <td data-label="Column 1" style="width: 40%;">
+                                            {row.Number_of_Secure_Bags__c}
+                                        </td>	
+                                        <td data-label="Column 1" style="width: 40%;">
+                                            <lightning-button data-record-id={row.Id} variant="brand" label="REMOVE" onclick={handleDelete}></lightning-button>
+                                        </td>                                							
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+
+        </template>
+        <template if:true={showMessage}>
+            <p style="color:green;font-size:18px;font-family: sans-serif;">There no Shipments to Display without Secure Bag </p>
+        </template>
+    </div>
+ </lightning-card>
+ </div>
+ 
+</template>

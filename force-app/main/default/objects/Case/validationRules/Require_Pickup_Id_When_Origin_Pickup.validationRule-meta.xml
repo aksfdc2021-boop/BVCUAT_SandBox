@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Pickup_Id_When_Origin_Pickup</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL( Case_Reason__c, &quot;Pickup Registration&quot;),
+    ISBLANK( Pickup_Id__c )
+)</errorConditionFormula>
+    <errorDisplayField>Pickup_Id__c</errorDisplayField>
+    <errorMessage>Pickup Id is required when Case Origin is Pickup.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,11 @@
+.slds-checkbox-cell input[type="checkbox"]:checked + label::before {
+    /* Styles for the checked checkbox */
+    content: '\2713'; 
+    left: 0;
+    width: 100%;
+    height: 80%;
+    background-color: rgb(23, 217, 68); 
+    color: white; 
+    text-align: center;
+    line-height: 3;
+}

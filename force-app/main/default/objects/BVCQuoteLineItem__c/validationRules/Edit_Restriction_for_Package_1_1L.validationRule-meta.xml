@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Edit_Restriction_for_Package_1_1L</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(
+!ISNEW(),
+TEXT(Package_Type__c ) = &apos;New Package 1 : 1L&apos;,
+TEXT(BVCQuote__r.BVC_Service__c)=&apos;ValSHIP&apos;, 
+TEXT( BVCQuote__r.Business_Type__c ) =&apos;ACR&apos;,
+Max_Discount__c&gt;0.15 )</errorConditionFormula>
+    <errorMessage>Discount Allowed Up to 15% only for the Package 1L</errorMessage>
+</ValidationRule>

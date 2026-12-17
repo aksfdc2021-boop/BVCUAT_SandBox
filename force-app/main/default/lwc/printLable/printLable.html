@@ -1,0 +1,209 @@
+<template>
+<div class="slds-m-top_small slds-text-align_center print-hide">
+    <lightning-button variant="brand" label="Download PDF" disabled={disableButton} onclick={openPdf}> </lightning-button>
+</div><br/>
+    <div lwc:if={showTable}>
+        <template for:each={keyValueList} for:item="copy"> 
+        <table key={copy.key} border="1" style="border-collapse: collapse;width: 100%;margin: 0px;padding: 0px; font-family: Arial, Helvetica,sans-serif;word-wrap: break-word;">
+            <tr>
+                <td class="pad-center"><img src={BVC_New_Doc} alt="My Logo" style="width:100px; height:60px;" /></td>
+                <td colspan="6" class="pad-center">
+                            <c-barcode-generator record-id={recordId} object-api-name='Shipment__c'></c-barcode-generator>
+                </td>
+                <td class="pad-center"> {copy.key} / 4 <br/> <b>{copy.value} </b></td>
+            </tr>
+            <tr>
+                <th scope="col" rowspan="8" class="wrap-text"><b>Bill To,<br/> <p class="wrap-text setmargin-left">                  
+                  {shp.Billing_Account__r.Name}
+                  {shp.Billing_Address__r.ADDRESS1__c}
+                  {shp.Billing_Address__r.ADDRESS2__c}
+                  {shp.Billing_Address__r.CITY__c}, {shp.Billing_Address__r.STATE__c}, {shp.Billing_Address__r.PINCODE__c}
+                  Mobile : {shp.Billing_Account__r.MOBILE1__c} </p>
+                    </b></th>
+                <th scope="col" class="pad-center">Reference Number</th>
+                <th scope="col" class="pad-center">Product Description</th>
+                <th scope="col" style="width: 50px;" class="pad-center">Value <br/>
+                {shp.CurrencyIsoCode}
+                 </th>
+                <th scope="col" class="pad-center" >Net Weight <br/> {shp.Net_Weight_UOM_TMS__c} </th>
+                <th scope="col" class="pad-center" >Package Identifier</th>
+                <th scope="col" class="pad-center"><b>Date</b></th>
+                <th scope="col" class="pad-center"><b>{shp.Shipment_Date__c}</b></th>
+            </tr>
+            <tr>
+                <td class="pad-center"> {allrefs1}</td>
+                <td class="pad-center"> {allProdDesc1}</td>
+                <td class="pad-center"> {allvalues1} </td>
+                <td class="pad-center"> {allNetWeight1} </td>
+                <td class="pad-center"> {allBags1} </td>
+                <td class="pad-center"> 	Origin City </td>
+                <td class="pad-center"> {shp.Origin_Address_City__c} </td>
+            </tr>
+            <tr>
+                <td class="pad-center"> {allrefs2}</td>
+                <td class="pad-center"> {allProdDesc2}</td>
+                <td class="pad-center"> {allvalues2} </td>
+                <td class="pad-center"> {allNetWeight2} </td>
+                <td class="pad-center"> {allBags2} </td>
+                <td class="pad-center"> 	Origin Hub </td>
+                <td class="pad-center"> <template lwc:if={shp.Origin_Hub__c}> {shp.Origin_Hub__r.Name} </template> </td>
+            </tr>
+            <tr>
+                <td class="pad-center"> {allrefs3}</td>
+                <td class="pad-center"> {allProdDesc3}</td>
+                <td class="pad-center"> {allvalues3} </td>
+                <td class="pad-center"> {allNetWeight3} </td>
+                <td class="pad-center"> {allBags3} </td>
+                <td class="pad-center"> 	Origin Type </td>
+                <td class="pad-center"> {shp.Origin_Type__c} </td>
+            </tr>
+            <tr>
+                <td class="pad-center"> {allrefs4}</td>
+                <td class="pad-center"> {allProdDesc4}</td>
+                <td class="pad-center"> {allvalues4} </td>
+                <td class="pad-center"> {allNetWeight4} </td>
+                <td class="pad-center"> {allBags4} </td>
+                <td class="pad-center"> 	Destination City </td>
+                <td class="pad-center"> {shp.Destination_Address_City__c} </td>
+            </tr>
+            <tr>
+                <td class="pad-center"> {allrefs5}</td>
+                <td class="pad-center"> {allProdDesc5}</td>
+                <td class="pad-center"> {allvalues5} </td>
+                <td class="pad-center"> {allNetWeight5} </td>
+                <td class="pad-center"> {allBags5} </td>
+                <td class="pad-center"> Destination Hub </td>
+                <td class="pad-center">  <template lwc:if={shp.Destination_Hub__c}> {shp.Destination_Hub__r.Name} </template></td>
+            </tr>
+            <tr>
+                <td class="pad-center"> {allrefs6}</td>
+                <td class="pad-center"> {allProdDesc6}</td>
+                <td class="pad-center"> {allvalues6} </td>
+                <td class="pad-center"> {allNetWeight6} </td>
+                <td class="pad-center"> {allBags6} </td>
+                <td class="pad-center"> Destination Type </td>
+                <td class="pad-center"> {shp.Destination_Type__c} </td>
+            </tr> 
+            <tr>
+                <td class="pad-center"> {allrefs7}</td>
+                <td class="pad-center"> {allProdDesc7}</td>
+                <td class="pad-center"> {allvalues7} </td>
+                <td class="pad-center"> {allNetWeight7} </td>
+                <td class="pad-center"> {allBags7} </td>
+                <td class="pad-center"> Delivery Route No</td>
+                <td class="pad-center">
+                    <template lwc:if={shp.Delivery_Route_Number__c}> {shp.Delivery_Route_Number__r.Name}</template> </td>
+            </tr>
+            <!-- 2nd one -->
+
+            <tr>
+                <th scope="col" rowspan="6" class="wrap-text"><b>Shipper,<br/> <p class="wrap-text setmargin-left">                  
+                  {shp.Shipper_Name_TMS__r.Name}
+                  {shp.Origin_Address_Line_1__c}
+                  {shp.Origin_Address_Line_2__c}
+                  {shp.Origin_Address_City__c}, {shp.Origin_Address_State__c}, {shp.Origin_Address_Pincode__c}<br/>
+                  Mobile : <template lwc:if={shp.Sender_Name__c}>{shp.Sender_Name__r.MobilePhone}</template></p>
+                    </b></th>
+                <td class="pad-center"> {allrefs8}</td>
+                <td class="pad-center"> {allProdDesc8}</td>
+                <td class="pad-center"> {allvalues8} </td>
+                <td class="pad-center"> {allNetWeight8} </td>
+                <td class="pad-center"> {allBags8} </td>
+                <th scope="col" class="pad-center"> BVC Service </th>
+                <th scope="col" class="pad-center"> {shp.Customer_Product_Category__c}  </th>
+            </tr>
+            <tr>
+                <td class="pad-center"> {allrefs9}</td>
+                <td class="pad-center"> {allProdDesc9}</td>
+                <td class="pad-center"> {allvalues9} </td>
+                <td class="pad-center"> {allNetWeight9} </td>
+                <td class="pad-center"> {allBags9} </td>
+                <td class="pad-center"> E-Waybill Number </td>
+                <td class="pad-center"> {shp.E_Waybill_Number__c} </td>
+            </tr>
+            <tr>
+                <td class="pad-center"> {allrefs10}</td>
+                <td class="pad-center"> {allProdDesc10}</td>
+                <td class="pad-center"> {allvalues10} </td>
+                <td class="pad-center"> {allNetWeight10} </td>
+                <td class="pad-center"> {allBags10} </td>
+                <td class="pad-center"> Total Value (INR) </td>
+                <td class="pad-center"> {shp.Shipment_Value__c} </td>
+            </tr>
+            <tr>
+                <td class="pad-center"> {allrefs11}</td>
+                <td class="pad-center"> {allProdDesc11}</td>
+                <td class="pad-center"> {allvalues11} </td>
+                <td class="pad-center"> {allNetWeight11} </td>
+                <td class="pad-center"> {allBags11} </td>
+                <td class="pad-center"> Liability by BVC </td>
+                <td class="pad-center"> {shp.Liability_Cover_By_BVC__c} </td>
+            </tr>
+            <tr>
+                <td class="pad-center"> {allrefs12}</td>
+                <td class="pad-center"> {allProdDesc12}</td>
+                <td class="pad-center"> {allvalues12} </td>
+                <td class="pad-center"> {allNetWeight12} </td>
+                <td class="pad-center"> {allBags12} </td>
+                <td class="pad-center"> Net Weight ( {shp.Net_Weight_UOM_TMS__c} )</td>
+                <td class="pad-center"> {shp.Net_Weight__c} </td>
+            </tr> 
+            <tr>
+                <td class="pad-center" colspan="5" > Accepting BVC's Terms and Conditions on www.bvclogistics.com </td>
+                <td class="pad-center"> Customer Gross Weight(Grams)</td>
+                <td class="pad-center"> {shp.Customer_Gross_Weight__c}</td>
+            </tr> 
+
+            <!-- Last One -->
+            <tr>
+                <th scope="col" rowspan="6" >Consignee,<br/><p class="wrap-text setmargin-left">                 
+                  {shp.Consignee_Name_TMS__r.Name}
+                  {shp.Destination_Address_Line1__c}
+                  {shp.Destination_Address_Line_2__c}
+                  {shp.Destination_Address_City__c}, {shp.Destination_Address_State__c}, {shp.Destination_Address_Pincode__c}
+                  Mobile : <template lwc:if={shp.Reciever_Name__c}>{shp.Reciever_Name__r.MobilePhone}</template> </p>
+                </th>
+                <th scope="col" colspan="3" rowspan="4" class="pad-left"> Shipper Acknowledgement: <br/>Date, ID, Full name, Sign & Stamp
+                <br/><br/><br/><br/>
+                </th>
+                <th scope="col" colspan="2" rowspan="4" class="pad-left" > Delivery Acknowledgement: <br/>Date, ID, Full name, Sign & Stamp 
+                <br/><br/><br/><br/>
+                 </th>
+                <th scope="col" class="pad-center"> No Of Packages </th>
+                <th scope="col" class="pad-center"> {shp.Number_of_Packages__c} </th>
+            </tr>
+            <tr> 
+                <td class="pad-center"> BVC Chargeable Weight (Grams) </td>
+                <td class="pad-center"> {shp.Gross_Weight__c} </td>
+            </tr>
+            <tr> 
+                <td class="pad-center"> Other Info 1 </td>
+                <td class="pad-center"> - </td>
+            </tr>
+            <tr> 
+                <td class="pad-center"> Other Info 2 </td>
+                <td class="pad-center">  </td>
+            </tr>
+            <tr>
+                <td class="pad-center" colspan="5"> BVC Acknowledgement </td>
+                <td class="pad-center" colspan="2"> Additional Information </td>
+            </tr>  
+            <tr>
+                <td class="pad-left" colspan="3"> Received By:<br/>Full Name, Stamp, Employee ID & Sign   
+                <br/><br/><br/><br/><br/>
+                </td>
+                <td class="pad-left" colspan="2"> Delivered By:<br/>Full Name, Stamp, Employee ID & Sign 
+                <br/><br/><br/><br/><br/>
+                </td>
+                <td colspan="2"> {shp.Additional_Remarks__c}  </td>
+            </tr>                       
+        </table>
+            <template lwc:if={tabeSpace}>
+                <br key={copy.key}/><br key={copy.key}/> 
+            </template>
+            <template lwc:else>
+                <br key={copy.key}/>
+            </template>
+        </template>
+    </div>
+</template>

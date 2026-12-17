@@ -1,0 +1,11 @@
+/* CSS classes for different status colors */
+.active-status {
+    color: green;
+	font-weight: bold;
+}
+.inactive-status {
+    color: red;
+}
+.pending-status {
+    color: orange;
+}

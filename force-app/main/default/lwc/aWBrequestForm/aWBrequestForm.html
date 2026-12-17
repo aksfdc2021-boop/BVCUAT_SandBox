@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="Shipment AWB/Vehicle Approval Form">
+        <div class="slds-m-around_medium">
+            <lightning-combobox
+                name="TransportType"
+                label="Transport Type"
+                value={transportType}
+                placeholder="Select Transport Type"
+                options={transportTypeOptions}
+                onchange={handleTransportTypeChange}
+                required>
+            </lightning-combobox>
+            <lightning-input 
+                label="Shipping Note Number" 
+                value={shippingNoteNumber} 
+                onchange={handleShippingNoteChange} 
+                required>
+            </lightning-input>
+            <lightning-input label="Origin City" value={originCity} disabled></lightning-input>
+            <lightning-input label="Destination City" value={destinationCity} disabled></lightning-input>
+            <lightning-input label="Product Description" value={productDescription} disabled></lightning-input>
+            <lightning-input label="Shipment Value" value={shipmentValue} disabled></lightning-input>
+            <lightning-input label="Gross weight" value={grossweight} disabled></lightning-input>
+            <lightning-input label="Billing Account" value={billingAccount} disabled></lightning-input>
+            <lightning-input 
+            type="number" 
+            label="Extra Charges Amount" 
+            value={extraChargesAmount} 
+            onchange={handleExtraChargesChange}>
+        </lightning-input>
+            
+            <div class="slds-text-align_center"> 
+                <lightning-button 
+                    variant="brand" 
+                    label="Save" 
+                    onclick={handleSave}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>

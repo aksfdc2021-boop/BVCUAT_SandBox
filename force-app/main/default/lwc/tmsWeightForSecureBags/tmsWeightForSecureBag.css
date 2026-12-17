@@ -1,0 +1,26 @@
+/* Created By : Rafi Khan 08-08-2023 */
+/*
+.slds-checkbox-cell input[type="checkbox"]:checked + label::before {
+    content: '\2713'; 
+    left: 0;
+    width: 100%;
+    height: 80%;
+    background-color: rgb(23, 217, 68); 
+    color: white; 
+    text-align: center;
+    line-height: 3;
+}*/
+
+/*.slds-checkbox-cell[type="checkbox"]:checked + label::before {*/
+.slds-checkbox-cell:checked + label::before {
+
+    /* Styles for the checked checkbox */
+    content: '\2713'; 
+    left: 0;
+    width: 100%;
+    height: 80%;
+    background-color: rgb(23, 217, 68); 
+    color: white; 
+    text-align: center;
+    line-height: 3;
+}

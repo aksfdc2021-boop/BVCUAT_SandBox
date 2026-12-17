@@ -1,0 +1,205 @@
+<apex:page renderAs="PDF" cache="false" Controller="PrintLableShipController"  showHeader="false" sidebar="false"
+           standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false" docType="html-5.0">
+    
+    <html>
+        <head>
+            <style>
+                @page {
+                size: A4;
+                margin: 1cm;
+                }
+                
+                body {
+                font-family: Arial;
+                font-size: 14px;
+                }
+                
+                .page {
+                width: 100%;
+                }
+                
+                table {
+                width: 100%;
+                border-collapse: collapse;
+                }
+                
+                td, th {
+                border: 1px solid black;
+                padding: 6px;
+                vertical-align: top;
+                }
+                
+                th {
+                background-color: #f2f2f2;
+                }
+                
+                .center {
+                text-align: center;
+                font-weight: bold;
+                }
+                
+                .copy-label {
+                text-align: right;
+                font-weight: bold;
+                margin-bottom: 5px;
+                }
+                
+                .page-break {
+                page-break-after: always;
+                }
+            </style>
+        </head>
+        
+        <body>
+            
+            <apex:repeat value="{!shipmentList}" var="s">
+                
+                <!-- ORIGINAL PAGE -->
+                <div class="page">
+                    
+                    <div class="copy-label">ORIGINAL</div>
+                    
+                    <table>
+                        <tr>
+                            <td>
+                                <apex:image value="{!$Resource.BVC_New_Doc}" width="150"/>
+                            </td>
+                            <td style="text-align:center;">
+                                <apex:image url="{!s.SNN_Bar_Code__c}" width="200" height="60"/>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td colspan="2" class="center">{!s.Payment_Mode__c}</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Consignee and Delivery Address</td>
+                            <td>Shipment Type : {!s.Payment_Mode__c}</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <b>{!s.Consignee_Name__c}</b><br/>
+                                {!s.Destination_Hub__r.Name}<br/>
+                                <b>Contact:</b> {!s.Shipper_Mobile__c}
+                            </td>
+                            <td>
+                                <b>Shipment No:</b> {!s.Shipping_Note_Number__c}<br/><br/>
+                                <b>Shipping Partner:</b> BVC eship <br/><br/>
+                                <b>Waybill No:</b> {!s.Docket_No__c}<br/><br/>
+                                
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td colspan="2">
+                                <b>Return:</b> {!s.Shipper_Name_TMS__r.Name}<br/>
+                                {!s.Destination_Hub__r.Name}<br/>
+                                <b>Contact:</b> {!s.Shipper_Mobile__c}
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td colspan="2" class="center">Product Details</td>
+                        </tr>
+                        
+                        <tr>
+                            <th>Product Type</th>
+                            <th>Gross Weight | Shipment Value | Total Amount</th>
+                        </tr>
+                        
+                        <tr>
+                            <td>{!s.Product_Category__c}</td>
+                            <td>
+                                {!s.Gross_Weight__c} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+                                &nbsp;&nbsp;{!s.Declared_Value__c} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+                                &nbsp;&nbsp;{!s.Total_Invoice_Value__c}
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td colspan="2">
+                                <b>COD Amount:</b> {!s.COD_Amount__c}
+                            </td>
+                        </tr>
+                    </table>
+                    
+                </div>
+                
+                <div class="page-break"></div>                
+                <!-- COPY PAGE -->
+                <div class="page">
+                    
+                    <div class="copy-label">COPY</div>
+                    
+                    <!-- SAME TABLE -->
+                    <table>
+                        <tr>
+                            <td>
+                                <apex:image value="{!$Resource.BVC_New_Doc}" width="150"/>
+                            </td>
+                            <td style="text-align:center;">
+                                <apex:image url="{!s.SNN_Bar_Code__c}" width="200" height="60"/>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td colspan="2" class="center">{!s.Payment_Mode__c}</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Consignee and Delivery Address</td>
+                            <td>Shipment Type : {!s.Payment_Mode__c}</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <b>{!s.Consignee_Name__c}</b><br/>
+                                {!s.Destination_Hub__r.Name}<br/>
+                                <b>Contact:</b> {!s.Shipper_Mobile__c}
+                            </td>
+                            <td>
+                                <b>Shipment No:</b> {!s.Shipping_Note_Number__c}<br/>
+                                <b>Waybill No:</b> {!s.Docket_No__c}<br/>
+                               
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td colspan="2">
+                                <b>Return:</b> {!s.Shipper_Name_TMS__r.Name}<br/>
+                                {!s.Destination_Hub__r.Name}<br/>
+                                <b>Contact:</b> {!s.Shipper_Mobile__c}
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td colspan="2" class="center">Product Details</td>
+                        </tr>
+                        
+                        <tr>
+                            <th>Product Type</th>
+                            <th>Gross Weight | Shipment Value | Total Amount</th>
+                        </tr>
+                        
+                        <tr>
+                            <td>{!s.Product_Category__c}</td>
+                            <td>
+                                {!s.Gross_Weight__c}|
+                                {!s.Declared_Value__c} |
+                                {!s.Total_Invoice_Value__c}
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td colspan="2">
+                                <b>COD Amount:</b> {!s.COD_Amount__c}
+                            </td>
+                        </tr>
+                    </table>
+                </div>            
+            </apex:repeat>           
+        </body>
+    </html>    
+</apex:page>

@@ -1,0 +1,387 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 03-21-2022
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <!-- Lightning Spinner  -->
+    <template if:true={isLoading}>
+        <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+    </template>
+
+    <!--Added By Rafi Khan-->
+
+    <template if:true={isLoad}>
+        <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+    </template> 
+
+    <template if:true={OTPScreen}>
+        <!--
+        <div class="slds-grid slds-grid_align-center slds-grid_vertical-align-center">
+            <div class="slds-col">
+                <p class="slds-text-heading_medium slds-text-align_center slds-text-weight_bold">Customer Name : {deliveryContactName}</p>
+            </div>
+        </div> -->
+        
+        <lightning-card>
+            
+            <div class="container">
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                    <div class="slds-col">
+                        <p class="slds-text-heading_small slds-text-align_center slds-text-weight_bold">Enter OTP</p>
+                    </div>
+                </div>
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                    <div class="slds-col">
+                        <p class="slds-text-heading_small slds-text-align_center slds-text-weight_bold">OTP Shared To - {deliveryContactName}</p>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                    <div class="slds-col">
+                        <p class="slds-text-heading_small slds-text-align_center slds-text-weight_bold">{deliveryContact}</p>
+                    </div>
+                </div>
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                    <div class="slds-col">
+                        <p class="slds-text-heading_small slds-text-align_center slds-text-weight_bold">{deliveryEmail}</p>
+                    </div>
+                </div>    
+                
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                    <div class="slds-col">
+                        <input type="password" name="otp1" value={otp1} oninput={handleInputChange} maxlength="1" class="otp-input" disabled={otp1Disabled}></input>
+                    </div>
+                    <div class="slds-col">
+                        <input type="password" name="otp2" value={otp2} oninput={handleInputChange} maxlength="1" class="otp-input" disabled={otp2Disabled}></input>
+                    </div>
+                    <div class="slds-col">
+                        <input type="password" name="otp3" value={otp3} oninput={handleInputChange} maxlength="1" class="otp-input" disabled={otp3Disabled}></input>
+                    </div>
+                    <div class="slds-col">
+                        <input type="password" name="otp4" value={otp4} oninput={handleInputChange} maxlength="1" class="otp-input" disabled={otp4Disabled}></input>
+                    </div>
+                </div>
+                <div class="slds-align_absolute-center">
+                    <lightning-button variant="brand" label="Verify OTP" title="Verify OTP" onclick={verifyOTP} class={buttonClass}></lightning-button>
+                </div>
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-center" style="margin-top: 10px;">
+                    <div class="slds-align_absolute-center">
+                        <!-- <lightning-button variant="brand" label="Continue without OTP" onclick={continueWithoutOTP} class={buttonClass}></lightning-button>-->
+                       <template if:false={isOtpRequired}>
+                        <button class="slds-button slds-button_brand" disabled={boxdis} onclick={continueWithoutOTP}>Continue Without OTP</button>
+                    </template> 
+                    </div>
+                    
+                </div>
+                
+
+            </div>
+
+        </lightning-card>
+
+    </template>
+
+   
+    <template if:true={scanBag}>
+        <lightning-card title="Scan Information" icon-name="standard:asset_object">
+            
+            <lightning-button class="slds-float_left" variant="Neutral" label="Scan Secure Bag"
+                onclick={beginScanning}></lightning-button>
+
+            <!--<lightning-button class="slds-float_right" variant="Neutral" label="Continue without Scanning"
+                onclick={withBulkPODScreen}></lightning-button>-->
+        </lightning-card>
+    </template>
+    <!-- <br /> -->
+
+    <template if:true={bulkDelivery}>
+        <lightning-card title="Bulk Delivery Information" icon-name="standard:asset_object">
+            
+        </lightning-card>
+    </template>
+
+    <!--<template if:true={withBulkPOD}>
+        <lightning-button class="slds-float_right" variant="Neutral" label="Continue without Scanning"
+                onclick={withBulkPODScreen} ></lightning-button>
+
+    </template>
+    <br />-->
+
+    <!-- <template if:true={showGeneralMsg}>
+        <p class="styled-message">
+            <span class="bold-italic-text">You cannot scan bags through the Laptops / Computer System.</span>
+            <br />
+            <span class="bold-italic-text">Please use a mobile device Salesforce App for scanning.</span>
+        </p>
+    </template> -->
+    <br />
+    
+    <!--<template if:true={allBags}>
+        <div class="scroll-container">
+            99999999
+            <table class="slds-table">
+                <tbody>
+                    <tr>
+                        <th class="slds-checkbox-cell"><input type="checkbox" onclick={checkedAllSNN} 
+                        disabled = {isNotBulkDelivery}></input></th>
+                        <th>SN</th>
+                        <th>Bag</th>
+                        <th>SB Photo (Optional)</th>
+                    </tr>
+                    <template for:each={bagRecord} for:item="item">
+                        <tr key={item.Id}>
+                            <td class="slds-checkbox-cell"><input type="checkbox" value={item.Id} name={item}
+                                    checked={item.checkId} disabled = {isNotBulkDelivery} onchange={handleBagSelectionChange}><label></label> </td>
+                            <td>{item.Shipping_Note_Number__c}</td>
+                            <td>{item.Secure_Packaging_Identifier__c}</td>
+                            <td><lightning-input type="file" label="" name={item.Name}  
+                                accept={acceptedFormats} onchange={uploadSecureBagPhoto} 
+                                disabled={item.checkForBtn} multiple></lightning-input></td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+        <br />
+
+        <div class="slds-size_1-of-2 ">
+            <template if:true={showNextButton}>
+                <lightning-button class="slds-float_right" variant="Neutral" label="Next"
+                    onclick={shippingNoteNumberDetails}></lightning-button>
+            </template>
+        </div>
+    </template>-->
+
+    <!--<template if:true={allBags}>
+        <div class="scroll-container">
+            bbbbbb
+            <table class="slds-table">
+                <tbody>
+                    <tr>
+                        <th class="slds-checkbox-cell">
+                            <input 
+                                type="checkbox" 
+                                onclick={checkedAllSNN} 
+                                checked 
+                            />
+                        </th>
+                        <th>SN</th>
+                        <th>Bag</th>
+                    </tr>
+                    <template for:each={bagRecord} for:item="item">
+                        <tr key={item.Id}>
+                            <td class="slds-checkbox-cell">
+                                <input 
+                                    type="checkbox" 
+                                    value={item.Id} 
+                                    checked={item.checkId} 
+                                    onchange={handleBagSelectionChange}
+                                />
+                            </td>
+                            <td>{item.Shipping_Note_Number__c}</td>
+                            <td>{item.Secure_Packaging_Identifier__c}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+        <div class="slds-size_1-of-2">
+            <template if:true={showNextButton}>
+                <lightning-button 
+                    class="slds-float_right" 
+                    variant="Neutral" 
+                    label="Next"
+                    onclick={shippingNoteNumberDetails}
+                ></lightning-button>
+            </template>
+        </div>
+    </template>-->
+    <template if:true={allBags}>
+        <div class="scroll-container">
+            
+            <table class="slds-table">
+                <tbody>
+                    <tr>
+                        <th class="slds-checkbox-cell">
+                            <input 
+                                type="checkbox" 
+                                onclick={checkedAllSNN} 
+                                disabled = {isNonBulkDelivery}
+                                checked 
+                            />
+                        </th>
+                        <th>SN</th>
+                        <th>Bag</th>
+                        <th if:false={proceedWithoutPOD}>
+                        Image Upload
+                        </th>
+                        <th>Cancel Items</th>
+                    </tr>
+                    <template for:each={bagRecord} for:item="item">
+                        <tr key={item.Id}>
+                            <td class="slds-checkbox-cell">
+                                <input 
+                                    type="checkbox" 
+                                    value={item.Id} 
+                                    checked={item.checkId} 
+                                    onchange={handleBagSelectionChange}
+                                    disabled={isNonBulkDelivery}
+                                />
+                            </td>
+                            <td>{item.Shipping_Note_Number__c}</td>
+                            <td>{item.Secure_Packaging_Identifier__c}</td>
+                            <td if:false={proceedWithoutPOD}>
+                                <input 
+                                    type="file" 
+                                    name={item.Name} 
+                                    accept={acceptedFormats}
+                                    onchange={uploadSecureBagPhoto}
+                                    disabled={item.isPhotoUploaded}
+                                    
+                                />
+                                
+                            </td>
+                            <td>
+                                <lightning-button  class="slds-float_right" 
+                                    variant="Brand" label="Cancel" data-id={item.Id} onclick={removeBag}
+                                ></lightning-button>
+                            </td>
+                        </tr>
+                    </template>
+
+                </tbody>
+            </table>
+        </div>
+        <div class="slds-size_1-of-2">
+            <template if:true={showNextButton}>
+                <lightning-button 
+                    class="slds-float_right" 
+                    variant="Neutral" 
+                    label="Next"
+                    onclick={proceedWithSelection}
+                ></lightning-button>
+            </template>
+        </div>
+    </template>
+    <template lwc:if={showSBedit}>
+        <lightning-card title="Enter Delivery Reason">
+            <lightning-record-edit-form object-api-name="Shipment__c" record-id={shipId}
+            onsubmit={handleSubmit}  onsuccess={handleSuccess} onerror={handleError}>
+                <lightning-messages></lightning-messages>
+                <lightning-input-field field-name="Delivery_Reject_Reasons__c"></lightning-input-field>
+                <div class="slds-m-top_medium">
+                    <lightning-button  variant="brand" type="submit" label="Save"> </lightning-button>
+                    &nbsp;&nbsp;&nbsp;
+                    <lightning-button  variant="brand" label="Cancel" onclick={closeEditWindow}> </lightning-button>
+                </div>
+            </lightning-record-edit-form>
+        </lightning-card>
+    </template>
+
+
+    <template if:true={allSNN}>
+        <div class="scroll-container">
+            <table class="slds-table">
+                <tbody>
+                    <tr>
+                        <th class="slds-checkbox-cell"></th>
+                        <th>SN</th>
+                        <th>POD</th>
+                    </tr>
+                    <template for:each={snnObjectArray} for:item="item">
+                        <tr key={item}>
+                            <td class="slds-checkbox-cell"><input type="checkbox" name={item} value={item}
+                                checked={item.checkSNN} disabled><label></label> </td>
+                            <td>{item.shippingNoteNumber}</td>
+                            <td class="slds-input">
+                                <lightning-input type="file" name ={item.shippingNoteNumber}
+                                    label="" accept=".jpg, .jpeg, .png" onchange={fileUplaodChange}
+                                    disabled={item.podUploaded} multiple>
+                                </lightning-input>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+        <br />
+        <div class="slds-size_1-of-2 ">
+            <lightning-button class="slds-float_left" variant="Neutral" label="Back"
+            onclick={goBack}></lightning-button>
+            <template if:true={showNextButton}>
+                <lightning-button class="slds-float_right" variant="Neutral" label="Next"
+                    onclick={fileDetails}></lightning-button>
+            </template>
+            
+        </div>
+    </template>
+
+    <!--Added Code upto here-->
+
+    <!--<template if:true = {shipmentView}>
+        <lightning-card title="Scan Information" icon-name="standard:asset_object">            
+            <lightning-datatable data={updateBags} columns={columns} key-field="id" onrowselection={getSelectedName} onrowaction={handleRowAction}></lightning-datatable>        
+            <template for:each={updateBags} for:item="item">
+                <input
+                  key={item.Id}
+                  type="file"
+                  data-id={item.Id}
+                  class="file-input"
+                  style="display: none;"
+                  onchange={handleFileChange}
+                />
+              </template>
+            
+            <div slot="footer" class="slds-wrap slds-grid slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12">
+                
+                <div class="slds-size_1-of-2 ">
+                    <lightning-button class="slds-float_right" variant="Neutral" label="Next" onclick={fileDetails}></lightning-button>
+                     
+                </div> 
+            </div>
+
+            
+        </lightning-card> 
+    </template>-->
+
+
+    <template if:true={idSignatureView}>
+        
+        <lightning-card icon-name="standard:record_signature_task">
+            <div class="slds-form-element">
+                <lightning-record-edit-form object-api-name="Delivery__c" record-id={recordId}>
+
+                    <lightning-input-field onchange={handleConsigneeNameChange}
+                        field-name="Consignee_Name__c"></lightning-input-field>
+                    <lightning-input-field onchange={handleConsigneeDesignationChange}
+                        field-name="Consignee_Designation__c"></lightning-input-field>
+
+                </lightning-record-edit-form>
+            </div>
+
+            <div slot="title">
+                <p>Signature Capturing</p>
+            </div>
+            <div class="slds-box">
+                <canvas class="signature-pad" width={canvasWidth} height={canvasHeight} lwc:dom="manual"></canvas>
+            </div>
+
+        <!--Added By Rafi Khan-->
+        <lightning-input type="file" label="Receiver photo ID" accept={acceptedFormats} onchange={uploadIDPhoto}
+        multiple></lightning-input>
+            
+        
+        <!--Added Code upto here-->
+
+        <div slot="footer">
+            <lightning-button label="Complete" onclick={handleClick}></lightning-button>
+        </div>
+
+        </lightning-card>
+
+    </template>
+
+</template>

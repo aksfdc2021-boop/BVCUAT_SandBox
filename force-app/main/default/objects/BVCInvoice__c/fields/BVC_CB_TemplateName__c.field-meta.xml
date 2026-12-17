@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BVC_CB_TemplateName__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(TEXT(BVC_CB_Operation_Type__c)+&apos;_&apos;+TEXT(BVC_CB_Invoice_Type__c),
+&apos;_Tax Invoice&apos;, &apos;GDT-000130&apos;, &apos;Export_Tax Invoice&apos;, &apos;GDT-000119&apos;,&apos;Import_Bill of Supply Invoice&apos; ,&apos;GDT-000122&apos;,&apos;Export_Bill of Supply Invoice&apos;,&apos;GDT-000120&apos;,&apos;Import_Commercial Invoice&apos; ,&apos;GDT-000128&apos;,&apos;Export_Commercial Invoice&apos;,&apos;GDT-000129&apos;,&apos;Import_Tax Invoice&apos;,&apos;GDT-000121&apos;,&apos;_Commercial Invoice&apos;,&apos;GDT-000123&apos;,&apos;_Bill of Supply Invoice&apos;,&apos;GDT-000127&apos;,&apos;GDT-000130&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>TemplateName</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

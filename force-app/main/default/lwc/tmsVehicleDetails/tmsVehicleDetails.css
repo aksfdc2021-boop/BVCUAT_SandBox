@@ -1,0 +1,40 @@
+.dummy{
+	color : black;
+}
+
+
+.custom-label {
+    font-weight: bold;    
+}
+
+.driver
+{
+    color: rgb(28, 198, 22);
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.vehilceno
+{
+    color: rgb(213, 12, 12);
+    font-size: 10px;
+    font-weight: bold;
+}
+.gunman
+{
+    color: rgb(28, 198, 22);
+    font-size: 10px;
+    font-weight: bold;
+}
+.OutsideGunman
+{
+    color: rgb(28, 198, 22);
+    font-size: 10px;
+    font-weight: bold;
+}
+.Outsidedriver
+{
+    color: rgb(28, 198, 22);
+    font-size: 10px;
+    font-weight: bold;
+}

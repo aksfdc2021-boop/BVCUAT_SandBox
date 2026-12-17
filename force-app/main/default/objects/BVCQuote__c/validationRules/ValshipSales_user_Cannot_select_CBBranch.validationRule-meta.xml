@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValshipSales_user_Cannot_select_CBBranch</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF(OR($Profile.Name =&apos;Sales Head&apos;,$Profile.Name =&apos;Sales User&apos;), BVC_Branch__r.Name=&apos;MUMBAI-BDB-CB&apos;, false)</errorConditionFormula>
+    <errorMessage>You cannot select CB branch.</errorMessage>
+</ValidationRule>

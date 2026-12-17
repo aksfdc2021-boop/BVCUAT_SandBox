@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Access token</label>
+    <protected>false</protected>
+    <values>
+        <field>Client_Id__c</field>
+        <value xsi:type="xsd:string">1000.F2BMHGZ819PYK5GNTJLWRDYDBAX4IT</value>
+    </values>
+    <values>
+        <field>Client_Secret__c</field>
+        <value xsi:type="xsd:string">7af450e8405e7e8561510ccbf243138a999cc86235</value>
+    </values>
+    <values>
+        <field>Endpoint__c</field>
+        <value xsi:type="xsd:string">https://accounts.zoho.in/oauth/v2/token?</value>
+    </values>
+    <values>
+        <field>code__c</field>
+        <value xsi:type="xsd:string">1000.b886fb5ed5c24b661e2dad106897e633.3a82de7f43f4c3199c0d9ad07b0a8445</value>
+    </values>
+    <values>
+        <field>grant_type__c</field>
+        <value xsi:type="xsd:string">refresh_token</value>
+    </values>
+    <values>
+        <field>redirect_uri__c</field>
+        <value xsi:type="xsd:string">https%3A%2F%2Fsign.zoho.com</value>
+    </values>
+    <values>
+        <field>refresh_token__c</field>
+        <value xsi:type="xsd:string">1000.6c71504a2c7b4b376d25bd2ef8928b31.d9c849c7f5dc7a00cc8bb17196e67cb9</value>
+    </values>
+</CustomMetadata>

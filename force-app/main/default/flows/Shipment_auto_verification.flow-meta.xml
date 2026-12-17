@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>exclude_automation</name>
+        <label>exclude automation</label>
+        <locationX>578</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>No123</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Customer__r.Exclude_Billing_Automation__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Billing_Shipping_Account_Mismatch__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>were_checkboxes_true</targetReference>
+            </connector>
+            <label>No</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>were_checkboxes_true</name>
+        <label>were checkboxes true</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>(1 AND 2) OR (3 AND 4) OR (5 AND 6)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Threshold_Exceeded__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Threshold_Exceeded__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Excess_Gross_Weight__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Excess_Gross_Weight__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Shipment_Value_Mismatched__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Shipment_Value_Mismatched__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>do_billing_of_the_shipment</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+        <rules>
+            <name>No</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Threshold_Exceeded__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Excess_Gross_Weight__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Shipment_Value_Mismatched__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Weighing_Completed__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_do_billing_of_the_shipment</targetReference>
+            </connector>
+            <label>No</label>
+        </rules>
+    </decisions>
+    <description>evaluates formula in start--added non acr logic</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>BangaloreHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3mJ1000000XdDRIA0&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000ILGKAA4&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000ILGFAA4&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5aAAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>ChennaiHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c} =&apos;a3me20000000NpRAAU&apos;,
+{!$Record.Origin_Hub__c} =&apos;a3m5g000000J14WAAS&apos;,
+{!$Record.Origin_Hub__c} =&apos;a3m5g000000ILGGAA4&apos;,
+{!$Record.Origin_Hub__c} =&apos;a3m5g000000Hn66AAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>DelhiHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3me20000000MwbAAE&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000ZZ5bAAG&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000IJSaAAO&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5fAAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>HyderabadHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3mJ1000000XaEpIAK&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5mAAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>KeralaHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3m5g000000ILGLAA4&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn67AAC&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn63AAC&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5tAAC&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5pAAC&apos;)</expression>
+    </formulas>
+    <interviewLabel>Billing {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Shipment auto verification</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Copy_1_of_do_billing_of_the_shipment</name>
+        <label>Copy 1 of do billing of the shipment</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Verified_for_Billing__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>do_billing_of_the_shipment</name>
+        <label>do billing of the shipment</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Verified_for_Billing__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>exclude_automation</targetReference>
+        </connector>
+        <filterFormula>AND(
+   NOT(ISBLANK({!$Record.Gross_Weight__c})),
+   ISBLANK({!$Record.BVCOrder__c}),
+   {!$Record.BVC_CB_Bill_No__c} = &quot;Cal done&quot;,
+   {!$Record.BVC_CB_Product_Description__c} = &quot;Cal done&quot;,
+   {!$Record.Threshold_Exceeded__c}= FALSE,
+   {!$Record.Shipment_Value_Mismatched__c}= FALSE,
+   {!$Record.Excess_Gross_Weight__c}= FALSE,
+   {!$Record.IsExhibition__c} = FALSE,
+   {!$Record.Exception_weighing__c}= FALSE,
+   NOT(
+      OR(
+         AND(
+            TEXT({!$Record.Origin_Address_Name__r.Active_Pincode__r.City__c}) = &quot;Mumbai&quot;,
+            TEXT({!$Record.Destination_Address_Name__r.Active_Pincode__r.City__c}) = &quot;Surat&quot;,
+TEXT({!$Record.Customer__r.Customer_Category_Static__c}) = &quot;Non-ACR&quot;
+         ),
+         AND(
+            TEXT({!$Record.Origin_Address_Name__r.Active_Pincode__r.City__c}) = &quot;Surat&quot;,
+            TEXT({!$Record.Destination_Address_Name__r.Active_Pincode__r.City__c}) = &quot;Mumbai&quot;,
+TEXT({!$Record.Customer__r.Customer_Category_Static__c}) = &quot;Non-ACR&quot;
+         )
+      )
+   )
+)</filterFormula>
+        <object>Shipment__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>1900</triggerOrder>
+</Flow>

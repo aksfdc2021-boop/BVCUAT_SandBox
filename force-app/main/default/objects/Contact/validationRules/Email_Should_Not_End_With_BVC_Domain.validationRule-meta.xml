@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Should_Not_End_With_BVC_Domain</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISNEW(),
+    RecordTypeId = &quot;0120T000000ULkF&quot;,
+    RIGHT(Email, 16) = &quot;bvclogistics.com&quot;
+)</errorConditionFormula>
+    <errorDisplayField>Email</errorDisplayField>
+    <errorMessage>Email Cannot End With BVC Domain</errorMessage>
+</ValidationRule>

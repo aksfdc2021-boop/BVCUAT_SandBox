@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Read_Only</fullName>
+    <active>true</active>
+    <label>Read Only</label>
+    <picklistValues>
+        <picklist>BVC_ExhibiSHIP_Price_Slab__c</picklist>
+        <values>
+            <fullName>Package ExhibiSHIP 10 L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package ExhibiSHIP 2%2E5 L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package ExhibiSHIP 5 L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package ExhibiSHIP 7%2E5 L</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Billing_Frequency__c</picklist>
+        <values>
+            <fullName>Annual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monthly</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quarterly</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Semiannual</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Billing_Type__c</picklist>
+        <values>
+            <fullName>Advance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Arrears</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Charge_Type__c</picklist>
+        <values>
+            <fullName>Agency</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One-Time</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recurring</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reimbursement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Usage</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Customer_Product_Category__c</picklist>
+        <values>
+            <fullName>GenSHIP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GoldSHIP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LuxeSHIP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SilverSHIP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ValSHIP</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Destination__c</picklist>
+        <values>
+            <fullName>Agartala</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Agra</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ahmedabad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delhi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guwahati</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Imphal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jammu</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rajkot</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rudrapur</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Siliguri</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Surat</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Discount_Approval_Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Gross_Weight_Slabs__c</picklist>
+        <values>
+            <fullName>0 - 1 Kg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>0 - 20 Kg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>0-1 Kg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E01 - 3 Kg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E01-20 Kg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10%2E01 - 20 Kg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20%2BKg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20%2E01%2B Kg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3%2E01 - 10 Kg</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Origin_Destination_Pair__c</picklist>
+        <values>
+            <fullName>Agra - Delhi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chennai - Agartala</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chennai - Guwahati</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chennai - Imphal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chennai - Siliguri</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delhi - Agartala</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delhi - Agra</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delhi - Guwahati</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delhi - Imphal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delhi - Rudrapur</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delhi - Siliguri</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hyderabad - Agartala</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hyderabad - Guwahati</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hyderabad - Imphal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hyderabad - Siliguri</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kolkata - Agartala</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kolkata - Guwahati</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kolkata - Imphal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kolkata - Siliguri</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meerut - Agartala</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meerut - Guwahati</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meerut - Imphal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meerut - Siliguri</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mumbai - Agartala</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mumbai - Guwahati</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mumbai - Imphal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mumbai - Siliguri</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rudrapur - Delhi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Surat - Agartala</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Surat - Guwahati</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Surat - Imphal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Surat - Siliguri</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Origin__c</picklist>
+        <values>
+            <fullName>Agra</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ahmedabad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chennai</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delhi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hyderabad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kolkata</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meerut</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mumbai</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rajkot</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rudrapur</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Surat</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Package_Type__c</picklist>
+        <values>
+            <fullName>New Package 1 %3A 1L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Package 10 %3A 12%2E5L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Package 11 %3A 20L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Package 12 %3A 25L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Package 2 %3A 2%2E5L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Package 3 %3A 5L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Package 4 %3A 7%2E5L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Package 5 %3A 10L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Package 6 %3A 15L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Package 7 %3A 22%2E5L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Package 8 %3A 30L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Package 9 %3A 3%2E5L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package 1 %3A 30K</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package 10 %3A 15L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package 11 %3A 17%2E5L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package 12 %3A 20L %26 Above</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package 2 %3A 60K</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package 3 %3A 1%2E2L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package 4 %3A 2%2E5L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package 5 %3A 3%2E5L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package 6 %3A 5L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package 7 %3A 7%2E5L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package 8 %3A 10L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package 9 %3A 12%2E5L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package ExhibiSHIP 10 L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package ExhibiSHIP 2%2E5 L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package ExhibiSHIP 5 L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package ExhibiSHIP 7%2E5 L</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Package eSHIP</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Pricing_Method__c</picklist>
+        <values>
+            <fullName>Block</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cost</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Custom</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>List</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Percent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rate_UOM__c</picklist>
+        <values>
+            <fullName>Flat Rate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Per Gram</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Per Kg</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Service_Type__c</picklist>
+        <values>
+            <fullName>City-to-City</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Door-to-Airport</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GenSHIP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Special Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Within City</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Subscription_Pricing__c</picklist>
+        <values>
+            <fullName>Fixed Price</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Percent Of Total</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Subscription_Type__c</picklist>
+        <values>
+            <fullName>Evergreen</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One-time</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewable%2FEvergreen</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

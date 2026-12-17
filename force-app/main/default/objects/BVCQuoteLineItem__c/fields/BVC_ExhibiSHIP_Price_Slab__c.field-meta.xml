@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BVC_ExhibiSHIP_Price_Slab__c</fullName>
+    <label>BVC ExhibiSHIP Price Slab</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Package ExhibiSHIP 2.5 L</fullName>
+                <default>false</default>
+                <label>Package ExhibiSHIP 2.5 L</label>
+            </value>
+            <value>
+                <fullName>Package ExhibiSHIP 5 L</fullName>
+                <default>false</default>
+                <label>Package ExhibiSHIP 5 L</label>
+            </value>
+            <value>
+                <fullName>Package ExhibiSHIP 7.5 L</fullName>
+                <default>false</default>
+                <label>Package ExhibiSHIP 7.5 L</label>
+            </value>
+            <value>
+                <fullName>Package ExhibiSHIP 10 L</fullName>
+                <default>false</default>
+                <label>Package ExhibiSHIP 10 L</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,600 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>myRule_23_A1</name>
+        <label>Sending top deal notifications to the manager</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>NotificationToManagerAboutTopDeals</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>myRule_25</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>OpportunityIdList</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>NotificationToManagerAboutTopDeals</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>myRule_25_A1</name>
+        <label>Send alert to owner of hot leads</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Opportunity.Hot_Lead_Alert_to_Owner</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.Hot_Lead_Alert_to_Owner</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>myRule_5_A1</name>
+        <label>Email to Manager when stage is Support Required to Win</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Opportunity.Email_Notification_when_Deal_stage_changes_to_Support_Required_to_Win</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>myRule_7</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.Email_Notification_when_Deal_stage_changes_to_Support_Required_to_Win</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>myRule_7_A1</name>
+        <label>Email to manager when Deal is Lost</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Opportunity.Email_to_Manager_if_the_Deal_is_Lost</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>myRule_9</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.Email_to_Manager_if_the_Deal_is_Lost</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>myRule_9_A1</name>
+        <label>Email To Manager if Deal has competitor.</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Opportunity.Email_Notification_to_Manager_if_any_Deal_has_competitor</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>myRule_11</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.Email_Notification_to_Manager_if_any_Deal_has_competitor</nameSegment>
+    </actionCalls>
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>myRule_1</name>
+        <label>Auto Populate Amount of Auto Converted Deals</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myRule_3</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Auto Populate Amount of Auto Converted Deals</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Amount</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>myRule_1_A1</targetReference>
+            </connector>
+            <label>TRUE_Auto Populate Amount of Auto Converted Deals</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_11</name>
+        <label>Schedule Meeting if Deal Stage Changed to Contact Later</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myRule_14</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Schedule Meeting if Deal Stage Changed to Contact Later</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_11</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Contact Later</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.BVC_Next_Contact_Date__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_11_A1</targetReference>
+            </connector>
+            <label>TRUE_Schedule Meeting if Deal Stage Changed to Contact Later</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_14</name>
+        <label>Update Next Contact Date if stage is not Contact Later</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myRule_17</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Update Next Contact Date if stage is not Contact Later</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_14</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Contact Later</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.BVC_Next_Contact_Date__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>myRule_14_A1</targetReference>
+            </connector>
+            <label>TRUE_Update Next Contact Date if stage is not Contact Later</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_17</name>
+        <label>Populate Stage Last DateTime</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myRule_20</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Populate Stage Last DateTime</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_17</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_17</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_17_A1</targetReference>
+            </connector>
+            <label>TRUE_Populate Stage Last DateTime</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_20</name>
+        <label>Populate Deal Name</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myRule_23</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Populate Deal Name</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_20</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_20</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_20_A1</targetReference>
+            </connector>
+            <label>TRUE_Populate Deal Name</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_23</name>
+        <label>Check for Top 5 Deals or Amount &gt; 1000000</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myRule_25</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Check for Top 5 Deals or Amount &gt; 1000000</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_23</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_23</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_23_A1</targetReference>
+            </connector>
+            <label>TRUE_Check for Top 5 Deals or Amount &gt; 1000000</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_25</name>
+        <label>Check for BVC Opportunity</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>FALSE_Check for BVC Opportunity</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_25</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_25</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_25_A1</targetReference>
+            </connector>
+            <label>TRUE_Check for BVC Opportunity</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_3</name>
+        <label>Prepopulate Manager Field</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myRule_5</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Prepopulate Manager Field</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_3</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_3_A1</targetReference>
+            </connector>
+            <label>TRUE_Prepopulate Manager Field</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_5</name>
+        <label>Email To Manager if stage is Support Required to Win</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myRule_7</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Email To Manager if stage is Support Required to Win</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_5</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_5</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_5_A1</targetReference>
+            </connector>
+            <label>TRUE_Email To Manager if stage is Support Required to Win</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_7</name>
+        <label>Email To Manager if stage is Deal Lost</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myRule_9</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Email To Manager if stage is Deal Lost</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_7</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_7</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_7_A1</targetReference>
+            </connector>
+            <label>TRUE_Email To Manager if stage is Deal Lost</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_9</name>
+        <label>Email To Manager if Deal has competitor.</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myRule_11</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Email To Manager if Deal has competitor.</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_9</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_9</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_9_A1</targetReference>
+            </connector>
+            <label>TRUE_Email To Manager if Deal has competitor.</label>
+        </rules>
+    </decisions>
+    <description>Migrated from the Opportunity Process3 process using multiple criteria.
+This Process Builder will be Used for Opportunity(Deal) Object</description>
+    <formulas>
+        <name>formula_1_myRule_17_A1_3759417381</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW()</expression>
+    </formulas>
+    <formulas>
+        <name>formula_2_myRule_20_A1_6812588678</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Amount} ),
+{!$Record.Account.Name} +&apos; - &apos;+{!$Record.BVC_Product__r.Name} ,
+{!$Record.Account.Name} +&apos; - &apos;+{!$Record.BVC_Product__r.Name+&apos;} - &apos;+TEXT({!$Record.Amount})
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_17</name>
+        <dataType>Boolean</dataType>
+        <expression>ISCHANGED({!$Record.StageName} ) &amp;&amp; 
+ISPICKVAL({!$Record.StageName} , &apos;BVC Opportunity&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_20</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()||ISCHANGED({!$Record.Amount})||ISCHANGED({!$Record.BVC_Product__c} )||ISCHANGED({!$Record.Account.id} )</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_23</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW() || (ISCHANGED({!$Record.Amount} ))</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_25</name>
+        <dataType>Boolean</dataType>
+        <expression>( (ISNEW() &amp;&amp; ISPICKVAL({!$Record.StageName}, &apos;BVC Opportunity&apos;)) || 
+( ISCHANGED({!$Record.StageName}) &amp;&amp; (PRIORVALUE({!$Record.StageName}) == &apos;Inbound Lead&apos;) ) )&amp;&amp;
+( OR( ISPICKVAL({!$Record.LeadSource},&apos;Facebook&apos;),
+ISPICKVAL({!$Record.LeadSource},&apos;Twitter&apos;), ISPICKVAL({!$Record.LeadSource},&apos;Google&apos;), ISPICKVAL({!$Record.LeadSource},&apos;Instagram&apos;), 
+ISPICKVAL({!$Record.LeadSource},&apos;Website form&apos;), ISPICKVAL({!$Record.LeadSource},&apos;Website visitor&apos;), ISPICKVAL({!$Record.LeadSource},&apos;Website signup (community)&apos;), ISPICKVAL({!$Record.LeadSource},&apos;Specific exhibitions or campaign links or forms&apos;), ISPICKVAL({!$Record.LeadSource},&apos;WhatsApp inbound&apos;), ISPICKVAL({!$Record.LeadSource},&apos;Email ID common&apos;), 
+ISPICKVAL({!$Record.LeadSource},&apos;Website inquiries&apos;), 
+ISPICKVAL({!$Record.LeadSource},&apos;Customer portal&apos;) ) )</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_3</name>
+        <dataType>Boolean</dataType>
+        <expression>(ISNEW() || ISCHANGED({!$Record.OwnerId})) &amp;&amp; (NOT(ISBLANK({!$Record.Owner.ManagerId})))</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_5</name>
+        <dataType>Boolean</dataType>
+        <expression>(ISNEW() || ISCHANGED({!$Record.StageName})) &amp;&amp;
+ISPICKVAL({!$Record.StageName}, &apos;Support Required to Win&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_7</name>
+        <dataType>Boolean</dataType>
+        <expression>(ISNEW() || ISCHANGED({!$Record.StageName}) ) &amp;&amp;
+ISPICKVAL({!$Record.StageName}, &apos;Deal Lost&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_9</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+OR(
+ISNEW(),ISCHANGED({!$Record.BVC_Competitors__c} )
+),
+OR(
+INCLUDES({!$Record.BVC_Competitors__c}, &apos;Secure Global Logistics&apos;),
+INCLUDES({!$Record.BVC_Competitors__c}, &apos;CMS&apos;),
+INCLUDES({!$Record.BVC_Competitors__c}, &apos;SIS&apos;)
+))</expression>
+    </formulas>
+    <label>Opportunity Process3</label>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>myRule_11_A1</name>
+        <label>Schedule a Meeting</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_14</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>DurationInMinutes</field>
+            <value>
+                <numberValue>30.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>StartDateTime</field>
+            <value>
+                <elementReference>$Record.BVC_Next_Contact_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Meeting</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Event</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordUpdates>
+        <name>myRule_14_A1</name>
+        <label>Update Next Contact Date</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_17</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>BVC_Next_Contact_Date__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_17_A1</name>
+        <label>Update StageLastChanged DateTime</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_20</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>BVC_StageLastChanged__c</field>
+            <value>
+                <elementReference>formula_1_myRule_17_A1_3759417381</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_1_A1</name>
+        <label>Update Amount</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_3</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Amount</field>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_20_A1</name>
+        <label>Update Name</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_23</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>formula_2_myRule_20_A1_6812588678</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_3_A1</name>
+        <label>Update Manager Field</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_5</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Manager__c</field>
+            <value>
+                <elementReference>$Record.Owner.ManagerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_1</targetReference>
+        </connector>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

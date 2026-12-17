@@ -1,0 +1,86 @@
+<template>    
+
+     <!-- Spinner -->
+            <template if:true={isLoading}>
+                <lightning-spinner  alternative-text="Loading" size="medium">
+                </lightning-spinner>
+            </template>
+
+        <template if:true={showButtons}>
+            
+            <lightning-card  variant="Narrow"  title="Customer Visit" icon-name="standard:account">
+                <center>
+                <div class="slds-grid slds-gutters centeralign">
+                    <div class="slds-col">
+                    <span>
+                        <lightning-button label="Existing Customer" variant="brand" class="custom-existing-active" onclick={handleExistingCustomerClick}></lightning-button>
+                    </span>
+                    </div>
+                    <div class="slds-col">
+                    <span>
+                        <lightning-button label="NEW CUSTOMER     " variant="brand" class="custom-nonexisting-active" onclick={handleNonExistingCustomerClick}></lightning-button>
+                    </span>
+                    </div>
+                </div> 
+                </center>
+            </lightning-card>
+            
+        </template>
+    <template if:true={showRecordForm}>
+
+        <div class="slds-m-around_medium">
+            <lightning-button label="Back" variant="brand" class="back-button" onclick={handleBackClick}></lightning-button>
+            <template if:true={isExistingCustomer}>
+                <lightning-card variant="Narrow" title="Meeting Schedule" icon-name="standard:Meeting_Schedule__c" onsuccess={handleSuccess}>
+                    <div class="slds-m-around_medium">
+                        <lightning-record-edit-form id="existingCustomerForm"
+                                                   record-id=""
+                                                   object-api-name="Meeting_Schedule__c">
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Customer__c" name="customer" value={customer} onchange={changeValue} required="true"></lightning-input-field>
+                            <lightning-input-field field-name="Visit_Date__c" name="Visit Date" value={visitDate} onchange={changeValue} required="true"></lightning-input-field>
+                            <lightning-input-field field-name="Time__c" name="Time" value={time} onchange={changeValue} required="true"></lightning-input-field>
+                            <lightning-input-field field-name="Duration__c" name="Duration(Hrs)" value={duration} onchange={changeValue} required="true"></lightning-input-field>
+                            <lightning-input-field field-name="Notes__c" name="Notes" value={notes} onchange={changeValue}></lightning-input-field>
+                            <div class="slds-p-around_medium lgc-bg">
+                                <template if:true={isLoad}>
+                                    <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+                                </template>
+                                <lightning-input type="file" label="Upload Customer office photo" required="true" accept=".jpg, .jpeg, .png" onchange={fileUplaodChange} multiple></lightning-input>
+                            </div>
+                            <div class="slds-align_absolute-center">
+                                <lightning-button variant="brand" label="Save" onclick={saveRecord} class="ButtonStyle11"></lightning-button>
+                            </div>
+                        </lightning-record-edit-form>
+                    </div>
+                </lightning-card>
+            </template>
+
+            <template if:false={isExistingCustomer}>
+                <lightning-card variant="Narrow" title="Meeting Schedule" icon-name="standard:Meeting_Schedule__c" onsuccess={handleSuccess}>
+                    <div class="slds-m-around_medium">
+                        <lightning-record-edit-form id="nonExistingCustomerForm"
+                                                   record-id=""
+                                                   object-api-name="Meeting_Schedule__c">
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Customer_Name__c" name="customerName" value={customerName} onchange={changeValue} required="true"></lightning-input-field>
+                            <lightning-input-field field-name="Visit_Date__c" name="Visit Date" value={visitDate} onchange={changeValue} required="true"></lightning-input-field>
+                            <lightning-input-field field-name="Time__c" name="Time" value={time} onchange={changeValue} required="true"></lightning-input-field>
+                            <lightning-input-field field-name="Duration__c" name="Duration(Hrs)" value={duration} onchange={changeValue} required="true"></lightning-input-field>
+                            <lightning-input-field field-name="Notes__c" name="Notes" value={notes} onchange={changeValue}></lightning-input-field>
+                            <div class="slds-p-around_medium lgc-bg">
+                                <template if:true={isLoad}>
+                                    <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+                                </template>
+                                <lightning-input type="file" label="Upload Customer office photo" required="true" accept=".jpg, .jpeg, .png" onchange={fileUplaodChange} multiple></lightning-input>
+                            </div>
+                            <div class="slds-align_absolute-center">
+                                <lightning-button variant="brand" label="Save" onclick={saveRecord} class="ButtonStyle11"></lightning-button>
+                            </div>
+                        </lightning-record-edit-form>
+                    </div>
+                </lightning-card>
+            </template>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,5 @@
+<aura:component implements="force:hasRecordId,force:lightningQuickActionWithoutHeader">
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="recordId" type="Id" />
+    <c:cancelDeliveryLwc recordId ="{!v.recordId}" onclose="{!c.closeModal}"/>
+</aura:component>

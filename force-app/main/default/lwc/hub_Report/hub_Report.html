@@ -1,0 +1,876 @@
+<template>
+    <lightning-card  variant="Narrow"  title="HUB Report" icon-name="standard:account">
+        
+    <div class="slds-grid slds-grid_pull-padded-medium slds-m-around_x-large">
+      <div class="slds-col slds-p-horizontal_medium" >
+        <span>
+                <lightning-select
+                name="select Option"  label="Choose"  value={selectedOption} options={options} onchange={handleChange} required >
+                </lightning-select>
+        </span>
+      </div>
+      <div class="slds-col slds-p-horizontal_medium">
+     <span>
+        <template if:true={pickupWindow}>
+            <div class="slds-grid slds-gutters">
+                <!-- Record Edit Form -->
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-record-edit-form id="recordViewForm" record-id="" object-api-name="Pickup__c">
+                        <lightning-messages></lightning-messages>
+                        <lightning-input-field 
+                            field-name="Shipper_Name__c" 
+                            name="customer" 
+                            value={selectedAc} 
+                            onchange={changeValue}>
+                        </lightning-input-field>
+                    </lightning-record-edit-form>
+                </div>
+        
+                <!-- Search Input -->
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input 
+                        type="text"  
+                        label="Search By Pickup Name/Status/Assign To" 
+                        name="customer" 
+                        value={selectedAc} 
+                        onchange={changeValue} 
+                        style="width: 100%;">
+                    </lightning-input>
+                </div>
+            </div>
+        </template>
+        
+           <template if:true={shipmentWindow}>
+                <lightning-input type="text"  label="Search By SN Number/Shipper Account/Destination Hub/Tracking Status" name="ssn" value={selectedAc} onchange={changeValue}></lightning-input>
+               <!-- <lightning-input type="text"  label="Search By Destination Hub" name="sssn" value={selectedAc} onchange={changeValue}></lightning-input>-->
+            </template> 
+            <template if:true={linehaulWindow}>
+                <lightning-input type="text"  label="Search Finalised Number/Next Destination" name="FLNumber" value={selectedAc} onchange={changeValue}></lightning-input>
+            </template> 
+        <template if:true={SecureBagWindow}>
+                <lightning-input type="text"  label="Search By Secure Package Identifier/Shipping Note/Vaults/Current Scan" name="SbName" value={selectedAc} onchange={changeValue}></lightning-input>
+            </template> 
+            <template if:true={DeliveryWindow}>
+                <lightning-input type="text"  label="Search Delivery By #SSN/Status/Consinee/Assign To" name="Deliveryname" value={selectedAc} onchange={changeValue}></lightning-input>
+            </template> 
+            <template if:true={VehicleDataWindow}>
+                <lightning-input type="text"  label="Search By Vehicle" name="Vehiclename" value={selectedAc} onchange={changeValue}></lightning-input>
+            </template> 
+            <template if:true={InboundWindow}>
+                <lightning-input type="text"  label="Search By Origin Hub, Destination City, Consignee Account, Customer " name="InboundShipment" value={selectedAc} onchange={changeValue}></lightning-input>
+              
+            </template> 
+        </span> 
+      </div>
+    
+      <div class="slds-col slds-p-horizontal_medium">
+        <span>
+           
+        </span>
+      </div>      
+    </div>
+     
+    <div class="slds-align_absolute-center">
+        
+        <lightning-button  variant="brand" label="Refresh" title="Refresh Page" onclick={handleRefresh}></lightning-button>
+   
+    </div>
+
+    <template if:true={pickupWindow}>
+       <div style="text-align: center; font-weight: bold; color: red;">Total Number of Pickups : {totalNumberOfPickups}</div>
+       <div class="slds-align_absolute-center">
+        <lightning-button
+label="Download"
+variant="brand"
+onclick={handleDownload}>
+</lightning-button>
+</div>
+    <div  class="slds-m-around_x-large">
+        <lightning-card title="Pickups Report">  
+                 <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Name">Pickup Created Date</div>
+                        </th>                
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Name">Pickup Name</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Name">Origin Hub</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Shipper Account</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Shipper Address</div>
+                    </th>                
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Shipper City</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Pickup Assign To</div>
+                    </th>  
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Status</div>
+                    </th>  
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Number Of Shipments Picked</div>
+                    </th> 
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Number Of Package</div>
+                    </th> 
+                    </tr>
+                </thead>
+                <tbody>         
+                <template if:true={allPickups}>
+                    
+                    <template for:each={allPickups} for:item="pk">
+                            <tr key={pk.Id}>
+                                <td> {pk.Created_Date__c}</td>
+                                <td> {pk.Name}</td>
+                                <td> {pk.BVC_Origin_Hub__r.Name}</td>
+                                <td> {pk.Shipper_Name__r.Name} </td>
+                                <td> {pk.Shipper_Address__r.Name} </td>
+                                <td> {pk.Shipper_Address__r.CITY__c} </td>
+                                <td> 
+                                    <template if:true={pk.Pickup_Assigned_To__c}>
+                                        {pk.Pickup_Assigned_To__r.FirstName} {pk.Pickup_Assigned_To__r.LastName}
+                                    </template>
+                                </td> 
+                                
+                                <td> {pk.Pickup_Status__c} </td>
+                                <td> {pk.Number_of_Shipments_Picked_Up__c} </td>
+                                <td> {pk.Number_of_Packages__c} </td>
+                                
+                            </tr>
+    
+                    </template>
+                </template>
+                </tbody>
+                 </table>
+        </lightning-card>
+    </div>
+   
+    </template>
+    <template if:true={shipmentWindow}>
+
+        <div style="text-align: center; font-weight: bold; color: red;">Total Number of Shipments : {totalNumberOfShipments}</div>
+        <div class="slds-align_absolute-center">
+            <lightning-button
+    label="Download"
+    variant="brand"
+    onclick={handleDownloadShipment}>
+    </lightning-button>
+    </div>
+     <div  class="slds-m-around_x-large">
+        <lightning-card title="Shipment Report">  
+                 <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                    
+                        <th class="" scope="col">
+                            <div class="slds-truncate" >Shipment Created date</div>
+                        </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Name">#SSN</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >No Of Secure Bags</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Shipment Tracking Status</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Shipper Account</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Shipper Address</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Origin Address City</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Origin Hub</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Consignee Account</div>
+                    </th>
+                <!--    <th class="" scope="col">
+                        <div class="slds-truncate" >Dest Address</div>
+                    </th>    -->            
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Dest City</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Dest Hub</div>
+                    </th>
+                    </tr>
+                </thead>
+                <tbody>         
+                <template if:true={allShipments}>
+                    
+                    <template for:each={allShipments} for:item="sh">
+                        <tr key={sh.Id}>
+                            <td>{sh.Shipment_Date__c}</td>
+                            <td>{sh.Shipping_Note_Number__c}</td>
+                            <td>{sh.Number_of_Secure_Bags__c}</td>
+                            <td>{sh.Tracking_Status__c}</td>
+                            <td>
+                                <template if:true={sh.Shipper_Name_TMS__r}>
+                                    {sh.Shipper_Name_TMS__r.Name}
+                                </template>
+                            </td>
+                            <td>
+                                <template if:true={sh.Origin_Address_Name__r}>
+                                    {sh.Origin_Address_Name__r.Name}
+                                </template>
+                            </td>
+                            <td>
+                                <template if:true={sh.Origin_Address_City__c}>
+                                    {sh.Origin_Address_City__c}
+                                </template>
+                            </td>
+                            <td>
+                                <template if:true={sh.Origin_Hub__r}>
+                                    {sh.Origin_Hub__r.Name}
+                                </template>
+                            </td>
+                            <td>
+                                <template if:true={sh.Consignee_Name_TMS__r}>
+                                    {sh.Consignee_Name_TMS__r.Name}
+                                </template>
+                            </td>
+                        <!--  <td>
+                                <template if:true={sh.Destination_Address_Name__r}>
+                                    {sh.Destination_Address_Name__r.Name}
+                                </template>
+                            </td>-->  
+                            <td>
+                                <template if:true={sh.Destination_Address_City__c}>
+                                    {sh.Destination_Address_City__c}
+                                </template>
+                            </td>
+                            <td>
+                                <template if:true={sh.Destination_Hub__r}>
+                                    {sh.Destination_Hub__r.Name}
+                                </template>
+                            </td>
+                        </tr>
+                    </template>
+                    
+                </template>
+                </tbody>
+                 </table>
+        </lightning-card>
+    </div>   
+    </template>
+    <!--Inbound Shipment-->
+    <template if:true={InboundWindow}>
+
+        <div style="text-align: center; font-weight: bold; color: red;">Total Number of Shipments : {totalNumberOfInboundShipments}</div>
+        <div class="slds-align_absolute-center">
+            <lightning-button
+    label="Download"
+    variant="brand"
+    onclick={handleDownloadInboundShipment}>
+    </lightning-button>
+    </div>
+     <div  class="slds-m-around_x-large">
+        <lightning-card title="Shipment Report">  
+                 <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                    
+                        <th class="" scope="col">
+                            <div class="slds-truncate" >Shipment Created date</div>
+                        </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Name">#SSN</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >No Of Secure Bags</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Origin Hub</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Customer</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Shipper Account</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Consignee Account</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Dest City</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" >Shipment Tracking Status</div>
+                    </th>
+                  
+                    </tr>
+                </thead>
+                <tbody>         
+                <template if:true={allInbounds}>
+                    
+                    <template for:each={allInbounds} for:item="bsh">
+                        <tr key={bsh.Id}>
+                            <td>{bsh.Shipment_Date__c}</td>
+                            <td>{bsh.Shipping_Note_Number__c}</td>
+                            <td>{bsh.Number_of_Secure_Bags__c}</td>
+                            <td>
+                                <template if:true={bsh.Origin_Hub__r}>
+                                    {bsh.Origin_Hub__r.Name}
+                                </template>
+                            </td>
+                            <td>
+                                <template if:true={bsh.Customer__r}>
+                                    {bsh.Customer__r.Name}
+                                </template>
+                            </td>
+                            <td>
+                                <template if:true={bsh.Shipper_Name_TMS__r}>
+                                    {bsh.Shipper_Name_TMS__r.Name}
+                                </template>
+                            </td>
+                            <td>
+                                <template if:true={bsh.Consignee_Name_TMS__r}>
+                                    {bsh.Consignee_Name_TMS__r.Name}
+                                </template>
+                            </td>
+                            <td>
+                                <template if:true={bsh.Destination_Address_City__c}>
+                                    {bsh.Destination_Address_City__c}
+                                </template>
+                            </td>
+                            <td>{bsh.Tracking_Status__c}</td>
+                            
+                            
+                           
+                        <!--  <td>
+                                <template if:true={sh.Destination_Address_Name__r}>
+                                    {sh.Destination_Address_Name__r.Name}
+                                </template>
+                            </td>-->  
+                            
+                            
+                        </tr>
+                    </template>
+                    
+                </template>
+                </tbody>
+                 </table>
+        </lightning-card>
+    </div>   
+    </template>
+    <!--Delivery Report-->
+    <template if:true={DeliveryWindow}>
+        <div style="text-align: center; font-weight: bold; color: red;">Total Number of Delivery : {totalNumberOfDelivery}</div>
+        <div class="slds-align_absolute-center">
+            <lightning-button
+    label="Download"
+    variant="brand"
+    onclick={handleDownloadDelivery}>
+    </lightning-button>
+    </div>
+        <div  class="slds-m-around_x-large">
+           <lightning-card title="Delivery Report">  
+                    <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                   <thead>
+                       <tr class="slds-line-height_reset">
+                                           
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Name">Created Date</div>
+                        </th>
+
+                        <th class="" scope="col">
+                           <div class="slds-truncate" title="Name">Delivery Name</div>
+                       </th>
+                       <th class="" scope="col">
+                        <div class="slds-truncate" >Shipping Note</div>
+                    </th>
+                     <th class="" scope="col">
+                        <div class="slds-truncate" > Net Weight</div>
+                    </th>
+                     <th class="" scope="col">
+                        <div class="slds-truncate" > Gross Weight</div>
+                    </th>
+                     <th class="" scope="col">
+                        <div class="slds-truncate" > Value</div>
+                    </th>
+                     <th class="" scope="col">
+                        <div class="slds-truncate" > Product Desctiption</div>
+                    </th>
+
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Name">Number Of SB</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Name">Delivery Assign To</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Name">Actual Delivery Date and Time</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Name">Status</div>
+                    </th>
+                       <th class="" scope="col">
+                           <div class="slds-truncate" >Consignee Account</div>
+                       </th>
+                      
+                       <th class="" scope="col">
+                           <div class="slds-truncate" >Dest Address</div>
+                       </th>                
+                       <th class="" scope="col">
+                           <div class="slds-truncate" >Dest Hub</div>
+                       </th>
+                       <th class="" scope="col">
+                        <div class="slds-truncate" >POD</div>
+                    </th>
+                        <th class="" scope="col">
+                        <div class="slds-truncate" >Origin Hub</div>
+                    </th>
+                       </tr>
+                   </thead>
+                   <tbody>         
+                   <template if:true={allDelivery}>
+                       
+                       <template for:each={allDelivery} for:item="Delivery">
+                               <tr key={Delivery.Id}>
+
+                                  <td> {Delivery.formattedCreatedDate}</td>
+                                   <td> {Delivery.Name}</td>
+                                   <td> 
+                                    <template if:true={Delivery.Shipping_Note_Number__c}>
+                                        {Delivery.Shipping_Note_Number__c} 
+                                    </template>
+                                </td>
+                                  <td> 
+                                    <template if:true={Delivery.Shipment__c}>
+                                        {Delivery.Shipment__r.Net_Weight__c} 
+                                    </template>
+                                </td>
+                                 <td> 
+                                    <template if:true={Delivery.Shipment__c}>
+                                        {Delivery.Shipment__r.Gross_Weight__c} 
+                                    </template>
+                                </td>
+                                <td> 
+                                    <template if:true={Delivery.Shipment__c}>
+                                        {Delivery.Shipment__r.Shipment_Value__c} 
+                                    </template>
+                                </td>
+                                <td> 
+                                    <template if:true={Delivery.Shipment__c}>
+                                        {Delivery.Shipment__r.Multi_Product_Description__c} 
+                                    </template>
+                                </td>
+                                   <td> {Delivery.Number_of_Secure_Bag__c}</td>
+                                   <td> {Delivery.Delivery_Assigned_To__c}</td>
+                                  <td>{Delivery.formattedDeliveryDateTime}</td>
+                                   
+                                   <td> {Delivery.Status__c}</td>
+                                   <td> 
+                                       <template if:true={Delivery.Customer_Name__c}>
+                                           {Delivery.Customer_Name__c} 
+                                       </template>
+                                   </td>
+                                   
+                                   <td> 
+                                       <template if:true={Delivery.Address__c}>
+                                           {Delivery.Address__r.Name} 
+                                       </template>
+                                   </td>  
+                                   <td> 
+                                    <template if:true={Delivery.Destination_Hub__c}>
+                                        {Delivery.Destination_Hub__c} 
+                                    </template>
+                                </td>                                                        
+                                <td> 
+                                    <template if:true={Delivery.POD__c}></template>
+                                    {Delivery.POD__c}</td>  
+                                  <td> 
+                                  
+                                    <template if:true={Delivery.Destination_Hub__c}>
+                                        {Delivery.Origin_Hub__c} 
+                                    </template>
+                                </td> 
+                               </tr>
+       
+                       </template>
+                   </template>
+                   </tbody>
+                    </table>
+           </lightning-card>
+       </div>   
+       </template>
+<!--Vehicle data Report-->
+<template if:true={VehicleDataWindow}>
+    <div style="text-align: center; font-weight: bold; color: red;">Total Number of Vehicles : {totalNumberOfVehicle}</div>
+    <div class="slds-align_absolute-center">
+        <lightning-button
+label="Download"
+variant="brand"
+onclick={handleDownloadVehicleDataa}>
+</lightning-button>
+</div>
+    <div  class="slds-m-around_x-large">
+       <lightning-card title="Vehicle Report">  
+                <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+               <thead>
+                   <tr class="slds-line-height_reset">
+                                       
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Name">User</div>
+                    </th>
+
+                    <th class="" scope="col">
+                       <div class="slds-truncate" title="Name">Vehicle Number</div>
+                   </th>
+                   <th class="" scope="col">
+                    <div class="slds-truncate" >Start KM</div>
+                </th>
+
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Name">End KM</div>
+                </th>
+                
+                   </tr>
+               </thead>
+               <tbody>         
+               <template if:true={allvehicleData}>
+                   
+                   <template for:each={allvehicleData} for:item="VehicleData">
+                           <tr key={VehicleData.Id}>
+
+                              <td> {VehicleData.CreatedBy.Name}</td>
+                              
+                               <td>
+                                <template if:true={VehicleData.Vehicle_Number__r}>
+                                    {VehicleData.Vehicle_Number__r.Name}
+                                </template>
+                            </td>
+                               <td> {VehicleData.Start_KM__c}</td>
+                               <td> {VehicleData.End_KM__c}</td>
+                              
+                           </tr>
+   
+                   </template>
+               </template>
+               </tbody>
+                </table>
+       </lightning-card>
+   </div>   
+   </template>
+<!--Secure Bag Report-->
+<template if:true={SecureBagWindow}>
+    <div style="text-align: center; font-weight: bold; color: red;">Total Number of Secure Bags : {totalNumberOfSecureBag}</div>
+    <div class="slds-align_absolute-center">
+        <lightning-button
+label="Download"
+variant="brand"
+onclick={handleDownloadSecureBag}>
+</lightning-button>
+</div>
+    <div  class="slds-m-around_x-large">
+       <lightning-card title="Secure Bags Report">  
+                <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+               <thead>
+                   <tr class="slds-line-height_reset">
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Name">Created Date </div>
+                    </th>                  
+                   <th class="" scope="col">
+                       <div class="slds-truncate" title="Name">Secure Pacakage</div>
+                   </th>
+                  
+                   <th class="" scope="col">
+                       <div class="slds-truncate" >Shipping Note Number</div>
+                   </th>
+                   <th class="" scope="col">
+                    <div class="slds-truncate" >Current Scan Hub</div>
+                </th>
+                     
+                <th class="" scope="col">
+                    <div class="slds-truncate" >Current Scan Location</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" >Vault</div>
+                </th> 
+                
+                <th class="" scope="col">
+                    <div class="slds-truncate" >Next Dest Hub</div>
+                </th>  
+                <th class="" scope="col">
+                    <div class="slds-truncate" >Shipment Destination</div>
+                </th> 
+                <th class="" scope="col">
+                    <div class="slds-truncate" >Consinee Account</div>
+                </th> 
+                   <th class="" scope="col">
+                    <div class="slds-truncate" title="Name">Shipment Origin</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Name">Shipper Account</div>
+                </th>
+                  
+                
+                   </tr>
+               </thead>
+               <tbody>         
+               <template if:true={allSecureBags}>
+                   
+                   <template for:each={allSecureBags} for:item="SecureBags">
+                           <tr key={SecureBags.Id}>
+                            <td> {SecureBags.formattedCreatedDate}</td>
+                               <td> 
+                                <template if:true={SecureBags.Secure_Packaging_Identifier__c}>
+                                    {SecureBags.Secure_Packaging_Identifier__c} 
+                                </template>
+                            </td>
+                               <td> 
+                                <template if:true={SecureBags.Shipping_Note_Number__c}>
+                                    {SecureBags.Shipping_Note_Number__c} 
+                                </template>
+                            </td>
+                            <td> 
+                                <template if:true={SecureBags.Current_Scan_Hub__c}>
+                                    {SecureBags.Current_Scan_Hub__r.Name} 
+                                </template>
+                            </td> 
+                            <td> {SecureBags.Current_Scan_Loction__c}</td>
+                            <td> 
+                                <template if:true={SecureBags.Vaults__r}>
+                                    {SecureBags.Vaults__r.Name} 
+                                </template>
+                            </td> 
+                            <td> 
+                                <template if:true={SecureBags.Next_Destination__c}>
+                                    {SecureBags.Next_Destination__c} 
+                                </template>
+                            </td> 
+                            <td> 
+                                <template if:true={SecureBags.Destination_Hub__c}>
+                                    {SecureBags.Destination_Hub__c} 
+                                </template>
+                            </td> 
+                            <td> {SecureBags.Consignee_Account__c}</td>
+                            <td> {SecureBags.Shipment_Origin__c}</td>
+                            <td> {SecureBags.Shipper_Account__c}</td>
+                            
+                            
+                            
+                           </tr>
+   
+                   </template>
+               </template>
+               </tbody>
+                </table>
+       </lightning-card>
+   </div>   
+   </template>
+
+
+    <!-- Add template for Linehaul list -->
+                <template if:true={linehaulWindow}>
+                    
+                    <div style="text-align: center; font-weight: bold; color: red;">Total Number of Linehauls : {totalNumberOfLinehauls}</div>
+                    <div class="slds-align_absolute-center">
+                        <lightning-button
+                label="Download"
+                variant="brand"
+                onclick={handleDownloadLineHaul}>
+                </lightning-button>
+                </div>
+                    <div class="slds-col slds-p-horizontal_medium">
+                        <span>
+                            <lightning-card title="Linehaul Report">
+                                <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            
+
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Name">Created Date
+    </div>
+                                            </th>
+
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Name">AWB Number
+    </div>
+                                            </th>
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Name">Finalised Linehaul Numbers
+    </div>
+                                            </th>
+                                            
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Name">Linehaul Name
+    </div>
+                                            </th>
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Type"> Vehicle </div>
+                                            </th>
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Type"> No of Pkgs </div>
+                                            </th>
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Type"> No of SN </div>
+                                            </th>
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Type"> No of SB </div>
+                                            </th>
+
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Type"> Origin </div>
+                                            </th>
+                                            
+
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Type">Next Destination</div>
+                                            </th>
+                                            
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Origin">Linehaul Type</div>
+                                            </th>
+                                            <!-- Add more columns as needed -->
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template if:true={allLinehauls}>
+                                            <template for:each={allLinehauls} for:item="lh">
+                                                <tr key={lh.Id}>
+
+                                                    <td>{lh.formattedCreatedDate}</td>
+                                                    <td>{lh.AWB_Number__c}</td>
+                                                    <td>{lh.Finalized_Linehaul_Number__c}</td>
+                                                    <td>{lh.Name}</td>
+                                                    <td>{lh.Vehicle_Number__c}</td>
+                                                    <td>{lh.Total_Number_of_Airline_Packages__c}</td>
+                                                    <td>{lh.No_of_Shipment_Notes__c}</td>
+                                                    <td>{lh.No_of_Package__c}</td>
+                                                    <td>{lh.Origin__c}</td>
+                                                   
+                                                    <td>
+                                                        <template if:true={lh.Destination__c}>
+                                                            {lh.Destination__c}
+                                                        </template>                                                    
+                                                    </td>
+                                                    <td>{lh.Linehaul_Type__c}</td>
+                                                    <!-- Add more columns as needed -->
+                                                </tr>
+                                            </template>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </lightning-card>
+                        </span>
+                    </div>
+                </template>
+                <!-- End of Linehaul template -->
+    
+        </lightning-card><br/><br/>
+    
+        <!--
+        <center>
+          <lightning-button variant="brand" label="Assign" title="titleName" onclick={assignShips}></lightning-button>   
+        </center> <template if:true={jobWindow}> -->
+        
+            <template if:true={jobWindow}>        
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_small">
+                <!--
+                <template if:true={spin}>
+                <div class="exampleHolder">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+                </template> -->
+    
+            <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Trip Allocation</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+    
+        <template if:true={jobWindow}>
+            <lightning-record-edit-form id="recordViewForm5"
+                                    record-id="" 
+                                    object-api-name="FleetXJob__c"                                
+                                    onsuccess={handleSuccess}>
+                            <lightning-messages></lightning-messages>
+                               <div class="slds-form-element">
+                <lightning-input-field field-name="Vehicle_Number__c"  variant="label-stacked" label="Vehicle Number"></lightning-input-field>
+            </div>
+            <!-- Driver -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="FleetX_Driver__c" required="true" variant="label-stacked" label="Driver"></lightning-input-field>
+            </div>
+            <!-- Route Name -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="FleetX_RouteName__c" variant="label-stacked" label="Route Name"></lightning-input-field>
+            </div>
+            <!-- Escorter -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="Escorter1__c" value={escorterId} required="true" variant="label-stacked" label="Escorter"></lightning-input-field>
+            </div>
+            <!-- Gunmen -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="FleetX_Gunmen__c" required="true" variant="label-stacked" label="Gunmen"></lightning-input-field>
+            </div>
+            <!-- Loader 1 -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="Loader_1__c" variant="label-stacked" label="Loader 1"></lightning-input-field>
+            </div>
+            <!-- Custodian 2 -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="Custodian_2__c" value={escorterId} variant="label-stacked" label="Custodian 2"></lightning-input-field>
+            </div>
+            <!-- Driver 2 -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="Driver_2__c" value={escorterId} variant="label-stacked" label="Driver 2"></lightning-input-field>
+            </div>
+            <!-- Armed Guard 2 -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="Armed_Guard_2__c" variant="label-stacked" label="Armed Guard 2"></lightning-input-field>
+            </div>
+            <!-- Loader 2 -->
+            <div class="slds-form-element">
+                <lightning-input-field field-name="Loader_2__c" variant="label-stacked" label="Loader 2" placeholder="Enter loader 2's name"></lightning-input-field>
+            </div>
+            <!-- Schedule Departure -->
+            
+                <lightning-input-field field-name="scheduleDeparture__c" value={currentDateTime} variant="label-stacked" label="Schedule Departure"></lightning-input-field>
+                
+                         <div class="c-container slds-align_absolute-center">
+                            <lightning-layout vertical-align="center" class="x-large">
+                                <lightning-layout-item flexibility="auto" padding="around-small">
+                                    <div class="custom-box">
+                                        <lightning-button variant="brand" type="submit" label="Save"></lightning-button> 
+                                    </div>
+                                </lightning-layout-item>
+                                <lightning-layout-item flexibility="auto" padding="around-small">
+                                    <div class="custom-box">
+                                        <lightning-button variant="brand" label="Cancel" onclick={closeModal}></lightning-button>
+                                       <!-- <button variant="destructive" class="slds-button slds-button_brand"  onclick={closeModal}>Cancel</button>
+                                        -->
+                                    </div>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                </div> 
+                
+        </lightning-record-edit-form> 
+                </template>                
+                </div>
+                <!--
+                <div class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={closeModal}>Cancel</button>
+                <button class="slds-button slds-button_brand" aria-label="Save" onclick={saveJob}>Save</button>
+                </div> -->
+            </div>
+            </section>
+        </template>
+    </template>

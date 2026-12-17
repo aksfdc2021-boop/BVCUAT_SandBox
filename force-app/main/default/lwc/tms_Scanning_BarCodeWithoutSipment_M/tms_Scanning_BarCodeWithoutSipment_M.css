@@ -1,0 +1,15 @@
+:host .slds-welcome-mat__tiles{
+    background: rgb(243, 243, 243) !important;
+}
+
+:host .slds-welcome-mat__tile-title{
+    padding: 0px;
+    margin: 0px;
+}
+.customers th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}

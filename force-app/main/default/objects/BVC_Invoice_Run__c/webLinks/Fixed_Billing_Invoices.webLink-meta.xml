@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fixed_Billing_Invoices</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Fixed Billing Invoices</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/flow/Fixed_Billing_Invoice_Scheduler?InvoiceRunId={!BVC_Invoice_Run__c.Id}&amp;AccountId={!BVC_Invoice_Run__c.Customer__c}</url>
+</WebLink>

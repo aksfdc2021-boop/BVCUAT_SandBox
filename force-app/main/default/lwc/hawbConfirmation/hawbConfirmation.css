@@ -1,0 +1,109 @@
+.page-header {
+    background: linear-gradient(90deg, #1b96ff, #0d47a1); 
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center; 
+    color: white;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.filter-box {
+    background: #f4f6f9;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.info-box {
+    background: #fff7e6;
+    padding: 10px;
+    margin-top: 10px;
+    border-left: 4px solid #ffb75d;
+    font-size: 12px;
+}
+
+.table-card {
+    margin-top: 15px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+
+    font-weight: 600;
+
+    background: #ffffff !important;   
+    color: #e80f0f !important;           
+    border-bottom: 1px solid #ddd;
+}
+
+.count-badge {
+    background: #eef;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 10px;
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.custom-table th,
+.custom-table td {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+}
+
+.total-bar {
+    background: #04379e;
+    color: white;
+    padding: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.button-row {
+    padding: 10px;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.status-pill {
+    float: right;
+    background: #f4e3c1;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+.badge-yes {
+    background: #d4f4dd;
+    color: #1a7f37;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-no {
+    background: #fde2e2;
+    color: #c62828;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+}

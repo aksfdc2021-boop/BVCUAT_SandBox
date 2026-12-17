@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mobile_Number_Sould_Be_Ten_Digit</fullName>
+    <active>false</active>
+    <errorConditionFormula>OR(
+  ISBLANK(MobilePhone),
+  NOT(LEFT(MobilePhone, 3) = &apos;+91&apos;)
+)</errorConditionFormula>
+    <errorDisplayField>MobilePhone</errorDisplayField>
+    <errorMessage>The Mobile Number Should Start with &quot;+91&quot;</errorMessage>
+</ValidationRule>

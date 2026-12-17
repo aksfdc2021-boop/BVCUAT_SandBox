@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Code__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    ISBLANK(BVCOrder__r.BVC_CB_PreTaxBill__c),
+    Shipment__r.Product_Code__c,
+    IF(
+        NOT(ISBLANK(BVC_CB_PreTaxBillDetails__c)),
+        BVC_CB_PreTaxBillDetails__r.BVC_CB_Product_Code__c,
+        IF(
+            NOT(ISBLANK(BVCOrder__r.Vault_Shipmet__c)),
+            &quot;BVCVAULT&quot;,
+            &quot;&quot;
+        )
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Product Code</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

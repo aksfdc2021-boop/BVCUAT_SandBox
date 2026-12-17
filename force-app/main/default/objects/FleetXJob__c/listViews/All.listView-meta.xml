@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>jobName__c</columns>
+    <columns>RouteName__c</columns>
+    <columns>FleetX_RouteName__c</columns>
+    <columns>Transport_Type__c</columns>
+    <columns>scheduleDeparture__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Vehicle_Number__c</columns>
+    <columns>vehicleNumber__c</columns>
+    <columns>Private_Vehicle_Number__c</columns>
+    <columns>Job_Id__c</columns>
+    <columns>Job_Status__c</columns>
+    <columns>FleetX_RoutesName__c</columns>
+    <columns>integrationstatus__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

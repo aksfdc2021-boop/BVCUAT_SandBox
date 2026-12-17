@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_BVCCreditNote</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>New BVCCreditNote</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <url>/lightning/o/BVCCreditNote__c/new?defaultFieldValues=Account__c={!BVCInvoice__c.AccountId__c},Credit_Note_Date__c={!TEXT(TODAY())},Bill_To_Contact__c={!BVCInvoice__c.Bill_To_ContactId__c},BVC_Branch__c={!BVCInvoice__c.BVC_BranchId__c},BVC_Billing_Entity__c={!BVCInvoice__c.BVC_Billing_EntityId__c},Hub__c={!BVCInvoice__c.BVC_BranchId__c},Customer__c={!BVCInvoice__c.AccountId__c},
+Billing_Address__c={!BVCInvoice__c.Billing_AddressId__c},BVCInvoice__c={!BVCInvoice__c.Id},Status__c={!&apos;Draft&apos;},Address_Book__c={!BVCInvoice__c.Billing_AddressId__c},BVC_Entity__c={!BVCInvoice__c.BVC_EntityId__c},
+BVC_LegalEntity__c={!BVCInvoice__c.BVC_LegalEntityId__c}</url>
+</WebLink>

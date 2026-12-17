@@ -1,0 +1,142 @@
+<template>
+    <!-- ACCESS CONTROL -->
+    <template if:false={isAllowed}>
+        <div class="error-panel">You are not authorized for IEShip</div>
+    </template>
+
+    <template if:true={isAllowed}>
+
+        <!-- SPINNER -->
+        <template if:true={isLoading}>
+            <lightning-spinner></lightning-spinner>
+        </template>
+
+<lightning-card title="IEShip Console">
+
+<!-- ================= HEADER ================= -->
+<div class="section">
+<h2>Shipment Entry Details</h2>
+
+<div class="grid">
+
+<div>
+<lightning-input label="Job No" disabled></lightning-input>
+<lightning-combobox label="BR" options={brOptions} data-field="BR__c" onchange={handleChange}></lightning-combobox>
+<lightning-combobox label="Origin" options={originOptions} data-field="Origin__c" onchange={handleChange}></lightning-combobox>
+<lightning-combobox label="Port Code" options={portOptions} data-field="Port__c" onchange={handlePortChange}></lightning-combobox>
+<lightning-input type="date" label="HAWB Date" value={today}></lightning-input>
+<lightning-input type="date" label="MAWB Date" value={today}></lightning-input>
+<lightning-textarea label="Remark" data-field="Remark__c" onchange={handleChange}></lightning-textarea>
+</div>
+
+<div>
+<lightning-input label="HAWB No" disabled></lightning-input>
+<lightning-input type="date" label="Job Date" value={today}></lightning-input>
+<lightning-combobox label="Partner" options={partnerOptions} onchange={handlePartner}></lightning-combobox>
+<lightning-input label="Port Name" value={portName} disabled></lightning-input>
+<lightning-input label="MAWB No" data-field="MAWB_No__c" onchange={handleChange}></lightning-input>
+<lightning-combobox label="Service Network" options={serviceOptions} data-field="Service__c" onchange={handleChange}></lightning-combobox>
+</div>
+
+</div>
+</div>
+
+<!-- ================= PRODUCT ================= -->
+<div class="section">
+<h2>Product</h2>
+<div class="grid">
+<lightning-input label="BVC Product" data-field="Product__c" onchange={handleChange}></lightning-input>
+<lightning-input label="Description" data-field="Description__c" onchange={handleChange}></lightning-input>
+</div>
+</div>
+
+<!-- ================= SHIPPER ================= -->
+<div class="section">
+<h2>Shipper</h2>
+<div class="grid">
+<!-- Shipper LOOKUP -->
+<c-custom-lookup-for-i-e-ship obj-name="Account" filter-field="Name" object-search="Shipper" filter-type="Shipping" onselect={handleCustomerSelect}></c-custom-lookup-for-i-e-ship>
+<!-- Shipper Address LOOKUP -->
+<c-custom-lookup-for-i-e-ship obj-name="AddressBook__c" filter-field="Name" object-search="Address" parent-field-name="Account__c" parent-field-value={selectedCustomerId} onselect={handleAddressSelect}></c-custom-lookup-for-i-e-ship>
+<lightning-input label="GST"></lightning-input>
+<lightning-input label="Notify"></lightning-input>
+</div>
+</div>
+
+<!-- ================= CONSIGNEE ================= -->
+<div class="section">
+<h2>Consignee</h2>
+<div class="grid">
+
+<!-- Consignee LOOKUP -->
+<c-custom-lookup-for-i-e-ship obj-name="Account" filter-field="Name" object-search="Consignee" filter-type="Shipping" onselect={handleCustomerSelect}></c-custom-lookup-for-i-e-ship>
+<!-- Consignee Address LOOKUP -->
+<c-custom-lookup-for-i-e-ship obj-name="AddressBook__c" filter-field="Name" object-search="Address" parent-field-name="Account__c" parent-field-value={selectedCustomerId} onselect={handleAddressSelect}></c-custom-lookup-for-i-e-ship>
+<lightning-input label="Bank"></lightning-input>
+<!-- Consignee LOOKUP -->
+<c-custom-lookup-for-i-e-ship obj-name="Account" filter-field="Name" object-search="Bill To" filter-type="Billing" onselect={handleCustomerSelect}></c-custom-lookup-for-i-e-ship>
+</div>
+</div>
+
+<!-- ================= INVOICE ================= -->
+<div class="section">
+<h2>Invoice & Weight</h2>
+<div class="grid">
+<lightning-input label="Net Weight" data-field="Net_Weight__c" onchange={handleChange}></lightning-input>
+<lightning-input label="Gross Weight" data-field="Gross__c" onchange={handleChange}></lightning-input>
+<lightning-input label="Pkgs" data-field="Pkgs__c" onchange={handleChange}></lightning-input>
+<lightning-combobox label="Insurance" options={insuranceOptions} data-field="Insurance__c" onchange={handleChange}></lightning-combobox>
+<lightning-input label="Policy No" data-field="Policy__c" onchange={handleChange}></lightning-input>
+<lightning-input label="Tracking No" data-field="Tracking__c" onchange={handleChange}></lightning-input>
+</div>
+</div>
+
+<!-- ================= FINANCIAL ================= -->
+<div class="section">
+<h2>Financial</h2>
+<div class="grid">
+<lightning-input label="CIF ₹" value={financial.cif}></lightning-input>
+<lightning-input label="Freight" value={financial.freight}></lightning-input>
+<lightning-input label="Total" value={financial.total}></lightning-input>
+</div>
+</div>
+
+<!-- ================= CHARGES ================= -->
+<div class="section">
+<h2>Charges</h2>
+
+<table class="slds-table slds-table_bordered">
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+<th>Amount</th>
+<th></th>
+</tr>
+</thead>
+
+<tbody>
+<template for:each={charges} for:item="c">
+<tr key={c.id}>
+<td><lightning-input value={c.code} data-id={c.id} onchange={handleCharge}></lightning-input></td>
+<td><lightning-input value={c.desc} data-id={c.id} onchange={handleCharge}></lightning-input></td>
+<td><lightning-input type="number" value={c.amount} data-id={c.id} onchange={handleCharge}></lightning-input></td>
+<td><lightning-button label="X" data-id={c.id} onclick={deleteCharge}></lightning-button></td>
+</tr>
+</template>
+</tbody>
+</table>
+
+<lightning-button label="Add Charge" onclick={addCharge}></lightning-button>
+
+</div>
+
+<!-- ================= ACTIONS ================= -->
+<div class="footer">
+<lightning-button variant="brand" label="Create Shipment" onclick={save}></lightning-button>
+</div>
+
+</lightning-card>
+    </template>
+
+</template>

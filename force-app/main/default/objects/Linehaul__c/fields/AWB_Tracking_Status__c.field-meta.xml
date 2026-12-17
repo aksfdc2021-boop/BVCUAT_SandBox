@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AWB_Tracking_Status__c</fullName>
+    <defaultValue>&quot;Booked&quot;</defaultValue>
+    <label>AWB Tracking Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Booked</fullName>
+                <default>false</default>
+                <label>Booked</label>
+            </value>
+            <value>
+                <fullName>Accepted</fullName>
+                <default>false</default>
+                <label>Accepted</label>
+            </value>
+            <value>
+                <fullName>Manifested</fullName>
+                <default>false</default>
+                <label>Manifested</label>
+            </value>
+            <value>
+                <fullName>Departed</fullName>
+                <default>false</default>
+                <label>Departed</label>
+            </value>
+            <value>
+                <fullName>Arrived</fullName>
+                <default>false</default>
+                <label>Arrived</label>
+            </value>
+            <value>
+                <fullName>Delivered</fullName>
+                <default>false</default>
+                <label>Delivered</label>
+            </value>
+            <value>
+                <fullName>Delivered Saved</fullName>
+                <default>false</default>
+                <label>Delivered Saved</label>
+            </value>
+            <value>
+                <fullName>Offloaded</fullName>
+                <default>false</default>
+                <label>Offloaded</label>
+            </value>
+            <value>
+                <fullName>Voided</fullName>
+                <default>false</default>
+                <label>Voided</label>
+            </value>
+            <value>
+                <fullName>Return to Shipper</fullName>
+                <default>false</default>
+                <label>Return to Shipper</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

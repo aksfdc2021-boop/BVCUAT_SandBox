@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Actual_date_and_time_validation</fullName>
+    <active>true</active>
+    <description>Actual date and time should not be greater than current date and time.</description>
+    <errorConditionFormula>Actual_Delivery_Date_and_Time__c &gt;  NOW()</errorConditionFormula>
+    <errorDisplayField>Actual_Delivery_Date_and_Time__c</errorDisplayField>
+    <errorMessage>Delivery date should not be greater than the current date.</errorMessage>
+</ValidationRule>

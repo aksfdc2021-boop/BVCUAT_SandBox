@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>you_cannot_create_credit_note</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF(
+AND(ISNEW(), DATEVALUE( BVCInvoice__r.CreatedDate)&lt; DATE(2022,03,31) ),
+true, false)</errorConditionFormula>
+    <errorMessage>You can&apos;t generate Credit note if invoice has created prior to 31-03-2022.</errorMessage>
+</ValidationRule>

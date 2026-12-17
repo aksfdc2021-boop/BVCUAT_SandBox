@@ -1,0 +1,618 @@
+<template>
+    <template lwc:if={showMainWindow}>
+    <lightning-card  variant="Narrow"  title="Trip Allocation" icon-name="standard:account">
+          <div class="slds-grid slds-gutters centeralign">
+              <div class="slds-col">
+                <span>
+                  <!--lightning-button label="Route Assign" variant="brand" class={activeButton} onclick={handleAssignControl}></lightning-button>-->
+                </span>
+              </div>
+              <div class="slds-col">
+                <span>
+                  <!--lightning-button label="ReAssign" variant="brand" class={activeButton1} onclick={handleReAssignControl}></lightning-button-->
+                </span>
+              </div>
+          </div>
+  
+      <div class="slds-grid slds-grid_pull-padded-medium slds-m-around_x-large">
+        <div class="slds-col slds-p-horizontal_medium">
+          <span>
+              <lightning-select name="select Option"  label="Choose"  value={selectedOption} 
+                  options={options} onchange={handleChange} required >
+              </lightning-select>
+          </span>
+        </div>
+        <div class="slds-col slds-p-horizontal_medium">
+          <span>
+              <template if:true={pickupWindow}>
+                  <lightning-record-edit-form id="recordViewForm" record-id=""  object-api-name="Pickup__c">
+                      <lightning-messages></lightning-messages>
+                      <lightning-input-field field-name="Shipper_Name__c" name="customer" value={selectedAc} onchange={changeValue}></lightning-input-field>
+                  </lightning-record-edit-form>
+              </template>
+              <template if:true={shipmentWindow}>
+                  <lightning-input type="text"  label="Search By Route" name="ssn" value={selectedAc} onchange={changeValue}></lightning-input>
+              </template>
+              <template if:true={linehaulWindow}>
+                  <lightning-input type="text"  label="Search Finalised Number" name="FLNumber" value={selectedAc} onchange={changeValue}></lightning-input>
+              </template>
+          </span>
+        </div>     
+      </div>
+      <!--  Changed the Assign Button  -->
+      <div class="slds-grid slds-gutters centeralign">
+        <div class="slds-col">
+            <span>
+                <center>
+                    <template if:true={pickupWindow}>
+                        <lightning-button variant="brand" label="Pickup Route Assign" title="titleName" onclick={showJobWindowOn}></lightning-button>
+                    </template>   
+                    <template if:true={shipmentWindow}>
+                        <lightning-button variant="brand" label="Delivery Escorter Assign" title="titleName" onclick={showJobWindowOn}></lightning-button>
+                    </template> 
+                    <template if:true={linehaulWindow}>
+                        <lightning-button variant="brand" label="Line Haul Route Assign" title="titleName" onclick={showJobWindowOn}></lightning-button>
+                    </template> 
+                    <template if:true={AirportlWindow}>
+                        <lightning-button variant="brand" label="Airport Route Assign" title="titleName" onclick={showJobWindowOn}></lightning-button>
+                    </template>        
+                </center>
+            </span>
+        </div>
+        <template if:true={shipmentWindow}>
+        <div class="slds-col">
+            <span>                
+                <lightning-button variant="brand" label="Bulk Delivery Assign" title="BDAs" onclick={showBulkDelWindow}></lightning-button>                
+            </span>
+        </div>
+        </template>        
+        <div class="slds-col">
+            <span>
+                <lightning-button variant="brand" label="Create Job" title="titleName" onclick={createJobUpdated}></lightning-button>
+            </span>
+        </div>    
+    </div>
+      <!--    -->
+      <template if:true={pickupWindow}>      
+        <div  class="slds-m-around_x-large">
+          <lightning-card title="Pickups List">  
+              <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                  <thead>
+                      <tr class="slds-line-height_reset">
+                          <th class="" scope="col"> <div class="slds-truncate" title="Name">Select</div> </th>                    
+                          <th class="" scope="col"> <div class="slds-truncate" title="Name">Pickup Id</div> </th>
+                          <th class="" scope="col"> <div class="slds-truncate" >Shipper Account</div> </th>
+                          <th class="" scope="col"> <div class="slds-truncate" >Shipper Address</div> </th>                
+                          <th class="" scope="col"> <div class="slds-truncate" >Shipper City</div> </th>
+                          <th class="" scope="col"> <div class="slds-truncate" >Route Number</div> </th>    
+                      </tr>
+                  </thead>
+                  <tbody>         
+                     <template if:true={allPickups}>                    
+                        <template for:each={allPickups} for:item="pk">
+                              <tr key={pk.Id}>
+                                  <td>
+                                      <div key={pk.Id} class="slds-p-vertical_small slds-grid slds-align_absolute-center">
+                                          <input type={checkkBOxRadio} name="record" value={pk.Id} onchange={handlecheckbox} />
+                                          <span class="slds-m-left_small">{pk.Name}</span>
+                                      </div>
+                                  </td>
+                                  <td> {pk.Name}</td>
+                                  <td> {pk.Shipper_Name__r.Name} </td>
+                                  <td> {pk.Shipper_Address__r.Name} </td>
+                                  <td> {pk.Shipper_Address__r.CITY__c} </td>
+                                  <td> 
+                                      <template if:true={pk.Pickup_Route_Number__c}> {pk.Pickup_Route_Number__r.Name} </template>
+                                  </td>
+                              </tr>    
+                        </template>
+                     </template>
+                  </tbody>
+              </table>
+          </lightning-card>
+        </div>
+      </template>
+      <template if:true={shipmentWindow}>    
+       <div  class="slds-m-around_x-large">
+          <lightning-card title="Delivery List">  
+              <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                  <thead>
+                      <tr class="slds-line-height_reset">
+                          <th class="" scope="col"> <div class="slds-truncate" >
+                            <lightning-input type="checkbox" label="Select All" onchange={handleSelectAllShipments} checked={allSelected}></lightning-input>
+                            </div> </th>                    
+                          <th class="" scope="col"> <div class="slds-truncate" title="Name">Escorter</div> </th>
+                          <th class="" scope="col"> <div class="slds-truncate" >Consignee Account</div> </th>
+                          <th class="" scope="col"> <div class="slds-truncate" >Dest Address</div> </th>                
+                          <th class="" scope="col"> <div class="slds-truncate" >Dest City</div> </th>
+                          <th class="" scope="col"> <div class="slds-truncate" >Route Number</div> </th>    
+                      </tr>
+                  </thead>
+                  <tbody>         
+                    <template if:true={allShipments}>                    
+                      <template for:each={allShipments} for:item="sh">
+                          <tr key={sh.Id}>
+                              <td>
+                                  <div key={sh.Id} class="slds-p-vertical_small slds-grid slds-align_absolute-center">
+                                          <input type={checkkBOxRadio} name="record" value={sh.Id} onchange={handlecheckbox} checked={sh.isSelected} />
+                                          <span class="slds-m-left_small">{sh.Shipping_Note_Number__c}</span>
+                                  </div> 
+                              </td>
+                              <td>
+                                <template lwc:if={sh.Delivery_Route_Assigned_To__c}>
+                                    {sh.Delivery_Route_Assigned_To__r.Name}
+                                </template>
+                              </td>
+                              <td>
+                                  <template if:true={sh.Consignee_Name_TMS__c}>  
+                                          {sh.Consignee_Name_TMS__r.Name} 
+                                  </template>
+                              </td>
+                              <td> 
+                                  <template if:true={sh.Destination_Address_Name__c}>
+                                          {sh.Destination_Address_Name__r.Name} 
+                                  </template>
+                              </td>
+                              <td> 
+                                  <template if:true={sh.Destination_Address_Name__c}>
+                                          {sh.Destination_Address_Name__r.CITY__c} 
+                                  </template>
+                              </td>                                                        
+                              <td> 
+                                  <template if:true={sh.Fleet_X_Routes__c}>
+                                          {sh.Fleet_X_Routes__r.Name}
+                                  </template>
+                              </td>
+                          </tr>    
+                      </template>
+                    </template>
+                  </tbody>
+              </table>
+          </lightning-card>
+      </div>   
+      </template>
+      <!-- Add template for Linehaul list -->
+       <template if:true={assignActive}>
+          <template if:true={linehaulWindow}>    
+              <div class="slds-col slds-p-horizontal_medium">
+                  <span>
+                      <lightning-card title="Linehaul List">
+                          <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                               <thead>
+                                  <tr class="slds-line-height_reset">
+                                      <th class="" scope="col"> 
+                                          <div class="slds-truncate" >Select</div> </th>   
+                                      <th class="" scope="col"> 
+                                          <div class="slds-truncate" title="Name">Finalised Linehaul Numbers </div>
+                                      </th>
+                                      <th class="" scope="col">
+                                          <div class="slds-truncate" title="Type">Next Destination</div>
+                                      </th>
+                                      <th class="" scope="col">
+                                          <div class="slds-truncate" title="Type"> Route </div>
+                                      </th>
+                                      <th class="" scope="col">
+                                          <div class="slds-truncate" title="Origin">Linehaul Type</div>
+                                      </th>
+                                      <!-- Add more columns as needed -->
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  <template if:true={allLinehauls}>
+                                      <template for:each={allLinehauls} for:item="lh">
+                                          <tr key={lh.Id}>
+                                              <td>
+                                                  <div key={lh.Id} class="slds-p-vertical_small slds-grid slds-align_absolute-center">
+                                                      <input type={checkkBOxRadio} name="record" value={lh.Id} onchange={handlecheckbox} />
+                                                      <span class="slds-m-left_small">{lh.Name}</span>
+                                                  </div> 
+                                              </td>
+                                              <td>{lh.AWB_Number__c}</td>
+                                              <td>{lh.Destination__c}</td>
+                                              <td>
+                                                  <template if:true={lh.Fleet_X_Routes__c}>
+                                                      {lh.Fleet_X_Routes__r.Name}
+                                                  </template>                                                    
+                                              </td>
+                                              <td>{lh.Linehaul_Type__c}</td>
+                                              <!-- Add more columns as needed -->
+                                          </tr>
+                                      </template>
+                                  </template>
+                              </tbody>
+                          </table>
+                      </lightning-card>
+                  </span>
+              </div>
+          </template>               
+      </template>
+      <!-- End of Linehaul template -->
+    </lightning-card><br/><br/>  
+    <!-- DISPLAYING TODAY ROUTES LIST -->
+<template lwc:if={showRouteList}>        
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-03" class="slds-modal slds-fade-in-open slds-modal_large">
+    <div class="slds-modal__container">
+        <button class="slds-button slds-button_icon slds-modal__close" onclick={closeShowRoutes}>
+        <span class="slds-assistive-text">Cancel and close</span>
+            <lightning-button
+            class="close-button" variant="base" icon-name="utility:close"
+            icon-position="center" label="Close" title="Close"  onclick={handleClose}>
+            </lightning-button>
+        </button>
+        <div class="slds-modal__header">
+        <h1 id="modal-heading-03" class="slds-modal__title slds-hyphenate" tabindex="-1">Job Creation</h1>
+        </div>
+        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-3">
+
+
+        <div  class="slds-m-around_x-large">
+        <template lwc:if={showrouteTable}>
+          <lightning-card title="Route List">        
+            <div>
+                <lightning-input name="search"
+                label="Search Route"
+                type="search"
+                onchange={getTodayPickupRecordsbyName}
+                ></lightning-input>
+            </div>   
+            <template lwc:if={showroutesOptions} >
+              <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                  <thead>
+                      <tr class="slds-line-height_reset">
+                          <th class="" scope="col"> <div class="slds-truncate" title="Name">Select</div> </th>                    
+                          <th class="" scope="col"> <div class="slds-truncate" >Route Name</div> </th>                           
+                      </tr>
+                  </thead>
+                  <tbody>         
+                     <template if:true={TodayPickupRouteList}>                    
+                        <template for:each={TodayPickupRouteList} for:item="pk">
+                              <tr key={pk}>
+                                  <td>
+                                      <div key={pk} class="slds-p-vertical_small slds-grid slds-align_absolute-center">
+                                          <input type="radio" name="record" value={pk} onchange={routeSelect} />
+                                         <!-- <span class="slds-m-left_small">{pk.Name}</span> -->
+                                      </div>
+                                  </td>
+                                  <td> {pk}</td>
+                              </tr>    
+                        </template>
+                     </template>
+                  </tbody>
+              </table>
+            </template>
+            <template lwc:else>
+                <div class="slds-grid slds-grid_align-center">
+                        No Routes Found
+                </div>
+            </template>           
+          </lightning-card>
+        </template>
+        <!-- EDN OF DSPLAYING TODAY ROUTES LIST -->
+        <!-- JOB CREATION WINDOW NEW-->
+   <template lwc:if={showJobWindow}>
+            <div class="slds-grid slds-gutters slds-m-bottom_x-large">
+                <div class="slds-col">
+                    <span> 
+                        <lightning-select
+                            name="select Option"  label="Transport Type"  value={selectedTRansportType} options={transportTypeOptions} onchange={handleChangeTransportType} required >
+                        </lightning-select>
+                    </span>
+                </div>
+            </div>   
+                <!--
+                <lightning-input type="toggle" label="Outside Vehicle" name="outVehicle" onchange={vehiclechange}></lightning-input><br/>
+                <template lwc:if={showPrivateVehicle}>
+                <lightning-input-field field-name="Other_Private_Vehicle__c	"  name ="PvtVehicleNumber" value={privateVehicleNumber} onchange={changeValues}
+                            variant="label-stacked" required ></lightning-input-field>
+                </template>
+                <template lwc:else>
+                    <lightning-input-field field-name="Vehicle_Number__c"  name ="vehicleNumber" value={vehicleNumber} onchange={changeValues}
+                            variant="label-stacked" required ></lightning-input-field>
+                </template>
+                -->
+            <template lwc:if={vehicleShowWindow}>
+                <lightning-record-edit-form record-id=""  object-api-name="FleetXJob__c" >
+                    <div class="slds-form-element">            
+                    <lightning-input-field field-name="Vehicle_Number__c"  name ="vehicleNumber" value={vehicleNumber} onchange={changeValues}
+                                    variant="label-stacked" required ></lightning-input-field>
+                    </div>
+                    <template lwc:if={showDates}>
+                        <div class="slds-form-element">
+                        <lightning-input type="time" name="input5" label="Pre Scheduled departure time" disabled
+                            value={depTime}></lightning-input>                        
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning-input type="time" name="input5" label="Pre Scheduled Arrival time" disabled
+                            value={arvlTime}></lightning-input>
+                        </div>                    
+                    </template> 
+                    <div class="slds-form-element">
+                            <lightning-input-field field-name="Start_KM__c"  name ="Start_KM" value={Start_KM} onchange={changeValues}
+                                    variant="label-stacked" required ></lightning-input-field>
+                    </div>
+                    <div class="slds-form-element">
+                            <lightning-input-field field-name="End_KM__c"  name ="End_KM" value={End_KM} onchange={changeValues}
+                                    variant="label-stacked"></lightning-input-field>
+                    </div>  
+                </lightning-record-edit-form>
+                <template lwc:if={outsideVeh}>                     
+                            <!-- Escorter -->
+                    <div class="slds-form-element">
+                        <template lwc:if={showEscorter}> 
+                        <lightning-input-field field-name="Escorter__c"  name ="Escorter" 
+                            value={Escorter}  variant="label-stacked" required >
+                        </lightning-input-field> 
+                        </template>
+                        <template lwc:else> 
+                            <c-custom-lookup obj-name='FleetX_People__c' object-search='Escorter' 
+                            filter-field='Name' filterfield-1='People_userType__c' ff-one-value='Escorter'
+                            onselect={handleLookupSelect} field-label='createdEscorter' user-city={hubCity} >
+                            </c-custom-lookup>                            
+                        </template>
+                        
+                    </div>                    
+                    <!-- Outside Driver1 -->
+                        <lightning-input type="text" label="Outside Driver" name ="outDriver" value={outDriver} onchange={changeValues}></lightning-input>
+                    <!-- Outside Driver2 -->
+                        <lightning-input type="text" label="Outside Driver2" name ="outDriver2" value={outDriver2} onchange={changeValues}></lightning-input>
+                    
+                    <!-- Outside Gunmen1 -->
+                        <lightning-input type="text" label="Outside GunMen" name ="outGunmen" value={outGunmen} onchange={changeValues}></lightning-input>
+                    <!-- Outside Gunmen2 --> 
+                        <lightning-input type="text" label="Outside Gunmen2" name ="outGunmen2" value={outGunmen2} onchange={changeValues}></lightning-input>
+                        <br/>                     
+                    </template>
+                    <template lwc:else>
+
+                    <!-- Driver -->
+                    <div class="slds-form-element"> 
+                                <c-custom-lookup obj-name='FleetX_People__c' object-search='Driver' 
+                                    filter-field='Name' filterfield-1='People_userType__c' ff-one-value='DRIVER'
+                                    onselect={handleLookupSelect} field-label='createdriver' user-city={hubCity} >
+                                </c-custom-lookup>
+                    </div>
+                    <!-- Gunmen -->
+                    <div class="slds-form-element"> 
+                        
+                        <c-custom-lookup obj-name='FleetX_People__c' object-search='Gunmen' 
+                            filter-field='Name' filterfield-1='People_userType__c' ff-one-value='Gunman'
+                            onselect={handleLookupSelect} field-label='createdFleetX_Gunmen' user-city={hubCity} >
+                        </c-custom-lookup>            
+                    </div><br/>
+
+                            <!-- Escorter -->
+                    <div class="slds-form-element">
+                        <template lwc:if={showEscorter}>  
+                        <lightning-input-field field-name="Escorter__c"  name ="Escorter" 
+                            value={Escorter}  variant="label-stacked" required >
+                        </lightning-input-field>
+                            
+                        </template>
+                        <template lwc:else> 
+                            <c-custom-lookup obj-name='FleetX_People__c' object-search='Escorter' 
+                            filter-field='Name' filterfield-1='People_userType__c' ff-one-value='Escorter'
+                            onselect={handleLookupSelect} field-label='createdEscorter' user-city={hubCity} >
+                            </c-custom-lookup>
+                            <lightning-record-edit-form record-id=""  object-api-name="FleetXJob__c" >                                    
+                            <lightning-input-field field-name="Delivery_Escorter__c"  name ="DEl_ES" value={DEl_ES} onchange={changeValues}
+                                variant="label-stacked" disabled>
+                            </lightning-input-field> 
+
+                            </lightning-record-edit-form>
+                        </template>
+                    </div>
+
+                </template> 
+                <br/>
+                <!-- Loader 1 -->
+                <div class="slds-form-element">
+                    <c-custom-lookup obj-name='FleetX_People__c' object-search='Loader_1' 
+                        filter-field='Name' filterfield-1='People_userType__c' ff-one-value='Loader'
+                        onselect={handleLookupSelect} field-label='createdLoader_1'  user-city={hubCity} >
+                    </c-custom-lookup>
+                </div> <br/> <!--  FIRST 4 COMPLETED    -->
+                <!-- Driver 2 -->
+                <div class="slds-form-element"> 
+                        <c-custom-lookup obj-name='FleetX_People__c' object-search='Loader 2' 
+                        filter-field='Name' filterfield-1='People_userType__c' ff-one-value='Loader'
+                        onselect={handleLookupSelect} field-label='createdLoader2' user-city={hubCity} >
+                    </c-custom-lookup> 
+                </div><br/>
+                <br/>            
+                    <!-- Armed Guard 2 -->
+                    <div class="slds-form-element"> 
+                            <c-custom-lookup obj-name='FleetX_People__c' object-search='Armed Guard 2' 
+                            filter-field='Name' filterfield-1='People_userType__c'  ff-one-value='Gunman'
+                            onselect={handleLookupSelect} field-label='createdArmedGuard2' user-city={hubCity} >
+                        </c-custom-lookup> 
+                    </div><br/>
+                    <!-- Loader 2 -->
+                    <div class="slds-form-element"> 
+                            <c-custom-lookup obj-name='FleetX_People__c' object-search='Driver 2' 
+                            filter-field='Name' ff-one-value='DRIVER' filterfield-1='People_userType__c'
+                            onselect={handleLookupSelect} field-label='createdDriver2' user-city={hubCity} >
+                        </c-custom-lookup> 
+                    </div><br/>
+                <!-- Custodian 2 -->
+                <div class="slds-form-element"> 
+                    <c-custom-lookup obj-name='FleetX_People__c' object-search='Custodian 2' 
+                        filter-field='Name' filterfield-1='People_userType__c' ff-one-value='Escorter'
+                        onselect={handleLookupSelect} field-label='createdCustodian2' user-city={hubCity} >
+                    </c-custom-lookup> 
+                </div>
+            </template>
+            <template lwc:else>
+            <!-- Escorter -->
+            <div class="slds-form-element">
+                <template lwc:if={showEscorter}> 
+                <lightning-input-field field-name="Escorter__c"  name ="Escorter" 
+                    value={Escorter}  variant="label-stacked" required >
+                </lightning-input-field>
+                </template>
+                <template lwc:else> 
+                    <c-custom-lookup obj-name='FleetX_People__c' object-search='Escorter' 
+                    filter-field='Name' filterfield-1='People_userType__c' ff-one-value='Escorter'
+                    onselect={handleLookupSelect} field-label='createdEscorter' user-city={hubCity} >
+                    </c-custom-lookup>
+                </template>
+            </div>
+                <!-- Custodian 2 -->
+            <div class="slds-form-element"> 
+                <c-custom-lookup obj-name='FleetX_People__c' object-search='Custodian 2' 
+                    filter-field='Name' filterfield-1='People_userType__c' ff-one-value='Escorter'
+                    onselect={handleLookupSelect} field-label='createdCustodian2' user-city={hubCity} >
+                </c-custom-lookup> 
+            </div>
+            <!-- Gunmen -->
+            <div class="slds-form-element"> 
+                
+                <c-custom-lookup obj-name='FleetX_People__c' object-search='Gunmen' 
+                    filter-field='Name' filterfield-1='People_userType__c' ff-one-value='Gunman'
+                    onselect={handleLookupSelect} field-label='createdFleetX_Gunmen' user-city={hubCity} >
+                </c-custom-lookup>            
+            </div><br/>
+
+            </template>
+            <lightning-input type="datetime-local" name="scheduleDeparture" label="Origin Departure" time-zone="IST"
+                                            onchange={changeValues} value={scheduleDeparture}></lightning-input>
+                    
+    </template>
+        <!-- JOB CFEATION WINDOW NEW ENDS-->
+        </div>
+
+        </div>
+            <div class="slds-modal__footer">
+            <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={closeShowRoutes}>Cancel</button>
+            <template lwc:if={showrouteTable}>
+                <button class="slds-button slds-button_brand" onclick={nextScreen}>Proceed</button>
+            </template>
+            <template lwc:if={showJobWindow}>
+                <button class="slds-button slds-button_brand" onclick={saveFXJob} disabled={isButtonDisabled} >Save Job</button>
+            </template>
+
+            </div>
+        </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>
+    <!-- EDN OF MODAL WINDOW FOR ROUTES AND JOB -->
+
+<!-- uploading a file for Job -->
+    <template lwc:if={showFileWindow}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-05" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon customBTN" onclick={closeWindow}> CLOSE </button>
+            <div class="slds-modal__header">
+            <h1 id="modal-heading-05" class="slds-modal__title slds-hyphenate" tabindex="-1">Upload Job Start Photo</h1>
+            </div>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-5">
+
+                <lightning-card title="Upload Files">
+                        <lightning-input type="file" label="" name={CreatedjobRecordId}  
+                        accept={acceptedFormats} onchange={uploadJobPhoto} 
+                        multiple></lightning-input> 
+                        <div class="slds-text-align_center">
+                            <lightning-button variant="brand" label="Close" onclick={closeWindow}></lightning-button>
+                        </div>
+                </lightning-card>
+
+            </div>
+            </div>
+        </section> 
+
+    </template>
+
+    <template if:true={jobWindow}>        
+      <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_small">    
+        <div class="slds-modal__container">
+          <div class="slds-modal__header">
+              <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Trip Allocation</h1>
+          </div>
+          <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+              <template if:true={spin}>
+                  <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+              </template>                                                
+                      <template lwc:if={showSetRoute}>
+                        <!--
+                              <lightning-record-edit-form record-id=""  object-api-name="FleetXJob__c"  onsuccess={handleSuccess}>
+                                  <lightning-messages></lightning-messages>
+                                  <div class="slds-form-element">
+                                          <table>
+                                              <tr>
+                                                  <td> 
+                                                      Update Route on Job      
+                                                    <c-custom-lookup obj-name='Route_List__c' data-id="overview"
+                                                        object-search='Search Route' filter-field='Name'  
+                                                        onselect={handleLookupSelect} field-label='RouteName' >
+                                                    </c-custom-lookup>
+
+                                                  </td>                   
+                                              </tr>
+                                              <template if:true={routeRecords}>
+                                                  <div class="mar2">
+                                                  <template for:each={routeRecords} for:item="route" for:index="index">
+                                                      <tr key={route.Id}> <td colspan="2" > {route.Name}</td> </tr>
+                                                  </template>
+                                                  </div>
+                                              </template>
+                                          </table>
+                                  </div>                                  
+                                  <template if:true={isLoad}>
+                                      <lightning-spinner variant="brand" alternative-text="Loading" ></lightning-spinner>
+                                  </template>
+                                  <div class="c-container slds-align_absolute-center">
+                                      <lightning-layout vertical-align="center" class="x-large">
+                                          <lightning-layout-item flexibility="auto" padding="around-small">
+                                              <div class="custom-box">
+                                                  <lightning-button variant="brand" onclick={saveNewFXJob} label="Save Job">
+                                                  </lightning-button> 
+                                              </div>
+                                          </lightning-layout-item>
+                                          <lightning-layout-item flexibility="auto" padding="around-small">
+                                              <div class="custom-box">
+                                                  <lightning-button variant="brand" label="Cancel" onclick={closeModal}>                                                
+                                                  </lightning-button>
+                                              </div>
+                                          </lightning-layout-item>
+                                      </lightning-layout>
+                                  </div>                                 
+                              </lightning-record-edit-form>  --> 
+                            <lightning-record-edit-form record-id=""  object-api-name="Shipment__c" >
+
+                                <lightning-input-field  field-name="Delivery_Route_Assigned_To__c" onchange={changeDRValue}>
+                                </lightning-input-field>
+
+
+                                <div class="c-container slds-align_absolute-center">
+                                      <lightning-layout vertical-align="center" class="x-large">
+                                          <lightning-layout-item flexibility="auto" padding="around-small">
+                                              <div class="custom-box">
+                                                  <lightning-button variant="brand" onclick={updateDRouteAssigned} label="Save">
+                                                  </lightning-button> 
+                                              </div>
+                                          </lightning-layout-item>
+                                          <lightning-layout-item flexibility="auto" padding="around-small">
+                                              <div class="custom-box">
+                                                  <lightning-button variant="brand" label="Cancel" onclick={closeModal}>                                                
+                                                  </lightning-button>
+                                              </div>
+                                          </lightning-layout-item>
+                                      </lightning-layout>
+                                  </div>
+
+                            </lightning-record-edit-form>
+                      </template>                  
+          </div>
+        </div> 
+      </section>
+    </template> 
+    </template>
+    <template lwc:else>
+        <lightning-card>
+            <div class="slds-m-horizontal_large">
+            <lightning-button variant="brand" label="Trip Allocation" title="titleName" onclick={showTrip}></lightning-button>
+            </div>
+            <c-bulk-delivery-assign from-job-creation="yes"></c-bulk-delivery-assign>           
+        </lightning-card>
+    </template>
+  </template>

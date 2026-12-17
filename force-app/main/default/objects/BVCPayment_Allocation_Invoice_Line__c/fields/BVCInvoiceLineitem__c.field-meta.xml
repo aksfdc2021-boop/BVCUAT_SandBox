@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BVCInvoiceLineitem__c</fullName>
+    <label>BVCInvoiceLineitem</label>
+    <referenceTo>BVCQuoteLineItem__c</referenceTo>
+    <relationshipLabel>BVCPayment Allocations (Invoice Line)</relationshipLabel>
+    <relationshipName>BVCPayment_Allocations_Invoice_Line</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

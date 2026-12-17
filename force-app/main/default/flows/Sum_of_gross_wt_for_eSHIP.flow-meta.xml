@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>BVC_Service</name>
+        <label>BVC Service</label>
+        <locationX>974</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>eSHIP</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Product_Code__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>eSHIP</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_consumption_Valid</targetReference>
+            </connector>
+            <label>eSHIP</label>
+        </rules>
+        <rules>
+            <name>ValSHIP_n_SiverSHIP</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Product_Code__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>eSHIP</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Is_consumption_Valid</targetReference>
+            </connector>
+            <label>ValSHIP n SiverSHIP</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Copy_1_of_Is_consumption_Valid</name>
+        <label>Is consumption Valid?</label>
+        <locationX>1106</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Copy_1_of_Valid</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Valid</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_update_gross_wt_on_contract</targetReference>
+            </connector>
+            <label>Valid</label>
+        </rules>
+        <rules>
+            <name>Copy_1_of_Invalid</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Invalid</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_deduct_gross_wt_on_contract</targetReference>
+            </connector>
+            <label>Invalid</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_consumption_Valid</name>
+        <label>Is consumption Valid?</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Valid</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Valid</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_gross_wt_on_contract</targetReference>
+            </connector>
+            <label>Valid</label>
+        </rules>
+        <rules>
+            <name>Invalid</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Invalid</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>deduct_gross_wt_on_contract</targetReference>
+            </connector>
+            <label>Invalid</label>
+        </rules>
+    </decisions>
+    <description>made changes that will run only whn criteria meets</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>AddGrossweightValSHIP</name>
+        <dataType>Number</dataType>
+        <expression>(IF(
+   ISBLANK({!$Record.BVC_Contract__r.Total_Gross_Weight_eSHIP__c}),
+   0,
+   {!$Record.BVC_Contract__r.Total_Gross_Weight_eSHIP__c}
+)
++
+IF(
+   ISBLANK({!$Record.Gross_Weight_GMS__c}),
+   0,
+   {!$Record.Gross_Weight_GMS__c}
+))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>AddGrossWt</name>
+        <dataType>Number</dataType>
+        <expression>(IF(
+   ISBLANK({!$Record.BVC_Contract__r.Total_Gross_Weight_eSHIP__c}),
+   0,
+   {!$Record.BVC_Contract__r.Total_Gross_Weight_eSHIP__c}
+)
++
+IF(
+   ISBLANK({!$Record.Gross_Weight__c}),
+   0,
+   {!$Record.Gross_Weight__c}
+))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>AddNetWeight</name>
+        <dataType>Number</dataType>
+        <expression>(IF(
+   ISBLANK({!$Record.BVC_Contract__r.Total_Net_Weight_Eship__c}),
+   0,
+   {!$Record.BVC_Contract__r.Total_Net_Weight_Eship__c}
+)
++
+IF(
+   ISBLANK({!$Record.Net_Weight__c}),
+   0,
+   {!$Record.Net_Weight__c}
+))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>AddPackages</name>
+        <dataType>Number</dataType>
+        <expression>(IF(
+   ISBLANK({!$Record.BVC_Contract__r.Total_No_Of_Packages_Eship__c}),
+   0,
+   {!$Record.BVC_Contract__r.Total_No_Of_Packages_Eship__c}
+)
++
+IF(
+   ISBLANK({!$Record.No_Of_Packages__c}),
+   0,
+   {!$Record.No_Of_Packages__c}
+))</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>AddShipmentValue</name>
+        <dataType>Number</dataType>
+        <expression>(IF(
+   ISBLANK({!$Record.BVC_Contract__r.Total_Shipment_Value_eSHIP__c}),
+   0,
+   {!$Record.BVC_Contract__r.Total_Shipment_Value_eSHIP__c}
+)
++
+IF(
+   ISBLANK({!$Record.Shipment_Value__c}),
+   0,
+   {!$Record.Shipment_Value__c}
+))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>DeductGrossWeightValSHIP</name>
+        <dataType>Number</dataType>
+        <expression>(IF(
+   ISBLANK({!$Record.BVC_Contract__r.Total_Gross_Weight_eSHIP__c}),
+   0,
+   {!$Record.BVC_Contract__r.Total_Gross_Weight_eSHIP__c}
+)
+-
+IF(
+   ISBLANK({!$Record.Gross_Weight_GMS__c}),
+   0,
+   {!$Record.Gross_Weight_GMS__c}
+))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>DeductGrosswt</name>
+        <dataType>Number</dataType>
+        <expression>(IF(
+   ISBLANK({!$Record.BVC_Contract__r.Total_Gross_Weight_eSHIP__c}),
+   0,
+   {!$Record.BVC_Contract__r.Total_Gross_Weight_eSHIP__c}
+)
+-
+IF(
+   ISBLANK({!$Record.Gross_Weight__c}),
+   0,
+   {!$Record.Gross_Weight__c}
+))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>DeductNetWt</name>
+        <dataType>Number</dataType>
+        <expression>(IF(
+   ISBLANK({!$Record.BVC_Contract__r.Total_Net_Weight_Eship__c}),
+   0,
+   {!$Record.BVC_Contract__r.Total_Net_Weight_Eship__c}
+)
+-
+IF(
+   ISBLANK({!$Record.Net_Weight__c}),
+   0,
+   {!$Record.Net_Weight__c}
+))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>DeductPackages</name>
+        <dataType>Number</dataType>
+        <expression>(IF(
+   ISBLANK({!$Record.BVC_Contract__r.Total_No_Of_Packages_Eship__c}),
+   0,
+   {!$Record.BVC_Contract__r.Total_No_Of_Packages_Eship__c}
+)
+-
+IF(
+   ISBLANK({!$Record.No_Of_Packages__c}),
+   0,
+   {!$Record.No_Of_Packages__c}
+))</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>DeductShipmentValue</name>
+        <dataType>Number</dataType>
+        <expression>(IF(
+   ISBLANK({!$Record.BVC_Contract__r.Total_Shipment_Value_eSHIP__c}),
+   0,
+   {!$Record.BVC_Contract__r.Total_Shipment_Value_eSHIP__c}
+)
+-
+IF(
+   ISBLANK({!$Record.Shipment_Value__c}),
+   0,
+   {!$Record.Shipment_Value__c}
+))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>isNew</name>
+        <dataType>Boolean</dataType>
+        <expression>isNEW()</expression>
+    </formulas>
+    <interviewLabel>Sum of gross wt for eSHIP {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sum of gross wt for eSHIP</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Copy_1_of_deduct_gross_wt_on_contract</name>
+        <label>deduct gross wt on contract</label>
+        <locationX>1106</locationX>
+        <locationY>539</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.BVC_Contract__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Total_Gross_Weight_eSHIP__c</field>
+            <value>
+                <elementReference>DeductGrossWeightValSHIP</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Net_Weight_Eship__c</field>
+            <value>
+                <elementReference>DeductNetWt</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Shipment_Value_eSHIP__c</field>
+            <value>
+                <elementReference>DeductShipmentValue</elementReference>
+            </value>
+        </inputAssignments>
+        <object>BVC_Contract__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Copy_1_of_update_gross_wt_on_contract</name>
+        <label>update gross wt on contract</label>
+        <locationX>842</locationX>
+        <locationY>539</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.BVC_Contract__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Total_Gross_Weight_eSHIP__c</field>
+            <value>
+                <elementReference>AddGrossWt</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Net_Weight_Eship__c</field>
+            <value>
+                <elementReference>AddNetWeight</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Shipment_Value_eSHIP__c</field>
+            <value>
+                <elementReference>AddShipmentValue</elementReference>
+            </value>
+        </inputAssignments>
+        <object>BVC_Contract__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>deduct_gross_wt_on_contract</name>
+        <label>deduct gross wt on contract</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.BVC_Contract__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Total_Gross_Weight_eSHIP__c</field>
+            <value>
+                <elementReference>DeductGrosswt</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Net_Weight_Eship__c</field>
+            <value>
+                <elementReference>DeductNetWt</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_No_Of_Packages_Eship__c</field>
+            <value>
+                <elementReference>DeductPackages</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Shipment_Value_eSHIP__c</field>
+            <value>
+                <elementReference>DeductShipmentValue</elementReference>
+            </value>
+        </inputAssignments>
+        <object>BVC_Contract__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_gross_wt_on_contract</name>
+        <label>update gross wt on contract</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.BVC_Contract__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Total_Gross_Weight_eSHIP__c</field>
+            <value>
+                <elementReference>AddGrossWt</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Net_Weight_Eship__c</field>
+            <value>
+                <elementReference>AddNetWeight</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_No_Of_Packages_Eship__c</field>
+            <value>
+                <elementReference>AddPackages</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Shipment_Value_eSHIP__c</field>
+            <value>
+                <elementReference>AddShipmentValue</elementReference>
+            </value>
+        </inputAssignments>
+        <object>BVC_Contract__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>848</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>BVC_Service</targetReference>
+        </connector>
+        <object>BVC_ACR_Consumption__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

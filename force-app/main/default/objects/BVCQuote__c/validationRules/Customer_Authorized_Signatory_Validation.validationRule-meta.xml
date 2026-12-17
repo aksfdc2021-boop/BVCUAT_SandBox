@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Authorized_Signatory_Validation</fullName>
+    <active>false</active>
+    <errorConditionFormula>ISNEW() &amp;&amp; (Account__c &lt;&gt; Customer_Authorized_Signatory__r.AccountId)</errorConditionFormula>
+    <errorMessage>The selected Authorized Signatory is not related to the Customer.</errorMessage>
+</ValidationRule>

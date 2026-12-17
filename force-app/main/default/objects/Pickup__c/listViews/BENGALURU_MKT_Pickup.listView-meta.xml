@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BENGALURU_MKT_Pickup</fullName>
+    <filterScope>Queue</filterScope>
+    <label>BENGALURU - MKT</label>
+    <queue>BENGALURU_MKT</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

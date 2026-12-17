@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Description__c</fullName>
+    <label>Product Description</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Machinery</fullName>
+                <default>false</default>
+                <label>Machinery</label>
+            </value>
+            <value>
+                <fullName>Packing Material</fullName>
+                <default>false</default>
+                <label>Packing Material</label>
+            </value>
+            <value>
+                <fullName>Coloured &amp; Gem Stones</fullName>
+                <default>false</default>
+                <label>Coloured &amp; Gem Stones</label>
+            </value>
+            <value>
+                <fullName>Cut &amp; Polished Diamonds</fullName>
+                <default>false</default>
+                <label>Cut &amp; Polished Diamonds</label>
+            </value>
+            <value>
+                <fullName>DIAMOND JEWELLERY</fullName>
+                <default>false</default>
+                <label>DIAMOND JEWELLERY</label>
+            </value>
+            <value>
+                <fullName>Dore Bar</fullName>
+                <default>false</default>
+                <label>Dore Bar</label>
+            </value>
+            <value>
+                <fullName>GOLD BAR</fullName>
+                <default>false</default>
+                <label>GOLD BAR</label>
+            </value>
+            <value>
+                <fullName>Gold Coin</fullName>
+                <default>false</default>
+                <label>Gold Coin</label>
+            </value>
+            <value>
+                <fullName>GOLD JEWELLERY</fullName>
+                <default>false</default>
+                <label>GOLD JEWELLERY</label>
+            </value>
+            <value>
+                <fullName>Platinum Jewellery</fullName>
+                <default>false</default>
+                <label>Platinum Jewellery</label>
+            </value>
+            <value>
+                <fullName>Diamond Powder</fullName>
+                <default>false</default>
+                <label>Diamond Powder</label>
+            </value>
+            <value>
+                <fullName>Imitation Jewellery</fullName>
+                <default>false</default>
+                <label>Imitation Jewellery</label>
+            </value>
+            <value>
+                <fullName>Silver Bar</fullName>
+                <default>false</default>
+                <label>Silver Bar</label>
+            </value>
+            <value>
+                <fullName>Silver Coin</fullName>
+                <default>false</default>
+                <label>Silver Coin</label>
+            </value>
+            <value>
+                <fullName>SILVER JEWELLERY</fullName>
+                <default>false</default>
+                <label>SILVER JEWELLERY</label>
+            </value>
+            <value>
+                <fullName>ROUGH DIAMOND</fullName>
+                <default>false</default>
+                <label>ROUGH DIAMOND</label>
+            </value>
+            <value>
+                <fullName>SILVER ARTICLE</fullName>
+                <default>false</default>
+                <label>SILVER ARTICLE</label>
+            </value>
+            <value>
+                <fullName>PRECIOUS STONES</fullName>
+                <default>false</default>
+                <label>PRECIOUS STONES</label>
+            </value>
+            <value>
+                <fullName>Jewellery Related Products</fullName>
+                <default>false</default>
+                <label>Jewellery Related Products</label>
+            </value>
+            <value>
+                <fullName>Multiple Fine Jewellery Products</fullName>
+                <default>false</default>
+                <label>Multiple Fine Jewellery Products</label>
+            </value>
+            <value>
+                <fullName>Silver Granules</fullName>
+                <default>false</default>
+                <label>Silver Granules</label>
+            </value>
+            <value>
+                <fullName>Gift Articles</fullName>
+                <default>false</default>
+                <label>Gift Articles</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

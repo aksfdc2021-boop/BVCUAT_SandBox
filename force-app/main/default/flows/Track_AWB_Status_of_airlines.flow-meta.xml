@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Tracking_status_of_indigo_and_vistara_api</name>
+        <label>Tracking status of indigo and vistara api</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <actionName>VistaraTrackAWBCallClass</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>VistaraTrackAWBCallClass</nameSegment>
+    </actionCalls>
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>This flow is invoking vistara and indigo tracking api batch classes.</description>
+    <environments>Default</environments>
+    <interviewLabel>Track AWB Status of airlines {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Track AWB Status of airlines</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Tracking_status_of_indigo_and_vistara_api</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,93 @@
+<template>
+        <lightning-card title="Shipments without Pods" icon-name="standard:file">
+            
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                <lightning-input size="10" type="text" label="Search Shipping Note Number" onchange={changesnno}>
+                </lightning-input>
+            </div>   
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                <button onclick={scanSB}  class="slds-button slds-button_brand" aria-label="Scan Shipping Note Number">Scan Shipping Note Number</button>
+            </div> 
+            
+        <div class="slds-m-around_medium"> 
+
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered" aria-labelledby="element-with-table-label other-element-with-table-label">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Name">Name</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Shipping Note Number">Shipping Note Number</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="POD File Upload">POD File Upload</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={ships} for:item="item" for:index="index">                    
+                            <tr key={item.id}>
+                                <td data-label="Name">{item.Name}</td>
+                                <td data-label="Tracking Status">{item.Shipping_Note_Number__c}</td>
+                                <td>
+                                    <div key={item.Id} data-record-id={item.Id} onclick={handleRecordClick}>
+                                        <p>
+                                            <lightning-button variant="brand" label="Upload File" title="Primary action"  class="slds-m-left_x-small"></lightning-button>
+                                        </p>
+                                    </div>
+                                </td>                                            
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+        </div>
+    </lightning-card>
+
+    <template if:true={show}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+              <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse">
+                <span class="slds-assistive-text">Cancel and close</span>
+              </button>
+              <div class="slds-modal__header">
+                <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Bulk POD</h1>
+              </div>
+              
+              <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+
+                <!-- Lightning Spinner Added by Rafi  -->
+                <template if:true={isLoading}>
+                    <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+                </template>
+
+                <template if:true={isLoad}>
+                    <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+                </template>
+                <!-- upto here -->
+
+                <lightning-input type="file" label="" name={delId}  
+                    accept=".png, .jpg, .jpeg" onchange={uploadPOD} multiple>
+                </lightning-input>
+
+            <!--<lightning-file-upload
+                label="Upload Pod"
+                name="fileUploader"
+                accept=".pdf, .doc, .docx, .txt, , .png, .jpg, .jpeg"
+                record-id={delId}
+                onuploadfinished={handleUploadFinished}
+                multiple>
+        </lightning-file-upload>-->
+
+              </div>
+              <div class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" onclick={closeModal} aria-label="Cancel and close">Cancel</button>
+                <button class="slds-button slds-button_brand" onclick={closeModal}>Save</button>
+              </div>
+            </div>
+          </section>
+          <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+</template>

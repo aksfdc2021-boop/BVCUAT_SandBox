@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_BVC_LegalEntity</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISNEW() &amp;&amp; ISBLANK(BVC_LegalEntity__c)</errorConditionFormula>
+    <errorMessage>Please enter BVC LegalEntity..</errorMessage>
+</ValidationRule>

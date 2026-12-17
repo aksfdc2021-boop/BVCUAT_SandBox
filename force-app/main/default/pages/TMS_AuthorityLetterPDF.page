@@ -1,0 +1,200 @@
+<!--
+*Description      	: to Generate Authority Letter PDF.
+*Author     		: rafi.khan@bvclogistics.com
+*Date       		: 28-02-2024
+-->
+
+<apex:page renderAs="PDF" cache="false" Controller="TMS_AuthorityLetterPdfController"  showHeader="false" sidebar="false"
+           standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false" docType="html-5.0">
+    
+    <html> 
+        <head>
+            <style>
+                body {
+                font-family: Times New Roman, serif;
+                }
+                .header {
+                font-family: Times New Roman, serif;
+                text-align: center;
+                font-size: 20px;
+                font-weight: bold;
+                margin-bottom: 20px;
+                }
+                .copy {
+                page-break-after: always;
+                }
+                .no-page-break {
+                    page-break-after: avoid;
+                }
+                .content {
+                margin-bottom: 20px;
+                }
+                .authorization {
+                margin-bottom: 20px;
+                }
+                .footer {
+                margin-top: 20px;
+                text-align: left;
+                }
+                .signature {
+                margin-top: 40px;
+                }
+                @page {
+                size: A4;
+                margin: 20mm 15mm;
+                }
+                
+                .shipment-table {
+                border-collapse: collapse;
+                width: 100%;
+                }
+                .shipment-table th, .shipment-table td {
+                border: 1px solid black;
+                padding: 4px;
+                font-size: 8px;
+                text-align: left;
+                }
+                .shipment-table th {
+                background-color: #f2f2f2;
+                }
+                
+            </style>
+        </head>
+        
+        <apex:variable var="count" value="{!0}"   />
+        <body style="margin: 0.2px;padding: 0px;font-size :12pt;line-height: 1.4;">
+            <apex:repeat value="{!shipmentList}" var="ShipmentRecord"> 
+                <div class="copy">
+                    
+                    <apex:variable value="{!count+1}" var="count"/>
+                    
+                    <div class="header">"AUTHORITY LETTER"</div>
+                    
+                    <div class="content">
+                        <p>
+                            <b><apex:outputText value="{0,date,dd/MMM/yyyy}"> <apex:param value="{!ShipmentRecord.Shipment_Date__c}" /> </apex:outputText></b>&nbsp;&nbsp;
+                        </p>
+                        <p>To Whom It May Concern,</p>
+                        <p><strong>Subject:</strong> Authorization for Logistics Services</p>
+                        <p> This letter is to authorize M/S BVC Logistics Pvt Ltd for the transportation of our shipment of {!ShipmentRecord.Multi_Product_Description__c}, as per the attached Invoice/Delivery Challan.</p>
+                    </div>
+                    
+                    <table class="shipment-table">
+                        <tr>
+                            <th style="width: 8%;">Shipment Date</th>
+                            <th style="width: 10%;">Shipping Note Number</th>
+                            <th style="width: 8%;">Origin Address City</th>
+                            <th style="width: 8%;">Destination Address City</th>
+                            <th style="width: 12%;">Shipper Account: Customer Name</th>
+                            <th style="width: 8%;">Shipper PAN</th>
+                            <th style="width: 12%;">Consignee Account: Customer Name</th>
+                            <th style="width: 8%;">Consignee PAN</th>
+                            <th style="width: 5%;">Number of Packages</th>
+                            <th style="width: 5%;">Weight</th>
+                            <th style="width: 6%;">Shipment Value</th>
+                        </tr>
+                        <tr>
+                            <td><apex:outputText value="{0,date,dd/MMM/yyyy}"> <apex:param value="{!ShipmentRecord.Shipment_Date__c}" /> </apex:outputText></td>
+                            <td>{!ShipmentRecord.Shipping_Note_Number__c}</td>
+                            <td>{!ShipmentRecord.Origin_Address_City__c}</td>
+                            <td>{!ShipmentRecord.Destination_Address_City__c}</td>
+                            <td>{!ShipmentRecord.Shipper_Name_TMS__r.name}</td>
+                            <td>{!ShipmentRecord.Shipper_Name_TMS__r.PAN_Number_of_Entity__c}</td>
+                            <td>{!ShipmentRecord.Consignee_Name_TMS__r.name}</td>
+                            <td>{!ShipmentRecord.Consignee_Name_TMS__r.PAN_Number_of_Entity__c}</td>
+                            <td>{!ShipmentRecord.Number_of_Packages__c}</td>
+                            <td>{!ShipmentRecord.Net_Weight__c}</td>
+                            <td>{!ShipmentRecord.Shipment_Value__c}</td>
+                        </tr>
+                    </table>
+                    
+                    <div>
+                        <p>
+                            BVC is not authorized to open the sealed consignment. We confirm that the Quantity, Product Description, and Value of the
+                            Shipment handed over to BVC match as described in the Shipping Note and the Invoice/Delivery Challan.</p>
+                        <p>
+                            We have physically verified the content before handing over the parcel and are solely responsible for the same.
+                        </p>
+                    </div>
+                    
+                    <div class="footer">
+                        <p>I CERTIFY THAT THE ABOVE INFORMATION IS TRUE AND CORRECT TO THE BEST OF MY KNOWLEDGE.</p>
+                        <p>M/s. BVC Logistic Pvt Ltd is hereby instructed to hand over the consignment only to the authorized person(s) mentioned above. We trust M/S. BVC Logistics Pvt Ltd to handle the transportation of our valuable consignment with utmost care and professionalism.</p>
+                    </div>
+                    
+                    <div class="signature">
+                        <p>CUSTOMER NAME: <strong>{!ShipmentRecord.Shipper_Name_TMS__r.name}</strong></p>
+                        <pre>DATE       : ___________________________</pre>
+                        <pre>Designation: ___________________________</pre><br /><br />
+                        <pre>Signature  : ___________________________</pre><br />
+                    </div>
+                </div>
+                
+                
+                    <apex:variable value="{!count+1}" var="count"/>
+                    
+                    <div class="header">"AUTHORITY LETTER"</div>
+                    
+                    <div class="content">
+                        <p>
+                            <b><apex:outputText value="{0,date,dd/MMM/yyyy}"> <apex:param value="{!ShipmentRecord.Shipment_Date__c}" /> </apex:outputText></b>&nbsp;&nbsp;
+                        </p>
+                        <p>To Whom It May Concern,</p>
+                        <p><strong>Subject:</strong> Authorization for Logistics Services</p>
+                        <p> This letter is to authorize M/S BVC Logistics Pvt Ltd for the transportation of our shipment of {!ShipmentRecord.Multi_Product_Description__c}, as per the attached Invoice/Delivery Challan.</p>
+                    </div>
+                    
+                    <table class="shipment-table">
+                        <tr>
+                            <th style="width: 8%;">Shipment Date</th>
+                            <th style="width: 10%;">Shipping Note Number</th>
+                            <th style="width: 8%;">Origin Address City</th>
+                            <th style="width: 8%;">Destination Address City</th>
+                            <th style="width: 12%;">Shipper Account: Customer Name</th>
+                            <th style="width: 8%;">Shipper PAN</th>
+                            <th style="width: 12%;">Consignee Account: Customer Name</th>
+                            <th style="width: 8%;">Consignee PAN</th>
+                            <th style="width: 5%;">Number of Packages</th>
+                            <th style="width: 5%;">Weight</th>
+                            <th style="width: 6%;">Shipment Value</th>
+                        </tr>
+                        <tr>
+                            <td><apex:outputText value="{0,date,dd/MMM/yyyy}"> <apex:param value="{!ShipmentRecord.Shipment_Date__c}" /> </apex:outputText></td>
+                            <td>{!ShipmentRecord.Shipping_Note_Number__c}</td>
+                            <td>{!ShipmentRecord.Origin_Address_City__c}</td>
+                            <td>{!ShipmentRecord.Destination_Address_City__c}</td>
+                            <td>{!ShipmentRecord.Shipper_Name_TMS__r.name}</td>
+                            <td>{!ShipmentRecord.Shipper_Name_TMS__r.PAN_Number_of_Entity__c}</td>
+                            <td>{!ShipmentRecord.Consignee_Name_TMS__r.name}</td>
+                            <td>{!ShipmentRecord.Consignee_Name_TMS__r.PAN_Number_of_Entity__c}</td>
+                            <td>{!ShipmentRecord.Number_of_Packages__c}</td>
+                            <td>{!ShipmentRecord.Net_Weight__c}</td>
+                            <td>{!ShipmentRecord.Shipment_Value__c}</td>
+                        </tr>
+                    </table>
+                    
+                    <div>
+                        <p>
+                            BVC is not authorized to open the sealed consignment. We confirm that the Quantity, Product Description, and Value of the
+                            Shipment handed over to BVC match as described in the Shipping Note and the Invoice/Delivery Challan.</p>
+                        <p>
+                            We have physically verified the content before handing over the parcel and are solely responsible for the same.
+                        </p>
+                    </div>
+                    
+                    <div class="footer">
+                        <p>I CERTIFY THAT THE ABOVE INFORMATION IS TRUE AND CORRECT TO THE BEST OF MY KNOWLEDGE.</p>
+                        <p>M/s. BVC Logistic Pvt Ltd is hereby instructed to hand over the consignment only to the authorized person(s) mentioned above. We trust M/S. BVC Logistics Pvt Ltd to handle the transportation of our valuable consignment with utmost care and professionalism.</p>
+                    </div>
+                    
+                    <div class="signature">
+                        <p>CUSTOMER NAME: <strong>{!ShipmentRecord.Shipper_Name_TMS__r.name}</strong></p>
+                        <pre>DATE       : ___________________________</pre>
+                        <pre>Designation: ___________________________</pre><br /><br />
+                        <pre>Signature  : ___________________________</pre><br />
+                    </div>
+                
+            </apex:repeat>
+        </body>
+    </html>
+</apex:page>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Send_for_approvall__c</fullName>
+    <formula>ISPICKVAL( Approval_reason__c , &apos;ACR Billing (Standrad Rate)&apos;)||
+ISPICKVAL( Approval_reason__c , &apos;ACR Invoice Cancellation&apos;)||
+ISPICKVAL( Approval_reason__c , &apos;Customer Change&apos;)||
+ISPICKVAL( Approval_reason__c , &apos;Shipment Data Entry Error&apos;)||
+ISPICKVAL( Approval_reason__c , &apos;Duplicate Billing&apos;)||
+ISPICKVAL( Approval_reason__c , &apos;Offline Charges Credit&apos;)||
+ISPICKVAL( Approval_reason__c , &apos;Non-ACR Invoice Cancellation&apos;)||
+ISPICKVAL( Approval_reason__c , &apos;Rate Change&apos;)||
+ISPICKVAL( Approval_reason__c , &apos;Discount&apos;)</formula>
+    <label>Send for approval</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

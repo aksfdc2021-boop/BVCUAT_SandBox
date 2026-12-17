@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MUMBAI_SCP_Pickup</fullName>
+    <filterScope>Queue</filterScope>
+    <label>MUMBAI-SCP</label>
+    <queue>MUMBAI_SCP</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

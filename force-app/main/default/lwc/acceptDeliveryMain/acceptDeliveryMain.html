@@ -1,0 +1,43 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+    </template>
+        <template lwc:if={showMain}>
+        <lightning-card>
+            <div style="font-weight: bold;margin-left: 10px;margin-right: 10px;">
+                <lightning-input type="search" label="Search Deliveries" placeholder="Search by address name..." onchange={handleSearch}>
+                </lightning-input>
+            </div>
+        </lightning-card>
+        <lightning-card>
+            <p style="font-weight: bold;margin-left: 10px;"> Select Delivery Address</p>
+        </lightning-card>
+        <template for:each={rows} for:item="R">
+            <lightning-card
+                key={R.addressName} onclick={selectedAddressonClick}
+                icon-name="utility:checkin" data-id={R.addressName}
+                class="slds-m-bottom_medium">
+
+                <!-- Custom title -->
+                <div slot="title" class="address-title">
+                    {R.addressName}
+                </div>
+
+                <div slot="title" class="address-title">
+                   <font color="blue"> {R.deliveryAdddressStop} </font>
+                </div>
+
+                <div class="slds-p-around_medium">
+                    <strong>{R.count}</strong> Delivery Records
+                </div>
+            </lightning-card>
+        </template>
+    </template>
+    <!-- DISPLAYING DELIVERIES FOR SELECTED ADDRESS STARTS  -->
+    <template lwc:if={showsub1}>
+            <c-deliveries-accepted selected-deliveries ={selectedDeliveries} 
+            allselected-deliveries ={allselectedDeliveries} onchildone={showMainFunction}
+            >
+            </c-deliveries-accepted>
+    </template>
+</template>

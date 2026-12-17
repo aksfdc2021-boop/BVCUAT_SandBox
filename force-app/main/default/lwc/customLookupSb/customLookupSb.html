@@ -1,0 +1,39 @@
+<template>
+    <div style="overflow-y: scroll;height:100px"  tabindex="0">
+        <div class="slds-text-longform">   
+    <div class="slds-combobox_container slds-has-inline-listbox">
+        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click" aria-expanded={isDropdownOpen}>
+                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                        <template if:true={show}> 
+                            <lightning-input type="text" label={objectSearch} value={searchTerm} required disabled={disSearch}
+                            onchange={handleInputChange} onfocus={handleInputFocus} onblur={handleInputBlur}>
+                            </lightning-input>
+                        </template>
+                        <template if:false={show}> 
+                            <lightning-input type="text" label={objectSearch} value={searchTerm} disabled={disSearch}
+                            onchange={handleInputChange} onfocus={handleInputFocus} onblur={handleInputBlur}>
+                            </lightning-input>
+                        </template>                       
+
+                        <lightning-icon icon-name="utility:search" alternative-text="Search" 
+                            size="x-small" class="slds-input__icon slds-input__icon_right searchstyle">
+                        </lightning-icon>              
+                    </div>
+                    <template if:true={isDropdownOpen}>               
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <template for:each={searchResults} for:item="result">
+                                    <li key={result.text} role="presentation" class="slds-listbox__item" data-id={result.text} onclick={handleSelect}>
+                                        <div id="option1" class="slds-listbox__option slds-listbox__option_plain slds-media slds-media_small slds-media_center" role="option">
+                                            <h6>{result.val}</h6>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                    </template>
+       </div>
+    </div>
+</div>
+</div>
+
+
+</template>

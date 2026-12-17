@@ -1,0 +1,33 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+    </template>
+
+    <lightning-card title="Signature Capturing">
+        <canvas
+            class="sign-canvas"
+            onmousedown={handleMouseDown}
+            onmousemove={handleMouseMove}
+            onmouseup={handleMouseUp}
+            onmouseleave={handleMouseUp}
+            ontouchstart={handleTouchStart}
+            ontouchmove={handleTouchMove}
+            ontouchend={handleTouchEnd}>
+        </canvas>
+
+        <div class="slds-m-top_small">
+            <lightning-button
+                label="Clear"
+                onclick={clear}
+                disabled={isSaved}>
+            </lightning-button>
+
+            <lightning-button
+                label="Save Signature"
+                variant="brand"
+                onclick={saveSignature}
+                disabled={isSaved}>
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>

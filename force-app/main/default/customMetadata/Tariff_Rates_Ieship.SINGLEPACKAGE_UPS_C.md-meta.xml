@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>SINGLEPACKAGE-UPS-C</label>
+    <protected>false</protected>
+    <values>
+        <field>Origin__c</field>
+        <value xsi:type="xsd:string">BOM, SRT, HYD, BLR, MAA, CCU &amp; DEL</value>
+    </values>
+    <values>
+        <field>Price__c</field>
+        <value xsi:type="xsd:double">7599.0</value>
+    </values>
+    <values>
+        <field>Shipper__c</field>
+        <value xsi:type="xsd:string">UPS</value>
+    </values>
+    <values>
+        <field>Type__c</field>
+        <value xsi:type="xsd:string">SINGLEPACKAGE</value>
+    </values>
+    <values>
+        <field>zone__c</field>
+        <value xsi:type="xsd:string">C</value>
+    </values>
+</CustomMetadata>

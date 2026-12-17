@@ -1,0 +1,22 @@
+.dummy{
+	color : blue;
+}
+.exampleHolder{
+    position: relative;
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+}
+.iconStyle
+{
+    margin-top: 80px;
+    color:rgb(68, 215, 49);
+    --slds-c-button-brand-color-background: #EC7D31;
+}
+.mar1{
+    margin-top: 16px;
+}
+.mar2
+{
+    margin-left: 5px;
+}

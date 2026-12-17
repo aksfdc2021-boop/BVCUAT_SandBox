@@ -1,0 +1,77 @@
+<template>
+    <template lwc:if={showMainWindow}>
+        <lightning-card title="Search Products">
+        <div class="slds-m-around_medium">
+            <div class="rightMargin">
+                <lightning-record-edit-form id="recordViewForm"
+                object-api-name="Product_Master__c">
+        <lightning-input-field field-name="Category__c" onchange={changeCategory}></lightning-input-field>
+    </lightning-record-edit-form>
+            <lightning-input type="search" label="Search Product" placeholder="Enter product name..." 
+                value={searchTerm}  onchange={handleSearch}>
+            </lightning-input>
+            </div>
+            <template if:true={filteredProducts.length}>
+                <ul class="slds-m-top_medium">
+                    <template for:each={filteredProducts} for:item="product">
+                        <li key={product.Id} class="slds-p-around_small slds-border_bottom">                             
+                            <lightning-button label="+" variant="Brand" onclick={handleAddProduct} data-id={product.Id}></lightning-button> 
+                            &nbsp;&nbsp;
+                            <strong>{product.Name}</strong>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </div>
+    </lightning-card>
+        <template lwc:if={selectedProducts.length}>
+        <lightning-card title="Selected Products">
+                <template if:true={selectedProducts.length}>
+                    <div class="tableStyle">
+                    <ul class="slds-m-top_medium">
+                        <template for:each={selectedProducts} for:item="product">
+                            <li key={product.Id} class="slds-p-around_small slds-border_bottom">
+                               
+                                <lightning-button label="Remove" variant="brand-outline" onclick={handleRemoveProduct} data-id={product.Id} ></lightning-button> 
+                              
+                                &nbsp;&nbsp;
+                                <strong>{product.Name}</strong>
+                            </li> 
+                        </template>
+                    </ul>
+                    </div>
+                </template>
+                <div class="buttonCTN">
+               <!-- <lightning-button label="Next" variant="brand" onclick={showBulkEdit} disabled={nextDisable}></lightning-button>  -->
+                </div>
+        </lightning-card>
+        <lightning-card title="Add Products by Serial">
+            <div class="slds-p-around_medium">
+                <lightning-input
+                    type="search"
+                    label="Enter Serial Number"
+                    placeholder="Enter serial and press Enter"
+                    onchange={handleSerialSearch}>
+                </lightning-input>
+            </div>
+
+            <!-- Selected Serial Table -->
+            <template if:true={selectedWmsProducts.length}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={selectedWmsProducts}
+                    columns={columns}
+                    hide-checkbox-column
+                    onrowaction={handleRowAction}>
+                </lightning-datatable>
+            </template>
+            <div class="buttonCTN">
+                  
+                    <lightning-button label="Save" variant="success" onclick={SaveProducts} disabled={nextDisable} class="slds-m-left_x-small"></lightning-button> 
+                </div>
+</lightning-card>
+        </template>
+    </template>
+ 
+  
+</template>

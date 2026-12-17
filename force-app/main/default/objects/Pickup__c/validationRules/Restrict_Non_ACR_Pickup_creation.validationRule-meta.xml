@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Non_ACR_Pickup_creation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  ISNEW(),
+  ISPICKVAL(Customer__r.Customer_Category_Static__c, &apos;Non-ACR&apos;),
+  ISPICKVAL(Customer__r.Credit_Status__c, &apos;Non Credit&apos;),
+  $Profile.Name &lt;&gt; &apos;System Administrator&apos;
+)</errorConditionFormula>
+    <errorMessage>Pickups cannot be created for customers with &apos;NON ACR&apos; category, Please reach out to System Administrator.</errorMessage>
+</ValidationRule>

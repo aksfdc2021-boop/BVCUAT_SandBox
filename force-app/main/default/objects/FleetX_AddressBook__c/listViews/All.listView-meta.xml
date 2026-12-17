@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>FleetXAddressID__c</columns>
+    <columns>Address_Details__c</columns>
+    <columns>Address_Name__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Address_Code__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

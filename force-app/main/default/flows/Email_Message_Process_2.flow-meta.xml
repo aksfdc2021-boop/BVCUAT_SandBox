@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the Email Message Process process using If email is from opportunity ? criteria.
+PB used to process email messages creation event only.</description>
+    <formulas>
+        <name>formula_1_myRule_1_A1_3044164000</name>
+        <dataType>Date</dataType>
+        <expression>DATETIMEVALUE({!$Record.CreatedDate} ) + 14</expression>
+    </formulas>
+    <label>Email Message Process_2</label>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>myRule_1_A1</name>
+        <label>Update Opportunity - Last Activity Captured Date</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_1_A2</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>null__NotFound</field>
+            <value>
+                <elementReference>formula_1_myRule_1_A1_3044164000</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.RelatedTo</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_1_A2</name>
+        <label>Update Opp Stage as Contacted</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_1_A3</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>null__NotFound</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Inbound Lead</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>null__NotFound</field>
+            <value>
+                <stringValue>Contacted</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.RelatedTo</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_1_A3</name>
+        <label>Update Stage as Contacted If BVC Opportunity</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>null__NotFound</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>BVC Opoortunity</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>null__NotFound</field>
+            <value>
+                <stringValue>Contacted</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.RelatedTo</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_1_A1</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RelatedToId</field>
+            <operator>StartsWith</operator>
+            <value>
+                <stringValue>006</stringValue>
+            </value>
+        </filters>
+        <object>EmailMessage</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>InvalidDraft</status>
+</Flow>

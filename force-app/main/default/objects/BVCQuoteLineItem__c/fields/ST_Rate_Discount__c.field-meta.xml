@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ST_Rate_Discount__c</fullName>
+    <formula>IF( NOT( ISBLANK(ACR_Standard_Price__c) ) ,
+(( ACR_Standard_Price__r.ST_Rate_Amount__c - Rate_Amount__c )/(ACR_Standard_Price__r.ST_Rate_Amount__c )),
+IF( NOT( ISBLANK(Exhibition_Standard_Price__c) ) ,
+(( Exhibition_Standard_Price__r.ST_Rate_Amount__c - Rate_Amount__c )/( Exhibition_Standard_Price__r.ST_Rate_Amount__c )),
+((NonACR_Standard_Price__r.ST_Rate_Amount__c - Rate_Amount__c )/(NonACR_Standard_Price__r.ST_Rate_Amount__c ))
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Rate Discount (%)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

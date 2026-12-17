@@ -1,0 +1,190 @@
+<template>
+    
+<lightning-card  title="Bike Inventory Association">
+ <div class="slds-p-around_small">
+
+  <template lwc:if={showDelinkLock}>
+    <div class="slds-grid slds-gutters slds-m-left_x-large">
+         <div class="slds-col">
+            <span>
+                  <lightning-button variant="brand" label="Delink Lock" onclick={showLinksWondowEvent} ></lightning-button>
+            </span>
+         </div>
+    </div>
+  </template>
+  <template lwc:if={delikVault}>
+      <!--------------------------->
+      <div class="slds-grid slds-gutters slds-m-left_x-large">
+         <div class="slds-col">
+          <p style="color:GREEN;font-weight: bold;">
+            <span>
+                  VAULT : {delikVault.Name} <br/>
+                  GPS : {delikVault.GPS_Mapping__r.Name}
+            </span>
+            <br/>
+            <span>
+              <template lwc:if={delinkLock}>
+                  Lock : {delinkLock.Name}
+              </template>
+            </span>
+          </p>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+            <span>
+              <template lwc:if={delinkLock}> <br/><br/>
+                    <lightning-button variant="brand" label="Delink" onclick={delinkSpList} ></lightning-button>
+                </template>
+            </span>
+            </div>
+          </div>
+         </div>
+      </div> 
+ </template>
+
+
+  <template lwc:if={bagVal}>
+      <div class="slds-grid slds-gutters slds-m-left_x-large slds-m-top_medium">
+         <div class="slds-col">
+          <p style="color:GREEN;font-weight: bold;">
+            <span>
+                  VAULT : {bagVal.Name} <br/>
+                  GPS : {bagVal.GPS_Mapping__r.Name}
+            </span>
+            <br/>
+            <span>
+              <template lwc:if={bagLock}>
+                  Lock : {bagLock.Name}
+              </template>
+            </span>
+          </p>
+          <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+            <span>
+              <template lwc:if={bagLock}> <br/><br/>
+                    <lightning-button variant="brand" label="Save" onclick={saveBags} ></lightning-button>
+                </template>
+            </span>
+            </div>
+          </div>
+         </div>
+      </div>  
+       
+  </template>
+  <template lwc:if={showlock}>
+    <div class="slds-grid slds-gutters slds-m-left_x-large">
+         <div class="slds-col">
+            <span>
+                  <lightning-button variant="brand" label="Link Lock" onclick={showLinksWondowEvent} ></lightning-button>
+            </span>
+         </div>
+      </div>
+ </template>
+
+   <template lwc:if={showMainWindow}>
+      <div class="slds-grid slds-gutters">
+        <div class="slds-col">
+            <span></span>
+         </div>
+         <div class="slds-col">
+            <span>
+                  <lightning-button variant="brand" label="Link Vault" onclick={showLinksWondowEvent} ></lightning-button>
+            </span>
+         </div>
+         <div class="slds-col">
+            <span>
+               <lightning-button variant="brand" label="DeLink Vault" onclick={showLinksWondowEvent} ></lightning-button>
+            </span>
+         </div>
+         <div class="slds-col">
+            <span></span>
+         </div>
+      </div>
+      
+
+   <br/>
+  <!--  displaying records Starts -->
+    <template if:true={bikeInvAssoWindow}>  
+        
+       <div  class="slds-m-around_x-large">
+          <lightning-card title="Bike InvAsso List">  
+              <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                  <thead>
+                      <tr class="slds-line-height_reset">
+                        <!--  <th class="" scope="col"> 
+                          <div class="slds-truncate" >
+                            <lightning-input type="checkbox" label="Select All" ></lightning-input>
+                            </div> 
+                         </th>        -->           
+                          <th class="" scope="col"> <div class="slds-truncate" title="Name">Name</div> </th>
+                          <th class="" scope="col"> <div class="slds-truncate" >User Name</div> </th>
+                          <th class="" scope="col"> <div class="slds-truncate" >GPS SSN</div> </th> 
+                            <th class="" scope="col"> <div class="slds-truncate" >LOCK SSN</div> </th>              
+                          <th class="" scope="col"> <div class="slds-truncate" >Vault SSN</div> </th>
+                          <th class="" scope="col"> <div class="slds-truncate" >Managed By Hub</div> </th>    
+                      </tr>
+                  </thead>
+                 <tbody>         
+                    <template if:true={allRecords}>                    
+                      <template for:each={allRecords} for:item="sh">
+                          <tr key={sh.Id}>
+                           <!--
+                              <td>
+                                  <div key={sh.Id} class="slds-p-vertical_small slds-grid slds-align_absolute-center">
+                                          <input type="checkbox" name="record" value={sh.Id} onchange={handlecheckbox} checked={sh.isSelected} />
+                                          <span class="slds-m-left_small">{sh.Name}</span>
+                                  </div> 
+                              </td> -->
+                              <td>
+                                    {sh.Name}
+                              </td>
+                              <td>
+                                <template lwc:if={sh.User__c}>
+                                    {sh.User__r.Name}
+                                </template>
+                              </td>
+                              <td>
+                                  <template if:true={sh.GPS_To_Vault_Map__c}>  
+                                          {sh.GPS_To_Vault_Map__r.Name}
+                                  </template>
+                              </td>
+                              <td>
+                                
+                                  <template if:true={sh.LOCK_SNN__c}>  
+                                          {sh.LOCK_SNN__r.Name}
+                                  </template> 
+                              </td>
+
+                              <td> 
+                                  <template if:true={sh.Vault_SNN__c}>
+                                         {sh.Vault_SNN__r.Name} 
+                                  </template>
+                              </td> 
+
+                              <td> 
+                                  <template if:true={sh.Managed_By_Hub__c}>
+                                          {sh.Managed_By_Hub__r.Name}
+                                  </template>
+                              </td>
+                          </tr>    
+                      </template>
+                    </template>
+                  </tbody> 
+              </table>
+          </lightning-card>
+      </div>   
+      </template>
+   <!--  displaying records Ends -->
+   </template>
+    <template lwc:if={showErrorMEssage}> <br/><br/>
+        <p style="color: red; font-weight: bold;">{errorMessage}</p>
+    </template>
+    <template lwc:if={addPackagesWindhow}>
+      <div style="text-align: center;"> <BR/><BR/><BR/>
+        <lightning-button variant="brand" label="Home" onclick={buttonEvent} ></lightning-button>
+      </div>  
+    </template>
+  
+ </div>
+</lightning-card>
+    
+</template>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Comminication between Pickup Add Shipper Contact and Search Shipper Contact</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description>valueforeveryNewContactCreation</description>
+        <fieldName>isContactCreated</fieldName>
+    </lightningMessageFields>
+    <masterLabel>AddShipperContact</masterLabel>
+</LightningMessageChannel>

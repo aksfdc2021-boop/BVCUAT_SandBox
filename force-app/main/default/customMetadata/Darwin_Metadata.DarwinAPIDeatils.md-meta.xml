@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>DarwinAPIDeatils</label>
+    <protected>false</protected>
+    <values>
+        <field>Endpoint__c</field>
+        <value xsi:type="xsd:string">https://peoplebvc.darwinbox.in/masterapi/employee</value>
+    </values>
+    <values>
+        <field>api_key__c</field>
+        <value xsi:type="xsd:string">067ee59fcc0d13c3dc027779b3d021319e7ffe508af84cc0b867b6f9577877c84928868f6311eb3fe9ed63873a6a94c8ad0c399e0840d31e778a49f1babfdc62</value>
+    </values>
+    <values>
+        <field>datasetKey__c</field>
+        <value xsi:type="xsd:string">9d9d666206d39acfbfefeed982549258249f6449e99782a4fce663627884cfbb07e955f1c34a93e5833c4a25236431e892ff634e5770d26bf74e629a9b576f96</value>
+    </values>
+</CustomMetadata>

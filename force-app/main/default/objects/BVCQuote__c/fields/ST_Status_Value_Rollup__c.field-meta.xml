@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ST_Status_Value_Rollup__c</fullName>
+    <label>Status Value Rollup</label>
+    <summarizedField>BVCQuoteLineItem__c.ST_Status_Value_Rollup__c</summarizedField>
+    <summaryForeignKey>BVCQuoteLineItem__c.BVCQuote__c</summaryForeignKey>
+    <summaryOperation>max</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

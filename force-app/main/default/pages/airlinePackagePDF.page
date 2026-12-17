@@ -1,0 +1,58 @@
+<apex:page standardController="Trunk__c" extensions="airlinePackagePDFcontroller" renderAs="pdf">
+    <head>
+        <style>
+            @page {
+                size: 3in 4in; 
+                margin: 0px;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+        </style>
+    </head>
+    <body>
+        <apex:repeat value="{!airPack}" var="pack">
+            
+                <table style="width: 100%; border-collapse: collapse; ">
+                    <tr rowspan = "15" style = "height:100px;">
+                        <td colspan="2" style="border: 1px solid #000; padding: 8px; font-size:60px; font-weight: bold; text-align: center;">BVC</td>
+                    </tr>
+                   
+                  <tr rowspan = "30">
+                      <td  style="border: 1px solid #000; padding: 8px; font-weight: bold;font-size:43px;text-align: Left; ">Left Seal#</td> 
+                        <td colspan="2"   style="border: 1px solid #000; padding: 8px; font-weight: bold; text-align: center; ">
+                            <apex:image url="{!pack.Left_Seal__r.barcodeurl__c}" style="height:147px; width:400px; text-align: center;" />  
+                        </td>
+                    </tr>   
+                    
+                    <tr rowspan = "15">
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: bold;font-size:43px; ">Next Destination</td>
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: bold;font-size:45px; ">{!pack.Next_Destination__c}</td>
+                    </tr>
+                    <tr rowspan = "15">
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: bold;font-size:43px; ">Origin </td>
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: bold;font-size:45px; ">{!pack.User_Hub__c}</td>
+                    </tr>
+                   
+                    <tr rowspan = "15">
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: bold;font-size:43px; ">Number of SB</td>
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: bold;font-size:45px; ">{!pack.Number_of_SB__c}</td>
+                    </tr>
+                    <tr rowspan = "15">
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: bold;font-size:43px; ">Gross Weight</td>
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: bold; font-size:45px;">{!pack.Trunk_weight__c} {!param}</td>
+                    </tr>
+                    <tr rowspan = "15">
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: bold;font-size:43px; ">Tear Weight</td>
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: bold; font-size:45px;">{!pack.Trunk_Tear_Weight__c} {!param}</td>
+                    </tr>
+                    <tr rowspan = "15">
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: bold;font-size:43px; ">Package Type</td>
+                        <td style="border: 1px solid #000; padding: 8px; font-weight: bold; font-size:45px;">{!packageTye}</td>
+                    </tr>
+                </table>
+          
+        </apex:repeat>
+    </body>
+    
+</apex:page>

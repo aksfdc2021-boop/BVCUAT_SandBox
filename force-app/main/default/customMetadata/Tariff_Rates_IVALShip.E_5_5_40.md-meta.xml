@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>E-5-5-40</label>
+    <protected>false</protected>
+    <values>
+        <field>Invoice_Value__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Price__c</field>
+        <value xsi:type="xsd:double">1849.0</value>
+    </values>
+    <values>
+        <field>Shipper__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Weight__c</field>
+        <value xsi:type="xsd:string">5-40</value>
+    </values>
+    <values>
+        <field>Zone__c</field>
+        <value xsi:type="xsd:string">E-5</value>
+    </values>
+</CustomMetadata>

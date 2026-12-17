@@ -1,0 +1,14 @@
+<template>
+    <lightning-card  variant="Narrow"  title="Job Cancel Window" icon-name="standard:account">
+        <div class="slds-m-around_xx-large slds-align_absolute-center">
+            <template lwc:if={show}>
+            <lightning-button variant="destructive" label="Confirm to Cancel" onclick={handleClick}></lightning-button>
+            </template>
+            <template lwc:else>
+                <font color='green' size=5>
+                {messagetoDisplay} <span style='font-size:100px;'>&#128656;</span>
+                </font>
+            </template>
+        </div>
+    </lightning-card>    
+</template>

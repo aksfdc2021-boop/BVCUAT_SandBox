@@ -1,0 +1,218 @@
+<template>
+    <template lwc:if={stasrtMenu}>
+        <lightning-card title="Security Scan">
+            <div class="slds-m-around_x-small">
+                <lightning-combobox label="Movement Type" value={selectedMovementTypeValue} class="fixed-width"
+                    options={movementOptions} onchange={handleChange} required>
+                </lightning-combobox> 
+                    <div lwc:if={showVehicleNumber}>
+                        <lightning-input type="text" label="Vehicle Number" value={vehicleNumber} onchange={handleVehicleNumverChange} class="fixed-width">
+                        </lightning-input>
+                    </div>
+                 <br/>
+                <lightning-button variant="brand" label="next" title="Next" onclick={moveToNext} disabled={isDisabled}></lightning-button>   
+            </div>                                                
+        </lightning-card>        
+    </template>
+    <template lwc:else>
+    <lightning-card title="Security Scan">
+        <div class="slds-m-around_x-small">
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col">
+                    <span>
+                        <lightning-button variant="brand" label="Scan Bag" title="Scan Secure Bag / Secure Seal"  disabled={isDisabled}
+                        onclick={buttonClick} class="slds-m-left_x-small btn-green"></lightning-button> <br/>
+                    </span>
+                </div>
+                <div class="slds-col">
+                    <span>
+                    <!-- Mobile show Manual <div lwc:if={isMobile}> -->        
+                    <lightning-button variant="brand" label="Manual Scan" title="Manual Scan" onclick={mobileManualScan} disabled={isDisabled}
+                    class="slds-m-left_x-small btn-orange"></lightning-button> <br/>            
+                    <!-- Mobile show Manual End </div> -->
+                    </span>
+                </div>   
+                <div class="slds-col">
+                    <span>
+                    <!-- Mobile show Manual <div lwc:if={isMobile}> -->        
+                    <lightning-button variant="brand" label="Go Back" title="Go Back" onclick={goBack} ></lightning-button> <br/>            
+                    <!-- Mobile show Manual End </div> -->
+                    </span>
+                </div>              
+            </div>                       
+        </div>
+    </lightning-card>
+    <!-- Scanning Modal -->
+    <template lwc:if={showmodal}>
+     <lightning-card title="Scanning Screen">
+        <div class="slds-p-around_medium">
+            <lightning-card title="Scan Secure Bag">
+                <!-- <input type="text" id="shippingNoteNumberManual" onchange={handleShippingNoteNumberManualChange} value={enteredName} placeholder="Shipping Note Number (Manual)" class="slds-input" /> -->
+
+                <div class="slds-grid slds-gutters slds-m-top_small">
+                    <div class="slds-col">
+                        <span>
+                            <input type="text" id="shippingNoteNumberManual" onchange={handleShippingNoteNumberManualChange} 
+                            value={textValue} placeholder="Shipping Note Number (Manual)" class="slds-input" />
+                        </span>
+                    </div>
+                    <div class="slds-col">
+                        <span>
+                            <button class="slds-button slds-button_brand" onclick={addSB}>Add</button>
+                        </span>
+                    </div>
+                </div>
+            </lightning-card>
+        </div>
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Item Name</th>
+                </tr>
+            </thead>
+            <tbody> 
+                <template for:each={scannedItems} for:item="item">
+                    <tr key={item.id}>
+                        <td>{item.id}</td>
+                        <td>{item.name}</td>
+                    </tr> 
+                </template>
+            </tbody>
+        </table>
+        <div class="slds-grid slds-gutters slds-m-top_small">
+            <div class="slds-col">
+                <span>
+                    <div lwc:if={isMobile}><br/>
+                        <div lwc:if={isBarCodeScan}>
+                            <button class="slds-button slds-button_brand btn-green" onclick={addAnother}>Scan Another</button><br/>
+                        </div>
+                    </div>
+                </span>
+            </div>
+            <div class="slds-col">
+                <span>
+                    <button class="slds-button slds-button_brand" onclick={completeAction} disabled={isDisabled} >Complete</button>
+                </span>
+            </div>
+            <div class="slds-col">
+                <span>
+                    <button class="slds-button slds-button_brand btn-red" onclick={closeAction}>Cancel</button>
+                </span>
+            </div>
+        </div>
+     </lightning-card>
+    </template>
+    </template>
+    <!--  Modal close-->
+    <template if:true={isLoading}>
+        <lightning-spinner
+            alternative-text="Loading..."
+            size="medium">
+        </lightning-spinner>
+    </template>
+
+  <template lwc:if={showMain}>
+    <lightning-card title="Scanning Completed Items">
+        <div class="slds-p-around_medium">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col">Sl.No</th>
+                        <th scope="col">SNO</th>
+                        <th scope="col">Shipment</th>
+                        <th scope="col">Pickup</th>
+                        <th scope="col">Pickup Assigned To</th>                        
+                        <th scope="col">Shipment Status</th>
+                        <th scope="col">Scanned Hub</th>                        
+                        <th scope="col">Scanned User</th> 
+                        <th scope="col">Scanned Time</th>
+                        <th scope="col">Movement Type</th>
+                     <!--   <th scope="col">Vehicle Number</th> -->
+                      <!--  <th scope="col">Action</th>   -->                    
+                    </tr>
+                </thead> 
+                    <tbody>
+                        <template lwc:if={ListofAllsspRecordsWithNumber}>
+                           <template for:each={ListofAllsspRecordsWithNumber} for:item="rec" for:index="index"> 
+                                <tr key={rec.number}>
+                                    <td>{rec.number}</td>
+                                    <td>{rec.record.Secure_Packaging__r.Name}</td>
+                                    <!-- if have Shipment Starts -->
+                                    <template lwc:if={rec.record.Secure_Packaging__r.Shipment__c}>
+                                        <td>{rec.record.Secure_Packaging__r.Shipment__r.Shipping_Note_Number__c}</td>
+                                        <!-- if have Shipments Pickup Starts -->
+                                        <template lwc:if={rec.record.Secure_Packaging__r.Shipment__r.Pickup__c}>
+                                            <td>{rec.record.Secure_Packaging__r.Shipment__r.Pickup__r.Name}</td>
+                                            <!-- if have Shipments Pickup Assigned To Starts-->
+
+                                            <template lwc:if={rec.record.Secure_Packaging__r.Shipment__r.Pickup__r.Pickup_Assigned_To__c}>
+                                                <td>{rec.record.Secure_Packaging__r.Shipment__r.Pickup__r.Pickup_Assigned_To__r.Name}</td>
+                                            </template>
+
+                                            <template lwc:else>
+                                                <td> </td>
+                                            </template>
+                                            <!-- if have Shipments Pickup Assigned To Ends -->
+                                        </template>
+                                        
+                                        <template lwc:else>
+                                            <td></td>
+                                            <td></td>
+                                        </template>
+                                        <!-- if have Shipments Pickup End -->
+
+                                        <!-- if have Shipments OriginHub Starts -->
+                                        <template lwc:if={rec.record.Secure_Packaging__r.Shipment__r.Tracking_Status__c}>
+                                            <td>{rec.record.Secure_Packaging__r.Shipment__r.Tracking_Status__c}</td>
+                                        </template>
+                                        <template lwc:else>
+                                            <td></td>
+                                        </template>
+                                        <!-- if have Shipments OriginHub Ends -->
+                                        <!-- if have Shipments DestinationHub Starts -->
+                                            <template lwc:if={rec.record.Secure_Packaging__r.Scanned_Hub__c}>
+                                                <td>{rec.record.Secure_Packaging__r.Scanned_Hub__r.Name}</td>
+                                            </template>
+                                            <template lwc:else>
+                                                <td>DH</td>
+                                            </template>
+                                        <!-- if have Shipments DestinationHub Ends -->
+
+                                        <!-- if have Shipments Delivery Route Starts -->
+                                        <template lwc:if={userData}>
+                                            <td>{userData.Name}</td>
+                                        </template>
+                                        <template lwc:else>
+                                            <td> </td>
+                                        </template>
+                                        <!-- if have Shipments Delivery Route Ends -->
+                                        <td> <!--
+                                        <lightning-formatted-date-time value={rec.record.Secure_Packaging__r.Scanned_Time__c} 
+                                            year="numeric" month="short" day="2-digit"  hour="2-digit"  minute="2-digit">
+                                        </lightning-formatted-date-time> -->
+                                        <lightning-formatted-date-time value={rec.record.CreatedDate} 
+                                            year="numeric" month="short" day="2-digit"  hour="2-digit"  minute="2-digit">
+                                        </lightning-formatted-date-time>
+                                            
+                                        </td>
+                                        <td>{rec.record.Movement_Type__c} </td>
+                                       <!-- <td> {rec.record.Secure_Packaging__r.Vehicle_Number__c} </td> -->
+                                    </template>
+                                     <!-- if have Shipment Ends -->
+                                    <template lwc:else>
+                                        <td></td><td></td><td></td><td></td>
+                                        <td></td><td></td><td></td>
+                                        <td>{rec.record.Movement_Type__c} </td>
+                                        <td> {rec.record.Secure_Packaging__r.Vehicle_Number__c} </td>
+                                        
+                                    </template>
+                                </tr>
+                            </template>
+                        </template>
+                    </tbody>
+            </table>
+        </div>
+    </lightning-card>
+  </template>    
+</template>

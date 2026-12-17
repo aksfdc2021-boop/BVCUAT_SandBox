@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Admin_Profile_from_Deletion</fullName>
+    <active>true</active>
+    <description>Prevent Operations Admin Profile from Deleting Contacts</description>
+    <errorConditionFormula>AND(
+    $Profile.Name = &quot;Operations Admin&quot;,
+    ISCHANGED(Id),
+    ISBLANK(PRIORVALUE(Id))
+)</errorConditionFormula>
+    <errorMessage>Operation Admin users are not allowed to delete People.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="📦 Inventory">
+        <!-- Filters -->
+        <div class="slds-p-around_medium slds-grid slds-gutters">
+            <!-- Category Filter -->
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-combobox
+                    name="categoryFilter"
+                    label="Filter by Category"
+                    value={selectedCategory}
+                    options={categoryOptions}
+                    onchange={handleCategoryChange}>
+                </lightning-combobox>
+            </div>
+
+            <!-- Hub Filter -->
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-combobox
+                    name="hubFilter"
+                    label="Filter by Hub"
+                    value={selectedHub}
+                    options={hubOptions}
+                    onchange={handleHubChange}>
+                </lightning-combobox>
+            </div>
+
+            <!-- Customer Filter -->
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-combobox
+                    name="customerFilter"
+                    label="Filter by Customer"
+                    value={selectedCustomer}
+                    options={customerOptions}
+                    onchange={handleCustomerChange}>
+                </lightning-combobox>
+            </div>
+        </div>
+
+        <p class="slds-p-around_medium">
+            Total Products: {totalCount}
+        </p> 
+
+        <!-- Product Data Table -->
+        <lightning-datatable 
+            key-field="Id" 
+            data={filteredProducts} 
+            columns={columns} 
+            hide-checkbox-column="true">
+        </lightning-datatable>
+    </lightning-card>
+</template>

@@ -1,0 +1,22 @@
+<apex:page standardController="Delivery__c" extensions="SmartfloVFController" action="{!makeCall}">
+    <apex:form >
+        
+        <apex:pageMessages />
+        
+        <apex:outputPanel >
+            
+            <!-- Success -->
+            <apex:outputText value="{!resultMessage}" 
+                             rendered="{!CONTAINS(UPPER(resultMessage),'SUCCESS')}"
+                             style="color:green; font-weight:bold; font-size:18px;" />
+            
+            <!-- Error -->
+            <apex:outputText value="{!resultMessage}" 
+                             rendered="{!!CONTAINS(UPPER(resultMessage),'SUCCESS')}"
+                             style="color:red; font-weight:bold; font-size:18px;" />
+            
+        </apex:outputPanel>
+        
+        
+    </apex:form>
+</apex:page>

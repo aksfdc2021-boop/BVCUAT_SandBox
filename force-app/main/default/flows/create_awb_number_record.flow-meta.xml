@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>This action calling &apos;createAwbNumberRecord&apos; apex class to create awb number records from linhhaul tracking record.</description>
+        <name>Copy_1_of_Create_AWB_Number_Record</name>
+        <label>Copy 1 of Create AWB Number Record</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <actionName>createAwbNumberRecord</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>LinehaulIds</name>
+            <value>
+                <elementReference>LinehaulTrackingID</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>createAwbNumberRecord</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <description>This action calling &apos;createAwbNumberRecord&apos; apex class to create awb number records from linhhaul tracking record.</description>
+        <name>Create_AWB_Number_Record</name>
+        <label>Create AWB Number Record</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <actionName>createAwbNumberRecord</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>LinehaulIds</name>
+            <value>
+                <elementReference>LinehaulTrackingID</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>createAwbNumberRecord</nameSegment>
+    </actionCalls>
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>check_AWB_Number_and_LineHaul_type</name>
+        <label>check AWB Number and LineHaul type</label>
+        <locationX>248</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>check_finalize_number_not_null_and_road_type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Awb_Not_null_and_Type_is_AIR</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.AWB_Number__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Linehaul_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Air</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_AWB_Number_Record</targetReference>
+            </connector>
+            <label>Awb Not null and Type is AIR</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_finalize_number_not_null_and_road_type</name>
+        <label>check finalize number not null and road type</label>
+        <locationX>446</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>finalize_number_not_null_and_type_is_Road</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Finalized_Linehaul_Number__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Linehaul_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Road</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Create_AWB_Number_Record</targetReference>
+            </connector>
+            <label>finalize number not null and type is Road</label>
+        </rules>
+    </decisions>
+    <description>This flow creates AWB number records from Linehaul Tracking Record once Linehaul Finalization completed.</description>
+    <environments>Default</environments>
+    <interviewLabel>create awb number record. {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>create awb number record.</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>122</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>check_AWB_Number_and_LineHaul_type</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>No_of_Shipment_Notes__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Linehaul_Tracking__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <variables>
+        <name>LinehaulTrackingID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <elementReference>$Record.Id</elementReference>
+        </value>
+    </variables>
+</Flow>

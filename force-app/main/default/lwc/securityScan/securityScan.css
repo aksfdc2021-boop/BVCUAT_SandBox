@@ -1,0 +1,28 @@
+.custom-container{
+	color : black;
+}
+.btn-orange {
+    --slds-c-button-brand-color-background: orange;
+    --slds-c-button-brand-text-color: white;
+    --slds-c-button-brand-color-border: orange;
+    --slds-c-button-brand-color-background-hover: orange;
+}
+
+/* 🟢 Green Brand Button */
+.btn-green {
+    --slds-c-button-brand-color-background: #2a9d8f;
+    --slds-c-button-brand-text-color: white;
+    --slds-c-button-brand-color-border: #2a9d8f;
+    --slds-c-button-brand-color-background-hover: #21867a;
+}
+
+.btn-red {
+    --slds-c-button-brand-color-background: FireBrick;
+    --slds-c-button-brand-text-color: white;
+    --slds-c-button-brand-color-border: #2a9d8f;
+    --slds-c-button-brand-color-background-hover: #21867a;
+}
+
+.fixed-width {
+    width: 250px;   /* fixed size */
+}

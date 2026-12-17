@@ -1,0 +1,1141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>myRule_11_A1</name>
+        <label>Send an Email to customer</label>
+        <locationX>50</locationX>
+        <locationY>1439</locationY>
+        <actionName>Account.KYC_is_Verified</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>myRule_14</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Account.KYC_is_Verified</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>myRule_38_A1</name>
+        <label>Change Account Record Type</label>
+        <locationX>50</locationX>
+        <locationY>3347</locationY>
+        <actionName>ChangeAccountRecordType</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>myRule_40</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>CustomerId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>ChangeAccountRecordType</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>myRule_3_A2</name>
+        <label>send email alert</label>
+        <locationX>50</locationX>
+        <locationY>839</locationY>
+        <actionName>Account.Send_email_to_customer_stating_that_the_KYC_is_Not_Verified</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>myRule_7</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Account.Send_email_to_customer_stating_that_the_KYC_is_Not_Verified</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>myRule_1</name>
+        <label>If customer is on boarded from community</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>myRule_3</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_If customer is on boarded from community</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.On_Boarded_From_Community__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_1_A1</targetReference>
+            </connector>
+            <label>TRUE_If customer is on boarded from community</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_11</name>
+        <label>Check if KYC status is Verified</label>
+        <locationX>182</locationX>
+        <locationY>1331</locationY>
+        <defaultConnector>
+            <targetReference>myRule_14</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Check if KYC status is Verified</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_11</name>
+            <conditionLogic>(2 AND 4 )AND (1 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.KYC_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>API Verified</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.KYC_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.KYC_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Manually Verified</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Customer_Email__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_11_A1</targetReference>
+            </connector>
+            <label>TRUE_Check if KYC status is Verified</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_14</name>
+        <label>On Manual Creation Of Customer Billing Address to flow to Address Object</label>
+        <locationX>182</locationX>
+        <locationY>1631</locationY>
+        <defaultConnector>
+            <targetReference>myRule_25</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_On Manual Creation Of Customer Billing Address to flow to Address Object</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_14</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_14</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_14_A1</targetReference>
+            </connector>
+            <label>TRUE_On Manual Creation Of Customer Billing Address to flow to Address Object</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_25</name>
+        <label>Map Parent to Shipping Customer created by portal user.</label>
+        <locationX>182</locationX>
+        <locationY>1931</locationY>
+        <defaultConnector>
+            <targetReference>myRule_27</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Map Parent to Shipping Customer created by portal user.</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_25</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_25</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_25_A1</targetReference>
+            </connector>
+            <label>TRUE_Map Parent to Shipping Customer created by portal user.</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_27</name>
+        <label>Check Customer Activity Status</label>
+        <locationX>182</locationX>
+        <locationY>2231</locationY>
+        <defaultConnector>
+            <targetReference>myRule_29</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Check Customer Activity Status</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_27</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Customer_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Inactive</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_27_A1</targetReference>
+            </connector>
+            <label>TRUE_Check Customer Activity Status</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_29</name>
+        <label>Check Primary address Present</label>
+        <locationX>182</locationX>
+        <locationY>2531</locationY>
+        <defaultConnector>
+            <targetReference>myRule_31</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Check Primary address Present</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_29</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Address__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_29_A1</targetReference>
+            </connector>
+            <label>TRUE_Check Primary address Present</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_3</name>
+        <label>check if KYC status and email field</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>myRule_7</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_check if KYC status and email field</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.KYC_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Verification Case Created</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.KYC_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Customer_Email__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_3_A1</targetReference>
+            </connector>
+            <label>TRUE_check if KYC status and email field</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_31</name>
+        <label>check if primary address is present or not</label>
+        <locationX>182</locationX>
+        <locationY>2831</locationY>
+        <defaultConnector>
+            <targetReference>myRule_33_A1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_check if primary address is present or not</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_31</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Address__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_31_A1</targetReference>
+            </connector>
+            <label>TRUE_check if primary address is present or not</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_38</name>
+        <label>Check for New Customer Record Type</label>
+        <locationX>182</locationX>
+        <locationY>3239</locationY>
+        <defaultConnector>
+            <targetReference>myRule_40</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Check for New Customer Record Type</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_38</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_38</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_38_A1</targetReference>
+            </connector>
+            <label>TRUE_Check for New Customer Record Type</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_40</name>
+        <label>Is Legacy Record is unchecked</label>
+        <locationX>182</locationX>
+        <locationY>3539</locationY>
+        <defaultConnector>
+            <targetReference>myRule_42</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Is Legacy Record is unchecked</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_40</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Legacy_Record__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_40_A1</targetReference>
+            </connector>
+            <label>TRUE_Is Legacy Record is unchecked</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_42</name>
+        <label>BVC Legal Entity is BVC Logistics</label>
+        <locationX>182</locationX>
+        <locationY>3839</locationY>
+        <defaultConnector>
+            <targetReference>myRule_44</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_BVC Legal Entity is BVC Logistics</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_42</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_42</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_42_A1</targetReference>
+            </connector>
+            <label>TRUE_BVC Legal Entity is BVC Logistics</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_44</name>
+        <label>Update Name</label>
+        <locationX>182</locationX>
+        <locationY>4139</locationY>
+        <defaultConnector>
+            <targetReference>myRule_47</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Update Name</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_44</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_44</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_44_A1</targetReference>
+            </connector>
+            <label>TRUE_Update Name</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_47</name>
+        <label>Aws Sync status should Completed when creating a legacy customer</label>
+        <locationX>182</locationX>
+        <locationY>4439</locationY>
+        <defaultConnector>
+            <targetReference>myRule_49</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Aws Sync status should Completed when creating a legacy customer</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_47</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_47</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_47_A1</targetReference>
+            </connector>
+            <label>TRUE_Aws Sync status should Completed when creating a legacy customer</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_49</name>
+        <label>New</label>
+        <locationX>182</locationX>
+        <locationY>4739</locationY>
+        <defaultConnectorLabel>FALSE_New</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_49</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_49</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_49_A1</targetReference>
+            </connector>
+            <label>TRUE_New</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_7</name>
+        <label>Check if KYC status is Verification Case Created</label>
+        <locationX>182</locationX>
+        <locationY>1031</locationY>
+        <defaultConnector>
+            <targetReference>myRule_11</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Check if KYC status is Verification Case Created</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_7</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.KYC_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Verification Case Created</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.KYC_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Customer_Email__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_7_A1</targetReference>
+            </connector>
+            <label>TRUE_Check if KYC status is Verification Case Created</label>
+        </rules>
+    </decisions>
+    <description>Removed Populate Invoice Batch for child Accounts for uninstallation of CPQ purpose</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>formula_10_myRule_33_A1_5224788871</name>
+        <dataType>Boolean</dataType>
+        <expression>IF( AND((NOT((ISBLANK({!$Record.IEC__c})))), ({!$Record.IEC__c} == {!$Record.IEC_Manual_Input__c}) ,
+
+( OR(
+( ISPICKVAL( {!$Record.KYC_Status__c} , &apos;API Verified&apos;) ),
+( ISPICKVAL( {!$Record.KYC_Status__c} , &apos;Manually Verified&apos;) ))),
+( {!$Record.Is_Billing_Address_Present__c} ),
+
+( {!$Record.Billing_Address__c} &lt;&gt; null ),
+( {!$Record.Is_Finance_Contact_Present__c} ),
+( {!$Record.Primary_Address__c} &lt;&gt; null )
+
+) ,true,false)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_11_myRule_33_A1_8517662116</name>
+        <dataType>Boolean</dataType>
+        <expression>IF( AND((NOT( ISBLANK({!$Record.Name_As_Per_PAN_Manual_Input__c}) )),
+
+OR(
+( ISPICKVAL( {!$Record.KYC_Status__c} , &apos;API Verified&apos;) ),
+( ISPICKVAL( {!$Record.KYC_Status__c} , &apos;Manually Verified&apos;) )),
+( {!$Record.Billing_Address__c} &lt;&gt; null ),
+( {!$Record.Is_Finance_Contact_Present__c} ),
+( {!$Record.Primary_Address__c} &lt;&gt; null )
+
+
+) ,true,false)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_12_myRule_33_A1_0196758974</name>
+        <dataType>Boolean</dataType>
+        <expression>IF( AND((NOT((ISBLANK({!$Record.IEC__c})))),
+(NOT( ISBLANK({!$Record.Name_As_Per_PAN_Manual_Input__c}) )),
+({!$Record.IEC__c} == {!$Record.IEC_Manual_Input__c}) ,
+
+( OR(
+( ISPICKVAL( {!$Record.KYC_Status__c} , &apos;API Verified&apos;) ),
+( ISPICKVAL( {!$Record.KYC_Status__c} , &apos;Manually Verified&apos;) )) ),
+
+( {!$Record.Billing_Address__c} &lt;&gt; null ),
+( {!$Record.Is_Finance_Contact_Present__c} ),
+( {!$Record.Primary_Address__c} &lt;&gt; null )
+
+) ,true,false)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_13_myRule_44_A1_6829224716</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Name} +&apos; &apos;+{!$Record.PAN_Number_of_Entity__c}</expression>
+    </formulas>
+    <formulas>
+        <name>formula_14_myRule_49_A2_8757874724</name>
+        <dataType>String</dataType>
+        <expression>CASE({!$Record.RecordType.Name}, 
+&apos;Quick Billing&apos;, {!$Record.Name} + &apos; - &apos; + &apos;Billing&apos; +&apos; &apos;+{!$Record.PAN_Number_of_Entity__c},
+ &apos;Quick Shipping&apos;, {!$Record.Name} + &apos; - &apos; + &apos;Shipping&apos; +&apos; &apos;+{!$Record.PAN_Number_of_Entity__c},
+&apos;Billing&apos;, {!$Record.Name} + &apos; - &apos; + &apos;Billing&apos; +&apos; &apos;+{!$Record.PAN_Number_of_Entity__c},
+&apos;Shipping&apos;, {!$Record.Name} + &apos; - &apos; + &apos;Shipping&apos; +&apos; &apos;+{!$Record.PAN_Number_of_Entity__c},
+&apos;Shipping Account Community&apos;, {!$Record.Name} + &apos; - &apos; + &apos;Shipping&apos; +&apos; &apos;+{!$Record.PAN_Number_of_Entity__c},
+&apos;{!$Record.Name&apos;} +&apos; &apos;+{!$Record.PAN_Number_of_Entity__c})</expression>
+    </formulas>
+    <formulas>
+        <name>formula_15_myRule_49_A1_3823579224</name>
+        <dataType>String</dataType>
+        <expression>CASE({!$Record.RecordType.Name}, 
+&apos;Quick Billing&apos;, {!$Record.Name} + &apos; - &apos; + &apos;Billing&apos;,
+ &apos;Quick Shipping&apos;, {!$Record.Name} + &apos; - &apos; + &apos;Shipping&apos;,
+&apos;Billing&apos;, {!$Record.Name} + &apos; - &apos; + &apos;Billing&apos;,
+&apos;Shipping&apos;, {!$Record.Name} + &apos; - &apos; + &apos;Shipping&apos;,
+&apos;Shipping Account Community&apos;, {!$Record.Name} + &apos; - &apos; + &apos;Shipping&apos;,
+&apos;{!$Record.Name&apos;})</expression>
+    </formulas>
+    <formulas>
+        <name>formula_1_myRule_3_A1_3126010452</name>
+        <dataType>String</dataType>
+        <expression>{!$Label.Default_Business_Hour_Id}</expression>
+    </formulas>
+    <formulas>
+        <name>formula_2_myRule_7_A1_9939730229</name>
+        <dataType>String</dataType>
+        <expression>{!$Label.Default_Business_Hour_Id}</expression>
+    </formulas>
+    <formulas>
+        <name>formula_3_myRule_14_A1_4115285275</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT(ISBLANK({!$Record.KARZAA_GSTIN__c} )),{!$Record.KARZAA_GSTIN__c} ,&apos;&apos;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_4_myRule_14_A1_4503772235</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.BillingStreet}</expression>
+    </formulas>
+    <formulas>
+        <name>formula_5_myRule_14_A1_8918563620</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.BillingCity}</expression>
+    </formulas>
+    <formulas>
+        <name>formula_6_myRule_14_A1_0908548797</name>
+        <dataType>String</dataType>
+        <expression>&apos;Address From Customer &apos;+{!$Record.Name}</expression>
+    </formulas>
+    <formulas>
+        <name>formula_7_myRule_14_A1_1627935928</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.BillingPostalCode}</expression>
+    </formulas>
+    <formulas>
+        <name>formula_8_myRule_14_A1_8813089501</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.BillingState}</expression>
+    </formulas>
+    <formulas>
+        <name>formula_9_myRule_14_A1_9729968701</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Name}</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_14</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW() &amp;&amp; OR(NOT(ISBLANK({!$Record.BillingState})), NOT(ISBLANK({!$Record.BillingPostalCode}))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_23</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+(ISNEW()||ISCHANGED({!$Record.Customer_Category__c})),
+TEXT({!$Record.Customer_Category__c})=&quot;ACR Contracted&quot; )</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_25</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+(
+ISNEW()||ISCHANGED({!$Record.Owner.Id} )
+),
+NOT(ISBLANK({!$Record.Owner.ContactId} ))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_38</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW() &amp;&amp; If( ({!$Record.RecordType.Name} == &apos;Quick Billing&apos;) || ({!$Record.RecordType.Name} == &apos;Quick Shipping&apos;) , TRUE, FALSE)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_42</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(  ISNEW() , 
+OR( (({!$Record.RecordType.Name}) = &quot;Billing&quot;), (({!$Record.RecordType.Name}) = &quot;Quick Billing&quot;)) ,
+ISPICKVAL({!$Record.BVC_Legal_Entity__c}, &apos;B.V.C. Logistics Private Limited&apos; ),ISBLANK({!$Record.Parentid}),{!$Record.Legacy_Record__c} = false
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_44</name>
+        <dataType>Boolean</dataType>
+        <expression>(ISNEW() || ISCHANGED({!$Record.Name})||ISCHANGED({!$Record.PAN_Number_of_Entity__c} ))&amp;&amp;(NOT(ISBLANK({!$Record.PAN_Number_of_Entity__c})))</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_47</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+OR(ISNEW() , ISCHANGED({!$Record.Legacy_Record__c} )),({!$Record.Legacy_Record__c=TRUE})
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_49</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Customer Process {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Customer Process</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>myRule_14_A1</name>
+        <label>Create new Address</label>
+        <locationX>50</locationX>
+        <locationY>1739</locationY>
+        <connector>
+            <targetReference>myRule_25</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ADDRESS1__c</field>
+            <value>
+                <elementReference>formula_4_myRule_14_A1_4503772235</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CITY__c</field>
+            <value>
+                <elementReference>formula_5_myRule_14_A1_8918563620</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>GSTIN__c</field>
+            <value>
+                <elementReference>formula_3_myRule_14_A1_4115285275</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Is_Primary__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>formula_6_myRule_14_A1_0908548797</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PINCODE__c</field>
+            <value>
+                <elementReference>formula_7_myRule_14_A1_1627935928</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>STATE__c</field>
+            <value>
+                <elementReference>formula_8_myRule_14_A1_8813089501</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Source__c</field>
+            <value>
+                <stringValue>Manual</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TRADE_NAME__c</field>
+            <value>
+                <elementReference>formula_9_myRule_14_A1_9729968701</elementReference>
+            </value>
+        </inputAssignments>
+        <object>AddressBook__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>myRule_3_A1</name>
+        <label>Create case</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <connector>
+            <targetReference>myRule_3_A2</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BusinessHoursId</field>
+            <value>
+                <elementReference>formula_1_myRule_3_A1_3126010452</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case_Reason__c</field>
+            <value>
+                <stringValue>Others</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>$Record.KYC_Failed_Reason__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>KYC Error</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>KYC Not Verified</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>myRule_42_A1</name>
+        <label>Create Registered Account</label>
+        <locationX>50</locationX>
+        <locationY>3947</locationY>
+        <connector>
+            <targetReference>myRule_44</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>BVC_Legal_Entity__c</field>
+            <value>
+                <stringValue>B.V.C. Logistics Private Limited</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BVC_Software_Id__c</field>
+            <value>
+                <stringValue>MERCURY - A1</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Registered_Account__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>myRule_7_A1</name>
+        <label>Verification Case Created</label>
+        <locationX>50</locationX>
+        <locationY>1139</locationY>
+        <connector>
+            <targetReference>myRule_11</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BusinessHoursId</field>
+            <value>
+                <elementReference>formula_2_myRule_7_A1_9939730229</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case_Reason__c</field>
+            <value>
+                <stringValue>KYC Not Verified</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>$Record.KYC_Failed_Reason__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>KYC Error</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>KYC Not Verified</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordUpdates>
+        <name>myRule_1_A1</name>
+        <label>update fields</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>myRule_3</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Billing_Frequency__c</field>
+            <value>
+                <stringValue>Shipment</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Credit_Days__c</field>
+            <value>
+                <stringValue>Immediate</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Credit_Status__c</field>
+            <value>
+                <stringValue>Non Credit</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer_Category__c</field>
+            <value>
+                <stringValue>Non Contracted</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_25_A1</name>
+        <label>Update Parent Account</label>
+        <locationX>50</locationX>
+        <locationY>2039</locationY>
+        <connector>
+            <targetReference>myRule_27</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ParentId</field>
+            <value>
+                <elementReference>$Record.Owner.Contact.Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_27_A1</name>
+        <label>Mark Updated_AWS_Sync_Status as pending</label>
+        <locationX>50</locationX>
+        <locationY>2339</locationY>
+        <connector>
+            <targetReference>myRule_29</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Updated_AWS_Sync_Status__c</field>
+            <value>
+                <stringValue>Pending</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_29_A1</name>
+        <label>update customer billing address</label>
+        <locationX>50</locationX>
+        <locationY>2639</locationY>
+        <connector>
+            <targetReference>myRule_31</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Billing_Address__c</field>
+            <value>
+                <elementReference>$Record.Primary_Address__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_31_A1</name>
+        <label>update billing address</label>
+        <locationX>50</locationX>
+        <locationY>2939</locationY>
+        <connector>
+            <targetReference>myRule_33_A1</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Billing_Address__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_33_A1</name>
+        <label>KYC indicator for domestic</label>
+        <locationX>182</locationX>
+        <locationY>3131</locationY>
+        <connector>
+            <targetReference>myRule_38</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>KYC_Indicator_for_CB_Customer_Flag__c</field>
+            <value>
+                <elementReference>formula_10_myRule_33_A1_5224788871</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>KYC_Indicator_for_Domestic_Flag__c</field>
+            <value>
+                <elementReference>formula_11_myRule_33_A1_8517662116</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>KYC_Indicator_for_International_Flag__c</field>
+            <value>
+                <elementReference>formula_12_myRule_33_A1_0196758974</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_40_A1</name>
+        <label>Update BVC Master Id</label>
+        <locationX>50</locationX>
+        <locationY>3647</locationY>
+        <connector>
+            <targetReference>myRule_42</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Oracle_Customer_ID__c</field>
+            <value>
+                <elementReference>$Record.Account_Number__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_44_A1</name>
+        <label>Update Name</label>
+        <locationX>50</locationX>
+        <locationY>4247</locationY>
+        <connector>
+            <targetReference>myRule_47</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>0125g000002AWAJAA4</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>formula_13_myRule_44_A1_6829224716</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_47_A1</name>
+        <label>legacy customer should  be completed</label>
+        <locationX>50</locationX>
+        <locationY>4547</locationY>
+        <connector>
+            <targetReference>myRule_49</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Legacy_Record__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>AWS_SYNC_Status__c</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_49_A1</name>
+        <label>update name</label>
+        <locationX>50</locationX>
+        <locationY>4847</locationY>
+        <connector>
+            <targetReference>myRule_49_A2</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>PAN_Number_of_Entity__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>0125g000002AWAJAA4</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>formula_15_myRule_49_A1_3823579224</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_49_A2</name>
+        <label>update Name along with Pan</label>
+        <locationX>50</locationX>
+        <locationY>4955</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>PAN_Number_of_Entity__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>0125g000002AWAJAA4</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>formula_14_myRule_49_A2_8757874724</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_1</targetReference>
+        </connector>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>300</triggerOrder>
+</Flow>

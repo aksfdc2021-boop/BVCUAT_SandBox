@@ -1,0 +1,47 @@
+<template>
+    <template if:true={peopleList}>
+    <div class="slds-m-around_x-small">        
+        <lightning-card title="People Contacts List">
+            <lightning-button label="" variant="brand" icon-name="utility:refresh" onclick={getPeople}></lightning-button>
+        </lightning-card>
+           
+                        <div class="slds-m-around_medium">
+                            <!--
+                            <lightning-datatable
+                                key-field="id"
+                                data={peopleList}
+                                columns={columns1}
+                                draft-values={draftValues}
+                                onrowselection={handleRowSelection}
+                                > </lightning-datatable> -->
+                                <table class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered slds-p-horizontal_small" width="100%">
+                                    <tr><th>Select</th> <th>Active Status</th> <th>Email</th> <th>Name</th></tr>
+                                    <tbody>
+                                    <template for:each={rows} for:item="row" for:index="index">
+                                       <tr key={row.key}>
+                                           <td>
+                                               <lightning-input data-id={row.key} onchange={changePeopleSelect} checked={row.isSelected}
+                                                type="radio" disabled={row.radiodisbled} ></lightning-input>
+                                           </td>
+                                            <td>
+                                               <lightning-input type="checkbox"  
+                                               name="status" checked={row.ActiveStatus} disabled=true
+                                               ></lightning-input>
+                                            </td>
+                                           
+                                           <td>{row.Email} </td>
+                                           <td>{row.Name} </td>
+                                           
+                                       </tr>
+                                    </template>
+                                    </tbody>
+                                </table>
+                            
+                        </div>
+            <br/>                                                                 
+                        <center>
+                                <lightning-button variant="brand" label="Select Contact" onclick={selectContact}></lightning-button>                                
+                        </center>
+    </div>
+    </template>
+</template>

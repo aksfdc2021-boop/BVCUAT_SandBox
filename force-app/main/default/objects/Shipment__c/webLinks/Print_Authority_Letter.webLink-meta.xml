@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Print_Authority_Letter</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>Print Authority Letter</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <url>/apex/TMS_AuthorityLetterPDF?id={!Shipment__c.Id}</url>
+</WebLink>

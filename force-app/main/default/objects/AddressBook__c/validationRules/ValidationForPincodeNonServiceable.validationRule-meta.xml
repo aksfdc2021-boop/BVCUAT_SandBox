@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValidationForPincodeNonServiceable</fullName>
+    <active>true</active>
+    <description>Address can&apos;t create with Non-Serviceable Pincode</description>
+    <errorConditionFormula>AND(
+    ISNEW(),
+    RecordType.DeveloperName = &quot;Shipping&quot;,
+    ISPICKVAL(Active_Pincode__r.Pincode_Type__c, &quot;Non-Serviceable&quot;)
+)</errorConditionFormula>
+    <errorMessage>Address cannot be Created for a Pincode that is Non-Serviceable.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,588 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 02-04-2022
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+  Modifications Log 
+  Ver   Date         Author                               Modification
+  1.0   07-08-2021   ChangeMeIn@UserSettingsUnder.SFDoc   Initial Version
+  1.1   30-12-2024   imran.shaik@bvclogistics.com         added sealId, Add SecureBag conditionally rendering
+  1.2   24-0402026   imran.shaik@bvclogistics.com   Imran modified and added below the code for eSHIP Destination City, Consignee Account 317 - 327 
+-->
+<template> 
+    
+    <!-- Lightning Spinner  -->
+    <template if:true={isLoading}>
+            <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+    </template>
+
+    <template if:true={isHubUser}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header"> 
+                    <h2 id="is-Hub-User" class="slds-modal__title slds-hyphenate">Alert</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="is-Hub-User_1">
+                    <h4>WARNING</h4> 
+                    <p> You don't have the level of access required to complete this action. Please contact your administrator for help.</p> 
+                     
+                </div>
+                 </div>
+        </section>
+    </template>
+    
+
+
+
+    <!-- Location Details Section start -->
+    
+    <template if:true={mainView}>
+        <lightning-card title="Location Details" icon-name="standard:location" > 
+            <lightning-record-edit-form object-api-name="Shipment_Tracking__c">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                    <!--lightning-input-field class="slds-size_1-of-1" label="Location" onchange={handleLocationChange} field-name="Location__c" data-id="location"></lightning-input-field-->
+                    <lightning-combobox class="slds-combobox__input" value={value} name="location" onchange={handleLocationChange} label="location" options={options} data-id="location"></lightning-combobox>
+                </div>
+                <template if:true={isLocation}>
+                    <template if:true={ishub}>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                            <lightning-input-field class="slds-size_1-of-1" label="Name of Hub" onchange={handleHubChange} field-name="Hub__c" data-id="hub"> </lightning-input-field>
+                            
+                        </div>
+                    </template> 
+                     <template if:true={isExhibition}>
+                      <!---  <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                            <lightning-input-field class="slds-size_1-of-1" label="Exhibition" onchange={handleExhibitionChange} field-name="Exhibition__c" data-id="exhibition"> </lightning-input-field>
+                            
+                        </div>  -->
+                    </template> 
+
+                    <template if:true={isAirport}> 
+                       <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                            <lightning-input-field class="slds-size_1-of-1" label="Airport" onchange={handleAirportChange} field-name="Airport__c" data-id="airport"></lightning-input-field>
+                        </div> 
+                     
+                    </template>
+
+                    <template if:true={isVehicle}> 
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                            <lightning-input-field class="slds-size_1-of-1" label="Vehicle" onchange={handleVehicleChange} field-name="BVC_Vehicle__c" data-id="vehicle"></lightning-input-field>
+                        </div>
+                        <br/>
+                        <!-- added on Dec 27 2024 by imran  -->
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                            <c-custom-lookup-sb obj-name='Secure_Packaging__c' 
+                            object-search='Seal Id' onselect={handleSealIdChange} showrequired="true"
+                            filter-field='Name'> </c-custom-lookup-sb>
+                        </div>                         
+                        <!-- upto added by Imran -->
+                    </template>
+                    <template if:true={isVault}>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                            <lightning-input-field class="slds-size_1-of-1" label="Vault" onchange={handleVaultChange} field-name="Vaults__c" data-id="vault" ></lightning-input-field>
+                        </div> 
+                    </template>
+                </template> 
+            </lightning-record-edit-form> 
+            
+            <div slot="footer" class="slds-wrap slds-grid slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12">
+                <template lwc:if={isVehicle}>  </template>
+                <template lwc:else>
+                    <div class="slds-size_1-of-2 ">                
+                        <lightning-button class="slds-float_left" variant="brand" label="Scan Seal" disabled={isSealButtonDisable} onclick={sealIDScanning} required></lightning-button>
+                    </div> 
+                </template>
+                <div class="slds-size_1-of-2 ">
+                    <template if:true={scanbag}> 
+                     <lightning-button class="slds-float_right" variant="brand" label="Scan Bag" onclick={bagScanning} disabled={show_SB_Button}></lightning-button>
+                    </template>
+                </div>
+            </div>
+
+        </lightning-card> 
+    </template>
+
+    <!-- Seal ID Section start -->
+    <template if:true={sealView}> 
+        <lightning-card title="Scan Information" icon-name="standard:asset_object">  
+            <template if:true={isSealIdManual}>
+                <div class="slds-form-element slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="sealManual">Seal Id (Manual)</label>
+                        <div class="slds-form-element__control">
+                            <input type="text" id="sealManual" data-id="sealManualID"
+                                onchange={handleSealIDManualChange} placeholder="Seal Id (Manual)" class="slds-input" />
+                        </div>
+                    </div>
+                </div> 
+            </template>
+
+            <div class="slds-m-around_small">
+                <label class="slds-form-element__label">Seal Id : {sealID}</label><br/>
+                <label class="slds-form-element__label">Next Destination : {nextDestination}</label><br/>
+                <label class="slds-form-element__label">Packaging Type : {packagingType}</label> <br/>
+                <label class="slds-form-element__label">Trunk Id : {trunkId}</label>
+            </div>
+
+
+            <template if:true={bagInformation}>
+
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                    <thead>
+                    <tr class="slds-line-height_reset">
+                        
+                        <!-- <th class="" scope="col">
+                            <div class="slds-truncate" title="SBag#">Secure Bag Name</div>
+                        </th> -->
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="SN#">Number of Shipping Note Number</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Bag#">Number of Secure Bag</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Cargo Type">Cargo Type</div>
+                        </th>
+                        
+                    </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={sealArray} for:item="seal">
+                            <tr key = {seal} class="slds-hint-parent">
+                                
+                                <!-- <template for:each={seal.bagInformation} for:item="sealBagInformation">
+                                    <tr key={sealBagInformation} class="slds-hint-parent"> -->
+
+                                        <!-- <td data-label="Bag#">
+                                            <input type="checkbox" onclick={selectedCheckboxes} value={seal.Secure_Bag__r.Id} name={selectedRecord} checked={seal.checkId}> 
+                                        </td> -->
+
+                                        <td data-label="Number SN#">
+                                            <div class="slds-truncate" title={seal.numberOfShippingNote}>{seal.numberOfShippingNote}</div>
+                                        </td>
+                                        <td data-label="Number Bag#">
+                                            <div class="slds-truncate" title={seal.numberOfBag}>{seal.numberOfBag}</div>
+                                        </td>
+        
+                                        <td data-label="Cargo Type">
+                                            <div class="slds-truncate" title={seal.cargoType}>{seal.cargoType}</div>
+                                        </td>                               
+                                
+
+                                    <!-- </tr>
+
+                                </template> -->
+                                
+                            </tr>
+
+                            
+                        </template>
+                    </tbody>
+
+                </table>
+
+
+                 <!-- <div class="slds-form-element slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                    <label class="slds-form-element__label">Number of Shipping Note Number</label>
+                    <div class="slds-form-element__control">{bagInformation.numberOfShippingNote}</div>
+                </div>
+
+                
+                
+                <div class="slds-form-element slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                    <label class="slds-form-element__label">Number of Secure Bag </label>
+                    <div class="slds-form-element__control">{bagInformation.numberOfBag}</div>
+                </div>
+                
+                <div class="slds-form-element slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                    <label class="slds-form-element__label">Cargo Type</label>
+                    <div class="slds-form-element__control"> {bagInformation.cargoType}</div>
+                </div>
+                 
+                <div class="slds-form-element slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                    <label class="slds-form-element__label ">Destination City</label>
+                    <div class="slds-form-element__control">{bagInformation.destinationCity}</div>
+                </div> -->
+            </template>
+            
+            <!-- Page button Section -->
+            <div slot="footer" class="slds-wrap slds-grid slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12">
+                
+                
+                <div class="slds-size_1-of-2 ">
+                    <template if:true={scanbag}> 
+                    <lightning-button class="slds-float_left" variant="brand" label="Unlock Seal ID" onclick={unlocksealId}></lightning-button>
+                </template>
+                </div> 
+
+                <div class="slds-size_1-of-2 ">
+                    <lightning-button class="slds-float_right" variant="Neutral" label="Complete" onclick={scanningCompleted} disabled={enableUnlockSealCompleteButton}></lightning-button>
+                </div>
+                
+            </div>
+
+        </lightning-card> 
+    </template> 
+    
+    <template if:true={bagView}> 
+        <lightning-card title="Scan Information" icon-name="standard:asset_object">  
+            <template if:true={isSecureIdManual}>
+                <div class="slds-form-element slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="secureBagsManual">Secure Bag Id (Manual)</label>
+                        <div class="slds-form-element__control">
+                            <input type="text" id="secureBagsManual" data-id="secureBagsManualID"
+                                onchange={handleSecureManualChange} placeholder="Secure Bag Id (Manual)" class="slds-input" />
+                        </div>
+                    </div>
+                </div> 
+            </template>
+
+            <div class="slds-form-element slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                <label class="slds-form-element__label">Bag ID = {secureBagID}</label>
+                <div class="slds-form-element__control"></div>
+                <label class="slds-form-element__label">Scan Bag Count = {totalBagLength}</label>
+            </div>
+
+
+            <template if:false={normalBagButton}>
+                <div class="slds-form-element slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                    <label class="slds-form-element__label">Number of Secure Bag Left = {bagCount}</label>
+                    <div class="slds-form-element__control"></div>
+                </div>
+            </template>
+
+
+            <!-- Total Bag = {totalBagLength} -->
+            <template if:true={currentSecureBags}>
+                <div class="table-scroll slds-m-top_small">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped slds-table_fixed-layout">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Shipping Note Number">Shipping Note</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Secure Bag">Secure Bag</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Destination Hub">Destination Hub</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Destination">Destination City</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Type">Type</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Consignee Account">Consignee Account</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Origin">Origin Hub</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Shipper Account">Shipper Account</div>
+                                </th>
+                                
+                                <th class="" scope="col">
+                                    <div class="no-truncate" title="EDD">EDD</div>
+                                </th>
+                                <th class="" scope="col">
+                                    <div class="no-truncate" title="Time Remaining">Time Remaining</div>
+                                </th>
+                                
+                                <th class="" scope="col">
+                                    <div class="slds-truncate" title="Cargo Type">Cargo Type</div>
+                                </th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                        
+                            <template for:each={bagArray} for:item="bag">
+                                
+                                <tr key={bag} class="slds-hint-parent row-highlight">
+                                    <td data-label="Shipping Note Number">
+                                        <div class="slds-truncate" title={bag.Shipping_Note_Number__c}>{bag.Shipping_Note_Number__c}</div>
+                                    </td>
+                                
+                                    <td data-label="Secure Bag">
+                                        <div class="slds-truncate" title={bag.Secure_Bag__r.Name}>{bag.Secure_Bag__r.Name}</div>
+                                    </td>
+                                    <td data-label="Destination Hub">
+                                        <div class="slds-truncate" title={bag.Destination_Hub__c}>{bag.Destination_Hub__c}</div>
+                                    </td>
+                        <!-- 1.2 -->
+                                    <td data-label="Destination">
+                                        <template lwc:if={showeShip}>
+                                            <template lwc:if={bag.Shipment__r.Destination_Hub__c}>
+                                            <div class="slds-truncate" title={bag.Shipment__r.Destination_Hub__r.Name}>{bag.Shipment__r.Destination_Hub__r.Name}</div>
+                                            </template>
+                                            <template lwc:else>
+                                                <div class="slds-truncate" title=""> </div>
+                                            </template>
+                                        </template>
+                                        <template lwc:else>
+                                            <div class="slds-truncate" title={bag.Shipment__r.Destination_Address_City__c}>{bag.Shipment__r.Destination_Address_City__c}</div>
+                                        </template>
+                                    </td>
+
+                                    <td data-label="Destination">
+                                        <div class="slds-truncate" title={bag.Shipment__r.BVC_Ship_Type__c}>{bag.Shipment__r.BVC_Ship_Type__c}</div>
+                                    </td>
+
+                                    <td data-label="Consignee Account">
+                                        <div class="slds-truncate" title={bag.consigneeName}>{bag.consigneeName}  </div>
+                                    </td> 
+
+                                    <td data-label="Origin">
+                                        <div class="slds-truncate" title={bag.Shipment__r.Origin_Address_City__c}>{bag.Shipment__r.Origin_Address_City__c}</div>
+                                    </td>
+                                    
+                                    <td data-label="Shipper Account">
+                                        <div class="slds-truncate" title={bag.Shipment__r.Shipper_Name_TMS__r.Name}>{bag.Shipment__r.Shipper_Name_TMS__r.Name}</div>
+                                    </td>         
+                                                        
+                                    <td data-label="EDD">
+                                        <div class="no-truncate" title={bag.Shipment__r.Estimated_Delivery_Datetime__c}>
+                                            <lightning-formatted-date-time
+                                                value={bag.Shipment__r.Estimated_Delivery_Datetime__c}
+                                                time-zone="Asia/Kolkata"
+                                                day="2-digit"
+                                                month="2-digit"
+                                                year="numeric"
+                                                hour="2-digit"
+                                                minute="2-digit"
+                                                hour12="true">
+                                            </lightning-formatted-date-time>
+
+                                            
+                                        </div>
+                                    </td>    
+                                    <td data-label="Time Remaining">
+                                        <div class="no-truncate" title={bag.Shipment__r.Time_Remaining_for_delivery__c}>                                           
+                                            {bag.Shipment__r.Time_Remaining_for_delivery__c}
+                                        </div>
+                                    </td>   
+                                      
+                                    <td data-label="Cargo Type">
+                                        <div class="slds-truncate" title={bag.Cargo_Type__c}>{bag.Cargo_Type__c}</div>
+                                    </td>
+                                
+                                </tr>
+    
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template> 
+
+
+
+
+
+
+
+            
+            <!-- Page button Section -->
+            <div slot="footer" class="slds-wrap slds-grid slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12">
+                
+                <template if:false={normalBagButton}>
+                    <div class="slds-size_1-of-2 ">
+                        <lightning-button class="slds-float_left" variant="brand" label="Scan Bag" onclick={unlocksealId}></lightning-button>
+                    </div>
+    
+                    <div class="slds-size_1-of-2 ">
+                        <lightning-button class="slds-float_right" variant="Neutral" label="Complete" onclick={scanningCompleted} disabled ={enableScanBagForUnlockSealCompleteButton}></lightning-button>
+                    </div> 
+                </template>
+                 
+
+                <template if:true={normalBagButton}>
+                    <div class="slds-size_1-of-2 ">
+                        <lightning-button class="slds-float_left" variant="brand" label="Scan Bag" onclick={bagScanning}></lightning-button>
+                    </div>
+    
+                    <div class="slds-size_1-of-2 ">
+                        <lightning-button class="slds-float_right" variant="Neutral" label="Complete Scan" onclick={scanningEnd}></lightning-button>
+                    </div> 
+                </template>
+                 
+            </div>
+
+        </lightning-card> 
+    </template>
+    <template if:true={isCountMismatch}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header"> 
+                    <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Alert</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <h4>Count Mismatch:</h4> 
+                    <p>Total number of bag {bagInformation.numberOfBag}.</p> 
+                    <p>Number of Bag Scanned : {bagCount}. </p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={cancelProcess}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={updateBag} disabled={disabledPartialScanBagUnderSeal}>Save</button>
+                </footer>
+            </div>
+        </section>
+    </template>
+    
+<template if:true={showAirlineModal}>
+
+    <section role="dialog"
+             tabindex="-1"
+             class="slds-modal slds-fade-in-open slds-modal_large mobile-modal">
+
+        <div class="slds-modal__container">
+
+            <!-- HEADER -->
+            <header class="slds-modal__header">
+                <lightning-button-icon
+                    icon-name="utility:close"
+                    alternative-text="Close"
+                    onclick={handleCancelAirline}
+                    class="slds-modal__close">
+                </lightning-button-icon>
+
+                <h2 class="slds-text-heading_medium">
+                    Airline AWB Scanning
+                </h2>
+            </header>
+
+            <!-- BODY -->
+            <div class="slds-modal__content slds-p-around_medium">
+
+                <!-- Search Section -->
+                <div class="slds-grid slds-gutters slds-wrap">
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-6 slds-large-size_1-of-6">
+                        <lightning-input
+                            label="AWB Prefix"
+                            value={awbPrefix}
+                            maxlength ="3"
+                            onchange={handleAwbPrefixChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                        <lightning-input
+                            label="AWB Number"
+                            value={awbNumber}
+                            onchange={handleAwbChange}
+                             onkeyup={handleAwbEnter}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-6 slds-align-bottom">
+                        <lightning-button-icon
+                         icon-name="utility:search"
+                            variant="brand"
+                            label="Search"
+                            onclick={handleAwbSearch}>
+                        </lightning-button-icon>
+                    </div>
+
+                </div>
+
+                <!-- Table Section -->
+                <template if:true={showAwbTable}>
+
+                    <div class="awb-table-container slds-m-top_medium slds-scrollable_x">
+
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_striped">
+
+                            <thead>
+                                <tr>
+                                    <th>Select</th>
+                                   
+                                    <th>Airline Packaging</th>
+                                    <th>Origin</th>
+                                    <th>Destination</th>
+                                    <th>Cargo Type</th>
+                                     <th>Trunk Name</th>
+                                     <th>Seal Id</th>
+                                    <th>No. of Secure bags</th>
+                                     <th>User Hub</th>
+                                    <th>Remark</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <template for:each={trunkList} for:item="trunk">
+                                    <tr key={trunk.Id}>
+
+                                        <td>
+                                            <lightning-input
+                                                type="checkbox"
+                                                checked={trunk.isSelected}
+                                                data-id={trunk.Id}
+                                                onchange={handleCheckboxChange}>
+                                            </lightning-input>
+                                        </td>
+                                       
+                                        <td>{trunk.RecordTypeName}</td>
+                                        <td>{trunk.Origin}</td>
+                                        <td>{trunk.Destination}</td>
+                                        <td>{trunk.CargoType}</td>
+                                         <td>{trunk.trunkName}</td>
+                                         <td>{trunk.SealName}</td>
+                                        <td>{trunk.NoOfPackages}</td>
+                                         <td>{userHubName}</td>
+                                        
+                                        
+                                        <td>
+                                            <template if:false={trunk.isSelected}>
+                                                <lightning-combobox
+                                                    data-id={trunk.Id}
+                                                    value={trunk.remark}
+                                                    options={remarkOptions}
+                                                    onchange={handleRemarkChange}>
+                                                </lightning-combobox>
+                                            </template>
+                                            <template if:true={trunk.isSelected}>
+                                                —
+                                            </template>
+                                        </td>
+
+                                    </tr>
+                                </template>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Complete Button -->
+                    <div class="slds-grid slds-grid_align-center slds-m-top_medium">
+                        <lightning-button
+                            variant="destructive"
+                            label="Cancel"
+                            onclick={handleCancelAirline}>
+                        </lightning-button>
+                        <lightning-button class="slds-m-left_medium"
+                            variant="success"
+                            label="Complete"
+                            onclick={handleComplete}>
+                        </lightning-button>
+                    </div>
+
+                </template>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Background Overlay -->
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+</template>
+</template>

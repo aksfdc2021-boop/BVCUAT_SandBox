@@ -1,0 +1,42 @@
+.custom-container{
+	color : black;
+}
+.redcircle {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: red;
+}
+.greencircle {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(24, 122, 7, 0.755);
+}
+.container {
+    display: flex;
+    align-items: center;
+}
+
+.searchButton{
+    margin-right: 100px;
+}
+
+.driver
+{
+    color: green;
+    font-size: 10px;
+    font-weight: bold;
+}
+.gunmen
+{
+    color: rgb(198, 22, 22);
+    font-size: 50x;
+    font-weight: bold;
+}
+.vehilceno
+{
+    color: rgb(12, 19, 213);
+    font-size: 10px;
+    font-weight: bold;
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Start_KM_Always_Less_than_End_KM</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISNUMBER(End_KM__c),ISNUMBER(End_KM__c),VALUE(Start_KM__c)&gt;  VALUE(End_KM__c))</errorConditionFormula>
+    <errorMessage>End KM Must be Greater than Start KM</errorMessage>
+</ValidationRule>

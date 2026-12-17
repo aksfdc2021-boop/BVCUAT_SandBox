@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Consignee_Name__c</columns>
+    <columns>Consignee_PAN__c</columns>
+    <columns>Delivery_Date_and_Time__c</columns>
+    <columns>Destination_City__c</columns>
+    <columns>Destination_Pin_Code__c</columns>
+    <columns>Destination_State__c</columns>
+    <columns>Destination_type__c</columns>
+    <columns>Freight_Charges__c</columns>
+    <columns>Fuel_Charges__c</columns>
+    <columns>Fuel_Surcharge__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Product__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>All Records</label>
+</ListView>

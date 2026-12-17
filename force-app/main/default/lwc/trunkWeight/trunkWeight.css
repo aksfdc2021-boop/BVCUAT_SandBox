@@ -1,0 +1,55 @@
+/* Created By : Rafi Khan 01-12-2023 */
+.slds-table {
+    width: auto; 
+    max-width: 100%; 
+    border-collapse: collapse;
+    border: 1px solid #d3d3d3;
+    table-layout: fixed;
+    overflow-x: auto; 
+}
+
+.slds-table th {
+    background-color: #f2f2f2;
+    border: 1px solid #d3d3d3;
+    padding: 8px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.slds-table td {
+    border: 1px solid #d3d3d3;
+    padding: 8px;
+}
+
+.slds-checkbox-cell input[type="checkbox"]:checked + label::before {
+    /* Styles for the checked checkbox */
+    content: '\2713'; 
+    left: 0;
+    width: 100%;
+    height: 80%;
+    background-color: rgb(76, 25, 172); 
+    color: white; 
+    text-align: center;
+    line-height: 3;
+}
+
+.slds-input input[type="file"] {
+    width: 100%;
+    border: 1px solid #ccc;
+    padding: 4px;
+}
+
+.styled-message {
+    font-size: 16px;
+    color: #800000;
+}
+
+.bold-italic-text {
+    font-weight: bold;
+    font-style: italic;
+}
+
+/* Align the button to the left */
+.slds-float_left {
+    float: left;
+}

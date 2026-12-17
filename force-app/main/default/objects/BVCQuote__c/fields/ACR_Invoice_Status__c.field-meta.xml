@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACR_Invoice_Status__c</fullName>
+    <formula>IF(
+    AND(
+        ISPICKVAL(Status__c, &quot;Contract Sent&quot;),
+        ISPICKVAL( Business_Type__c, &quot;ACR&quot;)
+    ),
+    TRUE,
+    FALSE
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>ACR Invoice Status</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

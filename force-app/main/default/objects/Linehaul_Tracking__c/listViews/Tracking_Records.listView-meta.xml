@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tracking_Records</fullName>
+    <columns>NAME</columns>
+    <columns>AWB_Number__c</columns>
+    <columns>Linehaul_Name__c</columns>
+    <columns>Airline__c</columns>
+    <columns>Origin__c</columns>
+    <columns>Destination__c</columns>
+    <columns>Commodity_Code__c</columns>
+    <columns>Status__c</columns>
+    <columns>Pieces__c</columns>
+    <columns>Pieces_Weight__c</columns>
+    <columns>Last_Activity__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Last_Activity__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>Tracking Records</label>
+</ListView>

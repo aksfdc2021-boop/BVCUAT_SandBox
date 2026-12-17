@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Markup_percent_or_amount</fullName>
+    <active>true</active>
+    <description>Validates markup is specified as a percentage or absolute amount but not both.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK( Markup__c )), NOT(ISBLANK( Markup_Amt__c )),NOT( Incomplete__c ))</errorConditionFormula>
+    <errorMessage>You may not specify markup as both percentage and absolute amount.</errorMessage>
+</ValidationRule>

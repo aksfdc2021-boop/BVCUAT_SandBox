@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Net_weight_Not_Greater_than_Gross_Weight</fullName>
+    <active>true</active>
+    <description>Net weight cannot be greater than Shipment Gross weight.</description>
+    <errorConditionFormula>AND(
+    TEXT(CreatedDate) &gt;= &quot;2024-01-19&quot;,
+    NOT(Gross_weight_in_Gram__c &gt;= Net_weight_in_Gram__c),
+    NOT(Gross_weight_in_Gram__c == 0),
+    NOT(Net_weight_in_Gram__c == 0)
+)</errorConditionFormula>
+    <errorDisplayField>Gross_Weight__c</errorDisplayField>
+    <errorMessage>Net Weight Can not be Greater than Gross Weight.</errorMessage>
+</ValidationRule>

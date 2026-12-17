@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BVC_Price_Slab__c</fullName>
+    <label>BVC Price Slab</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Package 2 : 60K</fullName>
+                <default>false</default>
+                <label>Package 2 : 60K</label>
+            </value>
+            <value>
+                <fullName>New Package 1 : 1L</fullName>
+                <default>false</default>
+                <label>Package 1 : 1L</label>
+            </value>
+            <value>
+                <fullName>New Package 2 : 2.5L</fullName>
+                <default>false</default>
+                <label>Package 2 : 2.5L</label>
+            </value>
+            <value>
+                <fullName>New Package 3 : 5L</fullName>
+                <default>false</default>
+                <label>Package 3 : 5L</label>
+            </value>
+            <value>
+                <fullName>New Package 4 : 7.5L</fullName>
+                <default>false</default>
+                <label>Package 4 : 7.5L</label>
+            </value>
+            <value>
+                <fullName>New Package 5 : 10L</fullName>
+                <default>false</default>
+                <label>Package 5 : 10L</label>
+            </value>
+            <value>
+                <fullName>New Package 6 : 15L</fullName>
+                <default>false</default>
+                <label>Package 6 : 15L</label>
+            </value>
+            <value>
+                <fullName>New Package 7 : 22.5L</fullName>
+                <default>false</default>
+                <label>Package 7 : 22.5L</label>
+            </value>
+            <value>
+                <fullName>New Package 8 : 30L</fullName>
+                <default>false</default>
+                <label>Package 8 : 30L</label>
+            </value>
+            <value>
+                <fullName>Package eSHIP</fullName>
+                <default>false</default>
+                <label>Package eSHIP</label>
+            </value>
+            <value>
+                <fullName>New Package 9 : 3.5L</fullName>
+                <default>false</default>
+                <label>New Package 9: 3.5L</label>
+            </value>
+            <value>
+                <fullName>New Package 10 : 12.5L</fullName>
+                <default>false</default>
+                <label>New Package 10 : 12.5L</label>
+            </value>
+            <value>
+                <fullName>New Package 11 : 20L</fullName>
+                <default>false</default>
+                <label>New Package 11 : 20L</label>
+            </value>
+            <value>
+                <fullName>New Package 12 : 25L</fullName>
+                <default>false</default>
+                <label>New Package 12 : 25L</label>
+            </value>
+            <value>
+                <fullName>Package 1 : 30K</fullName>
+                <default>false</default>
+                <label>Package 1 : 30K</label>
+            </value>
+            <value>
+                <fullName>New BVC BATH</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>BVC BATH</label>
+            </value>
+            <value>
+                <fullName>New BVC eSHIP</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>BVC eSHIP</label>
+            </value>
+            <value>
+                <fullName>Package 10 : 15L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package 10 : 15L</label>
+            </value>
+            <value>
+                <fullName>Package 11 : 17.5L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package 11 : 17.5L</label>
+            </value>
+            <value>
+                <fullName>Package 12 : 20L &amp; Above</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package 12 : 20L &amp; Above</label>
+            </value>
+            <value>
+                <fullName>Package 3 : 1.2L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package 3 : 1.2L</label>
+            </value>
+            <value>
+                <fullName>Package 4 : 2.5L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package 4 : 2.5L</label>
+            </value>
+            <value>
+                <fullName>Package 5 : 3.5L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package 5 : 3.5L</label>
+            </value>
+            <value>
+                <fullName>Package 6 : 5L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package 6 : 5L</label>
+            </value>
+            <value>
+                <fullName>Package 7 : 7.5L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package 7 : 7.5L</label>
+            </value>
+            <value>
+                <fullName>Package 8 : 10L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package 8 : 10L</label>
+            </value>
+            <value>
+                <fullName>Package 9 : 12.5L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package 9 : 12.5L</label>
+            </value>
+            <value>
+                <fullName>Package ExhibiSHIP 10 L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package ExhibiSHIP 10 L</label>
+            </value>
+            <value>
+                <fullName>Package ExhibiSHIP 2.5 L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package ExhibiSHIP 2.5 L</label>
+            </value>
+            <value>
+                <fullName>Package ExhibiSHIP 5 L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package ExhibiSHIP 5 L</label>
+            </value>
+            <value>
+                <fullName>Package ExhibiSHIP 7.5 L</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Package ExhibiSHIP 7.5 L</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

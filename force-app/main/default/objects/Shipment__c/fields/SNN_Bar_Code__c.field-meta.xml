@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SNN_Bar_Code__c</fullName>
+    <externalId>false</externalId>
+    <formula>/*&quot;https://barcode.tec-it.com/barcode.ashx?data=&quot;+Shipping_Note_Number__c+&quot;&amp;code=Code128&amp;dpi=96&amp;dataseparator=&quot; */
+
+/*&quot;https://quickchart.io/barcode?type=code128&amp;text=&quot; &amp; Shipping_Note_Number__c &amp; &quot;&amp;includetext=true&quot;*/
+
+&quot;https://bwipjs-api.metafloor.com/?bcid=code128&amp;text=&quot; + Shipping_Note_Number__c + &quot;&amp;rotate=N&amp;includetext&amp;textsize=20&quot;
+
+/*
+&quot;https://bwipjs-api.metafloor.com/?bcid=code128&amp;text=&quot;
++ Shipping_Note_Number__c
++ &quot;&amp;includetext&amp;textsize=18&amp;textyoffset=-10&amp;scale=2&quot;
+
+*/</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>SNN Bar Code</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

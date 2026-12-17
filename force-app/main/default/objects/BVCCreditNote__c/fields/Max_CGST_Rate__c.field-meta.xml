@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Max_CGST_Rate__c</fullName>
+    <label>Max CGST Rate</label>
+    <summarizedField>BVCCredit_Note_Line__c.CGST_Percent__c</summarizedField>
+    <summaryForeignKey>BVCCredit_Note_Line__c.BVCCreditNote__c</summaryForeignKey>
+    <summaryOperation>max</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

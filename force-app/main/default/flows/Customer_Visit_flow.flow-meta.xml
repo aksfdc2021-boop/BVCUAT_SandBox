@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Type_2</name>
+        <label>Type 2</label>
+        <locationX>561</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Type_3</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_fields_based_on_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>A2</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateNumberofvisits2</targetReference>
+            </connector>
+            <label>Update fields based on 2</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Type_3</name>
+        <label>Type 3</label>
+        <locationX>809</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Type_4</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_fields_based_on_3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>A3</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateNumberofvisits3</targetReference>
+            </connector>
+            <label>Update fields based on 3</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Type_4</name>
+        <label>Type 4</label>
+        <locationX>1040</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Type_5</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_fields_based_on_4</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>A4</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateNumberofvisits4</targetReference>
+            </connector>
+            <label>Update fields based on 4</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Type_5</name>
+        <label>Type 5</label>
+        <locationX>1238</locationX>
+        <locationY>755</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_fields_based_on_5</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>A5</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateNumberofvisits5</targetReference>
+            </connector>
+            <label>Update fields based on 5</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Update_fields</name>
+        <label>Update fields</label>
+        <locationX>305</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Type_2</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Type_A</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>A1</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateNumberofvisits1</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Type A</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Customer Visit flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Customer Visit flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>UpdateNumberofvisits1</name>
+        <label>Update Number of visits 1</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>A1</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Base_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every Fortnight</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CBO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every Month</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CEO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every Quarter</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Number_of_CBO_Visits_for_a_month__c</field>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Number_of_CEO_Visits_for_a_Month__c</field>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary_Account_Owner_Visits_for_a_Month__c</field>
+            <value>
+                <numberValue>2.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary_SO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every Fortnight</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Secondary_Owner_Visits_for_a_month__c</field>
+            <value>
+                <numberValue>2.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Secondary_SO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every Month</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdateNumberofvisits2</name>
+        <label>Update Number of visits 2</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>A2</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Base_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every Month</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CBO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every Month</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CEO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every 6 Months</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Number_of_CBO_Visits_for_a_month__c</field>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Number_of_CEO_Visits_for_a_Month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary_Account_Owner_Visits_for_a_Month__c</field>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary_SO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every Month</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Secondary_Owner_Visits_for_a_month__c</field>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Secondary_SO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every Month</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdateNumberofvisits3</name>
+        <label>Update Number of visits 3</label>
+        <locationX>578</locationX>
+        <locationY>647</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>A3</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Base_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every 2 Months</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CBO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every 6 Months</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CEO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Whenever Possible</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Number_of_CBO_Visits_for_a_month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Number_of_CEO_Visits_for_a_Month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary_Account_Owner_Visits_for_a_Month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary_SO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every 2 Months</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Secondary_Owner_Visits_for_a_month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Secondary_SO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every 2 Months</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdateNumberofvisits4</name>
+        <label>Update Number of visits 4</label>
+        <locationX>842</locationX>
+        <locationY>755</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>A4</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Base_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every Quarter</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CBO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Whenever Possible</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CEO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Whenever Possible</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Number_of_CBO_Visits_for_a_month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Number_of_CEO_Visits_for_a_Month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary_Account_Owner_Visits_for_a_Month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary_SO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every Quarter</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Secondary_Owner_Visits_for_a_month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Secondary_SO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every Quarter</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdateNumberofvisits5</name>
+        <label>Update Number of visits 5</label>
+        <locationX>1106</locationX>
+        <locationY>863</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>A5</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Base_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every 6 Months</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CBO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Whenever Possible</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CEO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Whenever Possible</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Number_of_CBO_Visits_for_a_month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Number_of_CEO_Visits_for_a_Month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary_Account_Owner_Visits_for_a_Month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary_SO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every 6 Months</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Secondary_Owner_Visits_for_a_month__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Secondary_SO_Visit_Frequency__c</field>
+            <value>
+                <stringValue>Every 6 Months</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>179</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_fields</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Type__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>400</triggerOrder>
+</Flow>

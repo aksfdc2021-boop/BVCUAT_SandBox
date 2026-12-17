@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionNumber>3</activeVersionNumber>
+    <description>This flow updated finalized AWB and AWB number field to null once bag scan on origin hub again for linehaul cancelation.</description>
+    <masterLabel>Linehaul cancelation once scan on origin Hub</masterLabel>
+</FlowDefinition>

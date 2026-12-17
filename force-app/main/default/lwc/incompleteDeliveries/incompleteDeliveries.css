@@ -1,0 +1,23 @@
+.title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.label {
+    font-weight: 600;
+}
+
+.error {
+    color: #c23934;
+    font-weight: 600;
+    margin-top: 4px;
+}
+.shipment-card {
+    cursor: pointer;
+}
+
+.shipment-card:hover {
+    border-color: #de1c9a;
+    color: rgb(23, 165, 178);
+}

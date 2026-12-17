@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>User_Hub__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>User Hub</label>
+    <referenceTo>Hub__c</referenceTo>
+    <relationshipLabel>Vehicles Data</relationshipLabel>
+    <relationshipName>Vehicles_Data</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

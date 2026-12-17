@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Exhibition_Required_Condition</fullName>
+    <active>false</active>
+    <errorConditionFormula>IF(AND(IsExhibition__c = true, OR(ISBLANK(Exhibition__c) ,ISBLANK(TEXT(Exhibition_Movement_Type__c)) )), true, false)</errorConditionFormula>
+    <errorMessage>Please Enter Exhibition Information</errorMessage>
+</ValidationRule>

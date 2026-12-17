@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Universe_Cost_Charge__c</fullName>
+    <label>Total Universe Cost Charge</label>
+    <summarizedField>External_Contract_Shipment__c.Universe_Cost_Charge__c</summarizedField>
+    <summaryForeignKey>External_Contract_Shipment__c.Shipment_Summary__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

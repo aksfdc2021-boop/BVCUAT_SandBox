@@ -1,0 +1,28 @@
+.sales-path {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stage-box {
+    padding: 15px 20px;
+    border-radius: 20px; /* Curved edges */
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    min-width: 350px;
+    position: relative;
+	border-top-left-radius: 0%;
+	border-bottom-left-radius: 0%;
+}
+
+
+.stage-box:not(:last-child)::after {
+    content: '➡';
+    position: absolute;
+    right: -15px;
+    top: 46%;
+    transform: translateY(-50%);
+    font-size: 50px;
+    color: gray;
+}

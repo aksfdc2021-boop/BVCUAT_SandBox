@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_Authority_Signatory</name>
+        <label>Check Authority Signatory</label>
+        <locationX>182</locationX>
+        <locationY>923</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Authority_Signatory</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Customer_Authorized_Signatory__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Authority_Signaotory</targetReference>
+            </connector>
+            <label>Authority Signatory</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Evaluator_Role</name>
+        <label>Check Evaluator Role</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>Check_Authority_Signatory</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_For_Evaluator_Role</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Evaluator__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Evaluator_People_Role</targetReference>
+            </connector>
+            <label>Check For Evaluator Role</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_People_Role</name>
+        <label>Check Decision Maker People Role</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Check_Evaluator_Role</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_Decision_Maker</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Decision_Maker__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Related_Decision_People_role</targetReference>
+            </connector>
+            <label>Check Decision Maker</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Address</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Account__r.Billing_Address__r.ADDRESS1__c}&amp; &apos; &apos; &amp; {!$Record.Account__r.Billing_Address__r.ADDRESS2__c}</expression>
+    </formulas>
+    <formulas>
+        <name>BillingFrequency</name>
+        <dataType>String</dataType>
+        <expression>TEXT({!$Record.Account__r.Billing_Frequency__c} )</expression>
+    </formulas>
+    <formulas>
+        <name>enddate</name>
+        <dataType>Date</dataType>
+        <expression>ADDMONTHS({!$Record.Start_Date__c} ,12) -1</expression>
+    </formulas>
+    <formulas>
+        <name>NewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>NonACRENDDATE</name>
+        <dataType>Date</dataType>
+        <expression>ADDMONTHS({!$Record.Start_Date__c} ,36) -1</expression>
+    </formulas>
+    <formulas>
+        <name>PaymentTerms</name>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!$Record.Business_Type__c} ,&apos;ACR&apos;),&apos;Immediate&apos;,
+IF(ISPICKVAL({!$Record.Business_Type__c} ,&apos;Non ACR&apos;),
+IF(ISPICKVAL({!$Record.Account__r.Credit_Days__c} ,&apos;15&apos;),&apos;Net 15&apos;,
+IF(ISPICKVAL({!$Record.Account__r.Credit_Days__c} ,&apos;30&apos;),&apos;Net 30&apos;,
+IF(ISPICKVAL({!$Record.Account__r.Credit_Days__c} ,&apos;45&apos;),&apos;Net 45&apos;,&apos;&apos;)) ),&apos;&apos;))</expression>
+    </formulas>
+    <interviewLabel>BVCQuote Latest {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BVCQuote Create People role</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Authority_Signaotory</name>
+        <label>Create Authority Signaotory</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <inputAssignments>
+            <field>BVCQuote__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>People__c</field>
+            <value>
+                <elementReference>$Record.Customer_Authorized_Signatory__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Role__c</field>
+            <value>
+                <stringValue>Authorized Signatory</stringValue>
+            </value>
+        </inputAssignments>
+        <object>People_Role__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Evaluator_People_Role</name>
+        <label>Create Evaluator People Role</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <connector>
+            <targetReference>Check_Authority_Signatory</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>BVCQuote__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>People__c</field>
+            <value>
+                <elementReference>$Record.Evaluator__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Role__c</field>
+            <value>
+                <stringValue>Evaluator</stringValue>
+            </value>
+        </inputAssignments>
+        <object>People_Role__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Related_Decision_People_role</name>
+        <label>Create Related Decision  People role</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Check_Evaluator_Role</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>BVCQuote__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>People__c</field>
+            <value>
+                <elementReference>$Record.Decision_Maker__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Role__c</field>
+            <value>
+                <stringValue>Decision Maker</stringValue>
+            </value>
+        </inputAssignments>
+        <object>People_Role__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_People_Role</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Business_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ACR</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Business_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Non ACR</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Business_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Exhibition</stringValue>
+            </value>
+        </filters>
+        <object>BVCQuote__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

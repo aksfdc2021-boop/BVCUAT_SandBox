@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>exclude_billing_automation</name>
+        <label>exclude billing automation</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>no</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Customer__r.Exclude_Billing_Automation__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Valueable_Price_Data</targetReference>
+            </connector>
+            <label>no</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Validate_Invoice</name>
+        <label>Validate Invoice</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>update_checkbox_to_false</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Gold</name>
+            <conditionLogic>(1 OR 2) AND 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Multi_Product_Description__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>GOLD</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Multi_Product_Description__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>gold</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Shipment_Value__c</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>thresholdforgold</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_checkbox</targetReference>
+            </connector>
+            <label>Gold</label>
+        </rules>
+        <rules>
+            <name>Silver</name>
+            <conditionLogic>(1 OR 2) AND 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Multi_Product_Description__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Silver</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Multi_Product_Description__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>SILVER</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Shipment_Value__c</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>thresholdforSilver</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_checkbox</targetReference>
+            </connector>
+            <label>Silver</label>
+        </rules>
+        <rules>
+            <name>Diamond</name>
+            <conditionLogic>(1 OR 2) AND 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Multi_Product_Description__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>DIAMOND</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Multi_Product_Description__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>diamonds</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Shipment_Value__c</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>thresholdforDiamond</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_checkbox</targetReference>
+            </connector>
+            <label>Diamond</label>
+        </rules>
+    </decisions>
+    <description>Evaluating formula- added condition for non acr</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>BangaloreHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3mJ1000000XdDRIA0&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000ILGKAA4&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000ILGFAA4&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5aAAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>ChennaiHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c} =&apos;a3me20000000NpRAAU&apos;,
+{!$Record.Origin_Hub__c} =&apos;a3m5g000000J14WAAS&apos;,
+{!$Record.Origin_Hub__c} =&apos;a3m5g000000ILGGAA4&apos;,
+{!$Record.Origin_Hub__c} =&apos;a3m5g000000Hn66AAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>DelhiHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3me20000000MwbAAE&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000ZZ5bAAG&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000IJSaAAO&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5fAAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>HyderabadHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3mJ1000000XaEpIAK&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5mAAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>KeralaHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3m5g000000ILGLAA4&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn67AAC&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn63AAC&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5tAAC&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5pAAC&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>MaharashtraHubs</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Origin_Hub__c}= &apos;a3mJ1000000XZEYIA4&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000Hn5hAAC&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000IIykAAG&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000IIygAAG&apos;,
+{!$Record.Origin_Hub__c}= &apos;a3m5g000000IIypAAG&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>MumbaiSuratCityCheck</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(
+   OR(
+      AND({!$Record.Origin_Address_City__c} = &quot;Mumbai&quot;, {!$Record.Destination_Address_City__c}= &quot;Surat&quot;),
+      AND({!$Record.Origin_Address_City__c}  = &quot;Surat&quot;, {!$Record.Destination_Address_City__c}= &quot;Mumbai&quot;)
+   )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>thresholdforDiamond</name>
+        <dataType>Number</dataType>
+        <expression>({!Valueable_Price_Data.Diamond_Price__c} * {!$Record.Net_Weight__c}) * 0.4</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>thresholdforgold</name>
+        <dataType>Number</dataType>
+        <expression>({!Valueable_Price_Data.Gold_Price__c} * {!$Record.Net_Weight__c}) * 0.4</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>thresholdforSilver</name>
+        <dataType>Number</dataType>
+        <expression>({!Valueable_Price_Data.Silver_Price__c} * {!$Record.Net_Weight__c}) * 0.4</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>Shipment Invoice value vs weight validation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Shipment Invoice value vs weight validation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Valueable_Price_Data</name>
+        <label>Valueable Price Data</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Validate_Invoice</targetReference>
+        </connector>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Valueable_Price__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>update_checkbox</name>
+        <label>update checkbox</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Shipment_Value_Mismatched__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Shipment_Value_Mismatched__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_checkbox_to_false</name>
+        <label>update checkbox to false</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>BVC_CB_Product_Description__c</field>
+            <value>
+                <stringValue>Cal done</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Shipment_Value_Mismatched__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>exclude_billing_automation</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>AND(
+   NOT(ISBLANK({!$Record.Shipment_Value__c})),
+   {!$Record.Weighing_Completed__c} = TRUE,
+   {!$Record.IsExhibition__c} = FALSE,
+{!$Record.Exception_weighing__c}= FALSE,
+   NOT(
+      OR(
+         AND(
+            TEXT({!$Record.Origin_Address_Name__r.Active_Pincode__r.City__c}) = &quot;Mumbai&quot;,
+            TEXT({!$Record.Destination_Address_Name__r.Active_Pincode__r.City__c}) = &quot;Surat&quot;,
+             TEXT({!$Record.Customer__r.Customer_Category_Static__c}) = &quot;Non-ACR&quot;
+         ),
+         AND(
+            TEXT({!$Record.Origin_Address_Name__r.Active_Pincode__r.City__c}) = &quot;Surat&quot;,
+            TEXT({!$Record.Destination_Address_Name__r.Active_Pincode__r.City__c}) = &quot;Mumbai&quot;,
+            TEXT({!$Record.Customer__r.Customer_Category_Static__c}) = &quot;Non-ACR&quot;
+         )
+      )
+   )
+)</filterFormula>
+        <object>Shipment__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

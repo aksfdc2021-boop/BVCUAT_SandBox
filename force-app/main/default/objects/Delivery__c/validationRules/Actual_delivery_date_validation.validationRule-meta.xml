@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Actual_delivery_date_validation</fullName>
+    <active>true</active>
+    <description>Actual delivery date and time should not be greater than current date and time.</description>
+    <errorConditionFormula>AND(
+    Actual_Delivery_Date_and_Time__c &gt; NOW(),
+    NOT(
+        CONTAINS(
+            &quot;,&quot; &amp; $Label.Validation_Bypass_Users &amp; &quot;,&quot;,
+            &quot;,&quot; &amp; $User.Username &amp; &quot;,&quot;
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Actual_Delivery_Date_and_Time__c</errorDisplayField>
+    <errorMessage>Delivery date should not be greater than the current date.</errorMessage>
+</ValidationRule>

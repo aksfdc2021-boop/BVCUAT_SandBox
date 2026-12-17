@@ -1,0 +1,18 @@
+<apex:page controller="BVC_HAWB_DocumentController">
+
+<apex:form >
+
+    <h3>Select Print Type</h3>
+
+    <apex:selectRadio value="{!printType}">
+        <apex:selectOption itemLabel="Normal" itemValue="N"/>
+        <apex:selectOption itemLabel="Normal with T&C" itemValue="T"/>
+    </apex:selectRadio>
+
+    <br/><br/>
+
+    <apex:commandButton value="Print" action="{!redirectToPDF}" />
+
+</apex:form>
+
+</apex:page>

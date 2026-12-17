@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FleetX_Gunmen__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Armed Guard</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>FleetX_People__c.People_userType__c</field>
+            <operation>startsWith</operation>
+            <value>Gun</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>FleetX_People__c</referenceTo>
+    <relationshipLabel>FleetXJobs (FleetX_Gunmen)</relationshipLabel>
+    <relationshipName>FleetXJobs1</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pickup_Cancelled_Reason__c</fullName>
+    <label>Pickup Cancelled Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Duplicate Pickup</fullName>
+                <default>false</default>
+                <label>Duplicate Pickup</label>
+            </value>
+            <value>
+                <fullName>Customer Declined Pickup</fullName>
+                <default>false</default>
+                <label>Customer Declined Pickup</label>
+            </value>
+            <value>
+                <fullName>Tech Issues</fullName>
+                <default>false</default>
+                <label>Tech Issues</label>
+            </value>
+            <value>
+                <fullName>Operational Issues</fullName>
+                <default>false</default>
+                <label>Operational Issues</label>
+            </value>
+            <value>
+                <fullName>Material Not ready</fullName>
+                <default>false</default>
+                <label>Material Not Ready</label>
+            </value>
+            <value>
+                <fullName>Incorrect Pickup Details</fullName>
+                <default>false</default>
+                <label>Incorrect Pickup Details</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

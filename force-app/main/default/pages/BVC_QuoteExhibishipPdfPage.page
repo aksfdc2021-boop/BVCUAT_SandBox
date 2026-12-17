@@ -1,0 +1,1112 @@
+<apex:page renderAs="pdf" cache="false"  Controller="BVC_quoteExhibishipPdfController"  showHeader="false" sidebar="false"
+           standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false" docType="html-5.0" >
+
+<html>
+
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Order Form</title>
+    <style type="text/css" media="print">
+        @page {
+                size: landscape;              
+                margin:0.5cm;
+               margin-bottom: 0.5cm;
+              
+                } 
+        .container {
+            display: grid;
+            grid-template-columns: grid-template-columns: 230px 230px 230px;
+            ;
+            gap: 10px;
+            padding: 1px;
+        }
+
+        .column {
+            padding: 1px;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2A3875;
+            color: white;
+            font-size: 13px;
+        }
+
+        td {
+            font-size: 13px;
+        }
+
+        .header {
+            background-color: #2A3875;
+            color: white;
+            text-align: center;
+        }
+
+        .subheader {
+            background-color: #2A3875;
+            color: white;
+            text-align: left;
+            font-size: 10px;
+        }
+        .page-break {
+        page-break-before: always;
+    }
+    </style>
+</head>
+
+<body>
+    <apex:variable value="{!BVCQuoteList[0]}" var="quoteRecord" />
+   
+  
+  <div>
+      
+     <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+       <tr >
+           <td style="text-align:center; border: 0px solid #000;">
+              <apex:image value="{!$Resource.BVC_Logistics_LOGO}" alt="MEMBER" width="100" height="60px"/>
+           </td>
+            <p style="text-align:center;">
+                ORDER FORM
+           </p>
+       </tr> 
+       
+        <tr>
+            <td colspan='4' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                CUSTOMER 
+            </td>
+            <td colspan='4' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                BVC 
+            </td>
+            <td colspan='4' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                ORDER DETAILS
+            </td>
+        </tr>
+        <tr>
+            <td colspan='2' style="background-color:#2A3875; color: white; border: 1px solid #000;text-align:left; padding: 8px;font-size:9px">
+                Entity Name 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                 {!quoteRecord.Account_Name__c}   
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Entity Name
+            </td>
+              <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+              {!quoteRecord.BVC_Entity__r.name}   
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Document No.
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+               {!quoteRecord.Name}
+            </td>
+        </tr>
+        <tr>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:9px">
+               Billing Address
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                {!quoteRecord.Billing_Address__r.name}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Address 
+            </td>
+              <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px;">
+                  {!quoteRecord.BVC_Billing_Entity_Address_Line_1__c} <br/> {!quoteRecord.BVC_Billing_Entity_Address_Line_2__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+               Quote Sent Date
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                   
+                 <apex:outputText value="{0,date,MMM dd , yyyy}"> <apex:param value="{!quoteRecord.Quote_Sent_Date__c}" /> </apex:outputText>
+            </td>
+        </tr>
+        <tr>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:9px">
+                City
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                 {!quoteRecord.Bill_To_City__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                City
+            </td>
+              <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+               {!quoteRecord.BVC_Billing_Entity_City__c} 
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Document Date
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                
+                <apex:outputText value="{0,date,MMM dd , yyyy}"> <apex:param value="{!quoteRecord.Document_Date__c}" /> </apex:outputText>
+                
+            </td>
+        </tr>
+        <tr>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:9px">
+             Pincode
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                {!quoteRecord.Bill_To_Postal_Code__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+            Pincode
+            </td>
+              <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                {!quoteRecord.BVC_Billing_Entity_Pincode__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Contract Start Date
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                
+                <apex:outputText value="{0,date,MMM dd , yyyy}"> <apex:param value="{!quoteRecord.Start_Date__c}" /> </apex:outputText>
+            </td>
+        </tr>
+        <tr>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:9px">
+               State
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                 {!quoteRecord.Bill_To_State__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                State
+            </td>
+              <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+               {!quoteRecord.BVC_Billing_Entity_State__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Contract End Date
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+              
+                 <apex:outputText value="{0,date,MMM dd , yyyy}"> <apex:param value="{!quoteRecord.End_Date__c}" /> </apex:outputText>
+            </td>
+        </tr>
+        <tr>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:9px">
+              Country
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                 {!quoteRecord.Bill_To_Country__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Country
+            </td>
+              <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+               {!quoteRecord.BVC_Billing_Entity_Country__c} 
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Created By 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                {!quoteRecord.Owner.name}
+            </td>
+        </tr>
+        <tr>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:9px">
+                PAN 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                  {!quoteRecord.Customer_PAN__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                PAN
+            </td>
+              <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                {!quoteRecord.BVC_Billing_Entity_PAN__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Email ID 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                 {!quoteRecord.Owner.email}
+            </td>
+        </tr>
+        <tr>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:9px">
+                Name as per PAN 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                 {!quoteRecord.Customer_Name_As_Per_Pan__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                GST Registration Number
+            </td>
+              <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                {!quoteRecord.BVC_Billing_Entity_GSTIN__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Contact Number 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                 {!quoteRecord.Owner.phone}
+            </td>
+        </tr>
+        <tr>
+            <td colspan='2' style="background-color:#2A3875; color: white;order: 1px solid #000;text-align:left; padding: 8px;font-size:9px">
+                GST Registration Number 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                  {!quoteRecord.Bill_To_GSTIN__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Authorized Signatory Full Name
+            </td>
+              <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                 {!quoteRecord.BVC_Authorized_Signatory__r.name}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Quote Valid Until 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+              
+                <apex:outputText value="{0,date,MMM dd , yyyy}"> <apex:param value="{!quoteRecord.Quote_sent_date_add_30__c}" /> </apex:outputText>
+            </td>
+        </tr>
+        <tr>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:9px">
+                Authorized Signatory Full Name 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                  {!quoteRecord.Customer_Authorized_Signatory__r.name}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Authorized Signatory Designation
+            </td>
+              <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                  {!quoteRecord.BVC_Authorized_Signatory_Designation__c}
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Contract Type 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                   {!quoteRecord.Business_Type__c}
+            </td>
+        </tr>
+        <tr>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:9px">
+                Authorized Signatory Designation 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                  {!quoteRecord.Customer_Authorized_Signatory_Designatio__c}
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                
+            </td>
+              <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                 
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Payment Term 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                 {!quoteRecord.Payment_Terms__c}
+            </td>
+        </tr>
+        <tr>
+            <td colspan='2' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:9px">
+                
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                 
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                
+            </td>
+              <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                 
+            </td>
+            <td colspan='2' style="background-color:#2A3875; color: white;border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                Billing Frequency
+            </td>
+            <td colspan='2' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                {!quoteRecord.Customer_Billing_Frequency__c}
+            </td>
+        </tr>
+    </thead>
+ 
+       </table>
+       <br/><br/><br/><br/>
+       <table  style="width: 100%;border: 0px solid #000;">
+                         <tr >
+                                <td colspan="2" style="border: 0px solid #000;font-size:14px"> Signature
+                                </td> 
+                                <td colspan="2" style="border: 0px solid #000;font-size:14px">
+                                </td>
+                              <td colspan="2" style="border: 0px solid #000;font-size:14px">
+                                </td> 
+                                <td colspan="2" style="border: 0px solid #000;font-size:14px"> Signature
+                                </td>
+                            </tr>   
+                      
+          </table>
+        <div class="page-break"></div>
+        <apex:variable value="{!VaLBVCQuoteLineItemList1[0]}" var="LineRecord" />
+        <apex:variable value="{!ValBVCQuoteLineItemList2[0]}" var="LineRecord1"/>
+       <apex:variable value="{!ValBVCQuoteLineItemList3[0]}" var="LineRecord2"/>
+       <apex:variable value="{!ValBVCQuoteLineItemList4[0]}" var="LineRecord3"/>
+      
+          <apex:variable value="{!SilLBVCQuoteLineItemList1[0]}" var="SilRecord1"/>
+        <apex:variable value="{!SilBVCQuoteLineItemList2[0]}" var="SilRecord2"/>
+        <apex:variable value="{!SilBVCQuoteLineItemList3[0]}" var="SilRecord3"/>
+        <apex:variable value="{!SilBVCQuoteLineItemList4[0]}" var="SilRecord4"/>
+      
+       <apex:variable value="{!VaLBVCQuoteLineItemList5[0]}" var="LineRecord4" />
+        <apex:variable value="{!ValBVCQuoteLineItemList6[0]}" var="LineRecord5"/>
+        <apex:variable value="{!ValBVCQuoteLineItemList7[0]}" var="LineRecord6"/>
+        <apex:variable value="{!ValBVCQuoteLineItemList8[0]}" var="LineRecord7"/>
+      
+        <apex:variable value="{!SilLBVCQuoteLineItemList5[0]}" var="SilRecord5"/>
+        <apex:variable value="{!SilBVCQuoteLineItemList6[0]}" var="SilRecord6"/>
+        <apex:variable value="{!SilBVCQuoteLineItemList7[0]}" var="SilRecord7"/>
+        <apex:variable value="{!SilBVCQuoteLineItemList8[0]}" var="SilRecord8"/>
+      
+         <apex:variable value="{!VaLBVCQuoteLineItemList9[0]}" var="LineRecord8" />
+        <apex:variable value="{!ValBVCQuoteLineItemList10[0]}" var="LineRecord9"/>
+       <apex:variable value="{!ValBVCQuoteLineItemList11[0]}" var="LineRecord10"/>
+        <apex:variable value="{!ValBVCQuoteLineItemList12[0]}" var="LineRecord11"/>
+       <apex:variable value="{!ValBVCQuoteLineItemList13[0]}" var="LineRecord12"/>
+       <apex:variable value="{!ValBVCQuoteLineItemList14[0]}" var="LineRecord13"/>
+      
+         <apex:variable value="{!SilLBVCQuoteLineItemList9[0]}" var="SilRecord9"/>
+        <apex:variable value="{!SilBVCQuoteLineItemList10[0]}" var="SilRecord10"/>
+       <apex:variable value="{!SilBVCQuoteLineItemList11[0]}" var="SilRecord11"/>
+       <apex:variable value="{!SilBVCQuoteLineItemList12[0]}" var="SilRecord12"/> 
+        <apex:variable value="{!SilBVCQuoteLineItemList13[0]}" var="SilRecord13"/>  
+        <apex:variable value="{!SilBVCQuoteLineItemList14[0]}" var="SilRecord14"/>  
+      
+       <apex:variable value="{!GenBVCQuoteLineItemList1[0]}" var="genRecord1"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList2[0]}" var="genRecord2"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList3[0]}" var="genRecord3"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList4[0]}" var="genRecord4"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList5[0]}" var="genRecord5"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList6[0]}" var="genRecord6"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList7[0]}" var="genRecord7"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList8[0]}" var="genRecord8"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList9[0]}" var="genRecord9"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList10[0]}" var="genRecord10"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList11[0]}" var="genRecord11"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList12[0]}" var="genRecord12"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList13[0]}" var="genRecord13"/> 
+        <apex:variable value="{!GenBVCQuoteLineItemList14[0]}" var="genRecord14"/> 
+      
+       <table>
+                <thead>
+                    <tr>
+                        <th colspan="15" style="background-color: white;color: black;text-align: center;">BVC EXHIBITION ACR Domestic B2B Pricing<br/>1 July 2025</th>
+                    </tr>
+                 
+
+                </thead>
+                <tbody>
+                       
+                    <tr>
+                        <td rowspan = "2" colspan="3" style=" background-color: #2A3875;color: white;">Annual Contract<br/>(ACR) Value</td>
+                        <td rowspan = "2" colspan="3" style=" background-color: #2A3875;color: white;">Shipment Gross<br/> Weight Slab (KG)</td>
+                        <td rowspan = "1" colspan="3" style=" background-color: #2A3875;color: white;">ValSHIP - Freight Per Gram of Gross Weight</td>
+                        <td rowspan = "1" colspan="3" style=" background-color: #2A3875;color: white;">SilverSHIP - Freight Per KG of Gross Weight</td>
+                         <td rowspan = "1" colspan="3" style=" background-color: #2A3875;color: white;">GenSHIP - Freight Per KG of Gross Weight</td>
+                      
+                    </tr>
+                  
+                    <tr>
+                       
+                        
+                        <td style=" background-color: #2A3875;color: white;">Within Region </td>
+                        <td style=" background-color: #2A3875;color: white;">Metro to Metro </td>
+                        <td style=" background-color: #2A3875;color: white;">Rest of India </td>
+                      
+                        <td style=" background-color: #2A3875;color: white;">Within Region</td>
+                        <td style=" background-color: #2A3875;color: white;">Metro to Metro </td>
+                        <td style=" background-color: #2A3875;color: white;">Rest of India </td>
+                      
+                        <td style=" background-color: #2A3875;color: white;">Within Region</td>
+                        <td style=" background-color: #2A3875;color: white;">Metro to Metro </td>
+                        <td style=" background-color: #2A3875;color: white;">Rest of India </td>
+                        
+                    </tr>
+                    
+                    <tr style="color: black;">
+
+                        <td   rowspan="6" colspan="3" style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                          {!quoteRecord.BVC_ExhibiSHIP_Price_Slab__c }
+                        </td>
+                        <td  rowspan="1" colspan="3" style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            0-1
+                        </td>
+                    
+                        <td rowspan="1"  colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                         {!LineRecord1.Rate_Amount__c}
+                        </td>
+
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                         {!LineRecord2.Rate_Amount__c}
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                          {!LineRecord3.Rate_Amount__c}
+                        </td>
+
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                          {!SilRecord2.Rate_Amount__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!SilRecord3.Rate_Amount__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                             {!SilRecord4.Rate_Amount__c} 
+                        </td>
+                       <!-- //genship  -->
+                       
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                          {!genRecord2.Rate_Amount__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!genRecord3.Rate_Amount__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                             {!genRecord4.Rate_Amount__c} 
+                        </td>
+
+                    </tr>
+                   
+                    <tr style="color: black;">
+
+                        
+                        <td  rowspan="1" colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           1.01-20
+                        </td>
+
+                        <td rowspan="1"  colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!LineRecord5.Rate_Amount__c}
+                        </td>
+
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!LineRecord6.Rate_Amount__c}
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!LineRecord7.Rate_Amount__c}
+                        </td>
+
+                       
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!SilRecord6.Rate_Amount__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                          {!SilRecord7.Rate_Amount__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                          {!SilRecord8.Rate_Amount__c} 
+                        </td>
+                        <!-- //genship  -->
+                        
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                          {!genRecord6.Rate_Amount__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!genRecord7.Rate_Amount__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                             {!genRecord8.Rate_Amount__c} 
+                        </td>
+
+                    </tr>
+                    
+                     <tr style="color: black;">
+
+                       
+                        <td  rowspan="1" colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           20.01+
+                        </td>
+
+                       
+                        <td rowspan="1"  colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            {!LineRecord9.Rate_Amount__c}
+                        </td>
+
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                          {!LineRecord10.Rate_Amount__c}
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                         {!LineRecord11.Rate_Amount__c}
+                        </td>
+
+
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                        {!SilRecord10.Rate_Amount__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                        {!SilRecord11.Rate_Amount__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                         {!SilRecord12.Rate_Amount__c} 
+                        </td>
+                         <!-- //genship  -->
+                       
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                          {!genRecord10.Rate_Amount__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!genRecord11.Rate_Amount__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!genRecord12.Rate_Amount__c} 
+                        </td>
+
+                    </tr>
+                    <tr style="color: black;">
+
+                       
+                        <td  rowspan="1" colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                              Minimum 
+                        </td>
+
+                     
+                        <td rowspan="1"  colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            {!LineRecord9.Minimum_Freight__c}
+                        </td>
+
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                          {!LineRecord10.Minimum_Freight__c}
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                         {!LineRecord11.Minimum_Freight__c}
+                        </td>
+
+                       
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                        {!SilRecord10.Minimum_Freight__c}
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                         {!SilRecord11.Minimum_Freight__c}
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                         {!SilRecord12.Minimum_Freight__c}
+                        </td>
+                        <!-- //genship  -->
+                        
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                          {!genRecord2.Minimum_Freight__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!genRecord3.Minimum_Freight__c} 
+                        </td>
+                        <td colspan='1' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                             {!genRecord4.Minimum_Freight__c} 
+                        </td>
+
+
+                    </tr>
+                    
+                </tbody>
+            </table><br/>
+        <table> 
+            <tbody>
+                 <tr>
+                     <td  rowspan="2" colspan='3' style=" background-color: #2A3875;color: white;">
+                          Shipment No of Package
+                     </td>
+                     <td  rowspan="1" colspan='3' style=" background-color: #2A3875;color: white;">
+                         ValSHIP - Freight Per Shipments
+                     </td>
+                     <td  rowspan="1" colspan='3' style=" background-color: #2A3875;color: white;">
+                         SilverSHIP - Freight Per Shipments
+                     </td>
+                     <td  rowspan="1" colspan='3' style=" background-color: #2A3875;color: white;">
+                         GenSHIP - Freight Per Shipments
+                     </td>
+                 </tr>
+                    
+                <tr>
+                     <td  rowspan = "1" colspan="3"  style=" background-color: #2A3875;color: white;">Within City </td>
+                     <td  rowspan = "1" colspan="3" style=" background-color: #2A3875;color: white;">Within City </td>
+                     <td  rowspan = "1" colspan="3" style=" background-color: #2A3875;color: white;">Within City </td>
+                   
+                </tr>
+                <tr>
+                      <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           1-2
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!LineRecord.Rate_Amount__c}
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            {!SilRecord1.Rate_Amount__c}  
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!genRecord1.Rate_Amount__c}
+                        </td>
+                </tr>
+                 <tr>
+                      <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           3-5
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!LineRecord4.Rate_Amount__c}
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            {!SilRecord5.Rate_Amount__c}  
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                             {!genRecord5.Rate_Amount__c}
+                        </td>
+                </tr>
+                  <tr>
+                      <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           6-10
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!LineRecord8.Rate_Amount__c}
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!SilRecord9.Rate_Amount__c} 
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!genRecord9.Rate_Amount__c}
+                        </td>
+                </tr>
+                  <tr>
+                      <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           11-15
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                         {!LineRecord12.Rate_Amount__c}
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            {!SilRecord13.Rate_Amount__c} 
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!genRecord13.Rate_Amount__c}
+                        </td>
+                </tr>
+                <tr>
+                      <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           15 &amp; Above
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            {!LineRecord13.Rate_Amount__c}
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                           {!SilRecord14.Rate_Amount__c}
+                        </td>
+                    <td colspan='3' style="border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                          {!genRecord14.Rate_Amount__c}
+                        </td>
+                </tr>  
+            </tbody>
+      </table> <br/><br/><br/><br/>
+     
+             <table  style="width: 100%;border: 0px solid #000;">
+                         <tr >
+                                <td colspan="2" style="border: 0px solid #000;font-size:14px"> Signature
+                                </td> 
+                                <td colspan="2" style="border: 0px solid #000;font-size:14px">
+                                </td>
+                              <td colspan="2" style="border: 0px solid #000;font-size:14px">
+                                </td> 
+                                <td colspan="2" style="border: 0px solid #000;font-size:14px">Signature
+                                </td>
+                            </tr>      
+                      
+            </table>
+      
+               <div class="page-break"></div>
+             <table>
+                <thead>
+                    <tr>
+                        <th colspan="14" style="background-color: white;color: black;text-align: center;">BVC EXHIBITION ACR Domestic B2B Pricing W.e.f. 1st July 2025<br/>Terms and Conditions</th>
+                    </tr>
+                  
+                </thead>
+                <tbody>
+                    <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            1
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                           This ACR Tariff is for domestic  Exhibition movement (in consolidation at Normal TAT) of valuable/vulnerable cargo within India. Valuable/Vulnerable cargo shall include (but not limited to) precious metals &amp; precious jewelry, precious &amp; semi‐ precious stones, coins, and diamonds.
+                        </td>
+
+                    </tr>
+                    <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            2
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                            Locations mentioned in the Coverage as shown on https://www.bvclogistics.com/coverage-domestic/ shall be applicable
+                            throughout the contract life.
+                        </td>
+
+                    </tr>
+                    <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            3
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                           Fuel Surcharge shall be INR  {!LineRecord.Fuel_Surcharge__c}/- per shipment.
+                        </td>
+
+                    </tr>
+                    <tr>
+
+                        <td colspan='1' style=";color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            4
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                            Offline locations in Annexure A shall be serviced at an additional cost of INR {!LineRecord7.Offline_Charge__c}/‐(up to 100KM) , INR {!LineRecord7.Indirect_Location__c}/‐ (up to 150KM) &amp; INR {!LineRecord7.Remote_Location__c}/‐ (Up to 250KM) per Shipping
+                                Note. Anything beyond Serviceable Limits will be considered as a special request basis at the cost of INR. 100/‐ Per KM Round Trip Locations not close to an
+                                airport or BVC hub, identified as either 'Offline Location', 'Indirect Location' or
+                                'Remote Location. 
+                        </td>
+
+                    </tr>
+                    <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            5
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                            Liability shall be optional and All-Risk liability shall be charged at {!LineRecord.All_Risk_Liability__c}% of Shipment/Invoice Value or a Fidelity Only policy shall be
+                            chargeable at {!LineRecord.Fidelity_Liability__c}% of Shipment/Invoice Value. Liability for Subrogation shall be charged at {!LineRecord.Subrogation_Liability__c}% of the Shipment/Invoice Value
+                            and can be waived off if the customer gives a Subrogation Waiver letter for BVC from the customer's insurance firm.
+                  
+                        </td>
+
+                    </tr>
+                    <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            6
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                           Vaulting of parcels, if requested, shall be chargeable at INR 2000/‐ per Shipment per night/day
+                        </td>
+
+                    </tr>
+                    <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            7
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                          Pickup or Delivery or any other Service request on a Sunday and/or Holiday shall be chargeable at INR 3000/‐ per Shipment
+                        </td>
+
+                    </tr>
+                     <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            8
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                           The Customer, Shipper &amp; Consignee shall ensure to comply with all the government and statutory requirements and tax formalities
+                           in advance to facilitate transportation and delivery. BVC shall not be liable for any non-compliance by the customer.
+                        </td>
+
+                    </tr>
+                     <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            9
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                            All Government and other statutory taxes, levies to include, GST shall be borne by the customer.
+
+                        </td>
+
+                    </tr>
+                     <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            10
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                            BVC Logistics reserves the right to change the rates, terms and conditions of its offer at any time, before or during the contract life
+                        </td>
+
+                    </tr>
+                     <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            11
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px"> 
+                            If BVC Universe is not used to create a Digital Shipping Note, there would be an additional Data Entry charge of INR {!LineRecord.Universe_Cost_Charge__c}/‐ per shipment.
+                        </td>
+
+                    </tr>
+                     <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            12
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                         If a shipment is requested to be Returned to Origin i.e. RTO after pickup, the return shipment cost shall be equal to the forward
+                           shipment cost.
+                        </td>
+
+                    </tr>
+                     <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            13
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                           For any shipment where a dedicated airline MAWB is requested, it shall be charged an additional INR 500 per KG, or INR 8000,
+                           whichever is higher.
+
+                        </td>
+
+                    </tr>
+                     <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            14
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                           For any shipment where a dedicated vehicle is requested, it shall be charged an additional Rs. 50 per km or INR 10,000/- whichever is higher.
+
+                        </td>
+
+                    </tr>
+                     <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            15
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                          If any government authority like GST, Income Tax, or any other department confiscates a shipment belonging to the Customer and
+                          onfiscates/holds the BVC vehicle, then BVC shall charge a Liaison Charge of INR 10,000 per day.
+
+                        </td>
+
+
+                    </tr>
+                    <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            16
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                        BVC Logistics reserves the right to change the rates, terms and conditions of its offer at any time.
+
+                        </td>
+
+                    </tr>
+               <!--     <tr>
+
+                        <td colspan='1' style="color: black;border: 1px solid #000;text-align:center; padding: 8px;font-size:10px">
+                            17
+                        </td>
+                        <td colspan='13' style="border: 1px solid #000;text-align:left; padding: 8px;font-size:10px">
+                         General Cargo will be charged at the rate of vulnerable cargo if connectivity is by Air else it will be charged INR. 75/kg. each way.
+
+                        </td>
+
+                    </tr>  -->
+
+                </tbody>
+            </table>
+            <br/><br/><br/><br/>
+      
+             <table  style="width: 100%;border: 0px solid #000;">
+                         <tr >
+                                <td colspan="2" style="border: 0px solid #000;font-size:14px"> Signature
+                                </td> 
+                                <td colspan="2" style="border: 0px solid #000;font-size:14px">
+                                </td>
+                              <td colspan="2" style="border: 0px solid #000;font-size:14px">  
+                                </td> 
+                                <td colspan="2" style="border: 0px solid #000;font-size:14px"> Signature
+                                </td>
+                            </tr>   
+                      
+            </table>
+             
+      <div class="page-break"></div>
+       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; grid-column: span 2; word-wrap: break-word;">
+          <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <p style="text-align:center;">
+                        BVC CUSTOMER AGREEMENT
+                    </p>
+                    <tr style="background-color: white;color: black;border: 0px;width: 100%">
+                        <th  style="background-color: white;color: black;border: 0px;text-align:center;"></th>
+                    </tr>
+
+
+                </thead>
+                <tbody>
+                    <tr style="background-color: white;color: black;border: 0px">
+                        <td  style="background-color: white;color: black;border: 0px;text-align:left;font-size:10px">
+
+                            This BVC Master Customer Agreement (the “<b>Agreement</b>”) is made on and between the parties as provided in <b>Annexure A &amp; B</b> of this Agreement. <br/> The parties in Annexure A may individually be referred to as “<b>Party</b>”
+                            and collectively as “<b>Parties</b>”. <br/><br/>
+                            <b>WHEREAS</b> <br/> A. BVC is engaged in providing multi-modal logistics services across transportation, storage, customs brokerage, technology platform, marketplace, inventory management and consulting. <br/><br/> B. The CUSTOMER
+                            requires certain services from the BVC network as set out in Annexure B annexure of this Agreement (“<b>Services</b>”) and has agreed to sign this Agreement.<br/><br/>
+                            <b>The Parties agree as follows:</b> <br/><br/>
+                            <b>1. Authority and authorization of CUSTOMER</b><br/> The CUSTOMER: <br/> (a) Confirms that it has an unrevoked, existing authority of the Board of Directors or Partners to enter into this Agreement.<br/> (a) Agrees and authorizes
+                            BVC and its employee(s), vendor(s), agent(s) and partner(s), to conduct a due diligence on the information provided in the KYC Form. <br/> (b) Authorizes BVC to use any method for storing handling and transporting goods as BVC
+                            sees fit. <br/> (c) Authorizes BVC to search any shipment if and as required by any stakeholder or government entity. The CUSTOMER understands and agrees that BVC may be required to maintain copies of shipping documents in accordance
+                            with applicable laws. <br/> (d) Shall pay to BVC the amounts as specified in Clause 2 of this Agreement.
+                            <br/><br/>
+                            <b>2. Term &amp; Payment Terms</b><br/> (a) This Agreement is perpetual in nature unless either Party terminates this Agreement. <br/> (b) The CUSTOMER agrees to pay, when due, all charges agreed between CUSTOMER and BVC or otherwise
+                            imposed on or incurred by BVC related to the Service, including charges for storage prior to disposition, transportation charges, duties, customs assessments, governmental penalties and fines taxes and other costs and any legal
+                            fees and legal costs incurred by BVC in collecting payment from the CUSTOMER or relating to CUSTOMER’s Shipment. <br/> (c) BVC reserves the right to levy interest of 3% per month on the entire overdue amount in all cases.<br/>                            (d) The CUSTOMER will not set off claim of one BVC entity against another unless a written consent has been issued by an authorized signatory of the concerned BVC entities.<br/> (e) The CUSTOMER undertakes to pay BVC for all
+                            changes in the scope of Services, whether requested by CUSTOMER in writing or verbally. <br/> (f) Unless otherwise specified by BVC, the charges exclude any taxes, including the Goods and Services Tax (“GST”), under the relevant
+                            legislation.
+                            <br/> (g) The CUSTOMER has agreed to accept the credit notes/debit notes raised by BVC in case of any mismatches.<br/> (h) The CUSTOMER shall bear the tax implication for late acceptance of such credit notes as reversal of such
+                            credit note claimed by the BVC as it would have interest implications or the freight for the shipment.<br/> (i) BVC shall have a lien upon all goods and recover the value of the commodities for any amount due under this Agreement
+                            that is not paid by the CUSTOMER within 7 days post the final notice from BVC for the payment of the overdue amount. <br/> (j) All payments from the CUSTOMER under this Agreement shall be paid as an advance in the case of annual
+                            contracts and for all other cases, the payment shall be made within 15 days of BVC raising the invoice CUSTOMER agrees the ACR is for a 12-month period and any unused balance expires and is non-refundable. <br/> (k)The CUSTOMER
+                            agrees to any price hikes by BVC during the year which are due to a rise in costs of Fuel, Airline Costs or any other direct costs incurred by BVC in execution of a Shipment.<br/>
+
+                        </td>
+                        <td  style="background-color: white;color: black;border: 0px;text-align:left;font-size:10px">
+                            <b>3. Indemnification &amp; Liability </b><br/> (a) Neither Party to this Agreement will be liable for breach of this Agreement to the extent caused by or arising from prohibition or restriction by law or regulation of any Government,
+                            fire, flood, storms, weather, strike, lock-out, accident, riots, Acts of God or other events beyond the control of the Party. <br/> (b) The CUSTOMER hereby agrees to indemnify BVC and each of their respective officers, employees
+                            and agents against any loss, damage, claim, action and legal expense which BVC suffers as a direct or indirect result of any negligent act or failure to act by the CUSTOMER.<br/> (c) Both Parties agree that the contents of the
+                            shipment are shipped on a “Said to Contain” basis and BVC stands indemnified against all claims arising on account of the contents of the shipment.<br/> (d) The CUSTOMER understands and agrees that at certain situations, the
+                            custom authorities may require the shipment to be opened and inspected. The CUSTOMER agrees that BVC, and its authorized representative shall be authorized to open the shipment, in the absence of the CUSTOMER. The CUSTOMER
+                            further agrees BVC shall not be liable for any loss or damage arising out of BVC’s control, including opening and examination the contents of the shipment.<br/> (e) BVC assumes no liability to the CUSTOMER or any other person
+                            for any loss or expense due to CUSTOMER’s failure to comply with this agreement. <br/> (f) In the event of loss and/or damage of goods wherein the insurance coverage is requested by the CUSTOMER from BVC, BVC’s liability for
+                            any of its obligations under this Agreement, including without limitation, liability for the loss of a shipment, shall not exceed the lesser of the following:<br/>&nbsp;&nbsp; a.The actual market value of lost, damaged or destroyed
+                            securities at the close of business on the business day immediately preceding the day on which the loss was discovered, or for more than the actual cost of replacing the securities, whichever is less: <br/>&nbsp;&nbsp; b.The
+                            actual cash value at the time of loss or other lost, damaged or destroyed property or for more than the actual cost of repairing or replacing the property with property of similar quality and value, whichever is less. <br/>                            (g) In the event of loss and/or damage of goods wherein the insurance is covered by the CUSTOMER, the CUSTOMER agrees that BVC’s liability shall be restricted to filing the FIR and issuing a Certificate of Facts (COF) to the
+                            CUSTOMER. <br/> (h) The CUSTOMER hereby releases BVC from all liability or responsibility towards the CUSTOMER or anyone claiming through or under the CUSTOMER by way of subrogation or otherwise (including an insurance company)
+                            for any loss or damage to the consignments. By signing this document, the CUSTOMER accepts it has the authority from its own Insurance company to give the subrogation waiver.<br/> (i) BVC shall not be liable for any shortage
+                            claimed within a shipment that shows no external evidence of tampering. BVC shall not be liable for any shortage within any shipment that is distinctively and securely sealed. <br/><br/>
+                            <b> 4. Termination </b><br/> (a) This Agreement may be terminated by either Party, by giving a prior written notice of Thirty (30) days without assigning any reason. <br/> (b) The termination of this Agreement shall be without
+                            any prejudice to the accrued rights of either Party, including (without limitation) the shipping, payment, and any other liability of that Party to the other Party. <br/> (c) This Agreement may be terminated by either Party,
+                            with immediate effect for:<br/>&nbsp;&nbsp;(i) Any breach by other Party of any terms contained in this Agreement; and/or <br/>&nbsp;(ii) If a petition for relief under any bankruptcy or insolvency is filed by or against either
+                            Party; and/or,<br/>&nbsp; (iii) Assignment for the benefit of the creditors, or a receiver or an administrative receiver or administrator is appointed for all or a substantial part of assets by either Party.<br/><br/><br/><br/><br/><br/><br/><br/>
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+           <br/><br/><br/><br/>
+               <table  style="width: 100%;border: 0px solid #000;">
+                          <tr >
+                                <td colspan="2" style="border: 0px solid #000;font-size:14px"> Signature
+                                </td> 
+                                <td colspan="2" style="border: 0px solid #000;font-size:14px">
+                                </td>
+                              <td colspan="2" style="border: 0px solid #000;font-size:14px"> 
+                                </td> 
+                                <td colspan="2" style="border: 0px solid #000;font-size:14px"> Signature
+                                </td>
+                            </tr>   
+                      
+              </table>
+      </div>
+       <div class="page-break"> </div>
+     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; grid-column: span 3; word-wrap: break-word;">
+          <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: white;color: black;border: 0px">
+                        <th  style="background-color: white;color: black;border: 0px;text-align:center;"></th>
+                    </tr>
+
+
+                </thead>
+                <tbody>
+                    <tr style="background-color: white;color: black;border: 0px">
+                        <td  style="background-color: white;color: black;border: 0px;text-align:left;font-size:10px;width: 50%;">
+
+                              <b>5. Representations and Warranties</b><br/><br/> The CUSTOMER represents and warrants to BVC as follows: <br/> (a) It is either the owner or the authorized agent of the owner of the property being shipped.<br/> (b) It is solely
+                            responsible for packaging the goods in a manner that is prone to damage during transit.<br/> (c) It agrees to furnish such information and complete and attach to this Agreement such documents as are necessary to comply with
+                            applicable laws, rules and regulations.<br/> (d) BVC’s responsibility ends when BVC or its authorized agent or subcontractor delivers the shipment to the Consignee or the shipper or Consignee’s representative at the destination.<br/><br/>
+
+                            <b>6. Intellectual Property Rights and Confidential Information</b><br/><br/> (a) Both Parties agree that the brands, logos, trademarks, etc., belonging to each Party are the exclusive property of the respective Party and cannot,
+                            in any circumstances, be used, or copied, or altered in any manner which is identical/similar to the brands/logos/trademarks of the other Party, without being specifically authorized in writing by that other Party.<br/> (b)
+                            Both Parties authorize each other to use and include the trademarks and corporate name, on the website and any promotional material.<br/> (c) All data, records and reports produced pertaining to the Services under this Agreement,
+                            shall be treated by the CUSTOMER and its subcontractors as the exclusive property of BVC and furnishing of such data, records and reports to any third party, whether for commercial or non-commercial purposes, shall have the
+                            prior written consent of BVC.<br/> (d) Each Party agrees to:<br/>&nbsp;&nbsp;(i) use the Confidential Information only for the purpose expressly provided under this Agreement and shall not, directly or indirectly, deal with,
+                            use, exploit or disclose such Confidential Information or any part thereof to any person or entity or for any purpose whatsoever except as expressly permitted in writing by the other Party; and <br/>&nbsp;&nbsp;(ii) not, without
+                            the prior written consent of the other Party, disclose or otherwise make available the Confidential Information or any part thereof to any party other than those of its directors, officers, agents, servants, employees, professional
+                            advisors, contractors or prospective contractors who need to know the Confidential Information for the purposes set forth herein.<br/><br/> For the purposes of this clause 6, Confidential Information means any and all data or
+                            information of a Party (the “<b>Disclosing Party</b>”), and includes, but is not limited to, business information, specifications, research, software, trade secrets, discoveries, ideas, know-how, designs, drawings, flow charts,
+                            data, computer programs, marketing plans, customer names, budget figures, and other technical, financial and business information concerning the Disclosing Party, or any such information of clients, customers, parents, affiliates,
+                            subsidiaries or agents of the Disclosing Party, which is disclosed by the Disclosing Party, whether directly in oral or material form to the other Party (the “<b>Recipient</b>”), or indirectly, by permitting the Recipient to
+                            observe the conduct of the Disclosing Party’s various operations or processes, but shall not include non-proprietary information
+                        </td>
+                        <td  style="background-color: white;color: black;border: 0px;text-align:left;font-size:10px">
+                             <b>7. Dispute Resolution, Governing Law and Jurisdiction</b><br/><br/> (a) Any dispute shall be referred to arbitration under the Indian Arbitration and Conciliation Act, 1996 and shall be adjudicated by a sole arbitrator.<br/>                            (b) Each Party shall consent to the appointment of the sole arbitrator. In case of disagreement, any Party can approach the High Court at Mumbai for appointment of the arbitrator. Arbitration shall be held in Mumbai, India.
+                            The proceedings of such arbitration shall be in the English language and the arbitrator’s award shall be final and binding on the Parties.<br/> (c) This Agreement shall be governed by and construed in accordance with the laws
+                            of India. The courts of Mumbai, India, shall have exclusive jurisdiction in connection with this Agreement.<br/><br/>
+                            <b>8. Miscellaneous</b><br/><br/> (a) This Agreement constitutes the entire agreement between the Parties with respect to any shipment and shall supersede all other understandings, offers and agreements, whether written or oral,
+                            between the Customer and BVC concerning the shipment.<br/> (b) The illegality or invalidity of any paragraph, clause or provision contained in this Agreement shall not affect or invalidate the remainder of this Agreement.<br/>                            (c) The CUSTOMER agrees to exclusively use BVC for all its logistics needs and not use any other secure/unsured logistics provider for their day-to-day logistics or exhibition movements. The CUSTOMER grants BVC the first right
+                            of refusal for all future logistics needs of the CUSTOMER.<br/> (d) The titles of each section of this Agreement are for the convenience of the Parties and does not affect the interpretation of this Agreement.<br/> (e) Any amendment
+                            to this Agreement shall be binding only if it is reduced to writing and signed by both the Parties. All such amendments shall be made only after mutual discussion.<br/> (f) The rights and obligations under this Agreement shall
+                            not be assigned or transferred or sold to any third party whomsoever by either Party.<br/> (g) This Agreement shall be valid with any of the BVC entities only when accompanied by the Annexures A &amp; B with respect to pricing schedule,
+                            the BVC entity and such other relevant terms, signed by representatives from both Parties.<br/> (h) All notices, requests, demands, claims, and other communications hereunder shall be in writing. Any notice, request, demand,
+                            claim, or other communication hereunder shall be deemed duly given if emailed and sent by Registered Post/ Speed Post, the Acknowledgement Due / Speed Post Acknowledgement Due to the following addresses as provided in Annexure
+                            A of this Agreement.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+      </div>
+       <div style="width: 100%; padding: 10px;">
+            <p style="text-align: left;width: 100%;padding: 30px;  ">
+                <b>IN WITNESS WHEREOF</b>, the Parties hereto have duly executed this Agreement as of the date of this Agreement mentioned herein above.
+            </p>
+
+        </div>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; grid-column: span 2; word-wrap: break-word;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: white; color: black; border: 0;">
+                        <th colspan="2" style="background-color: white; color: black; border: 0;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background-color: white; color: black; border: 0;">
+                        <!-- Column 1 -->
+                        <td  colspan="1"  style="background-color: white; color: black; border: 0; text-align: center;  vertical-align: top; width: 50%;">
+                             <b>For and Behalf of<br/> {!quoteRecord.BVC_Entity__r.name}  </b>  <br/><br/><br/><br/>                         
+                            -------------------------------------------------   <br/>
+                            {!quoteRecord.BVC_Authorized_Signatory__r.name}<br/>
+                            {!quoteRecord.BVC_Authorized_Signatory_Designation__c}
+                        </td>
+                        <!-- Column 2 -->
+                        <td  colspan="1"  style="background-color: white; color: black; border: 0; text-align: center;  vertical-align: top; width: 50%;">
+                            <b> For and Behalf of the<br/> {!quoteRecord.Customer_Name_As_Per_Pan__c}</b><br/><br/><br/><br/>  
+                            --------------------------------------------------- <br/>
+                             {!quoteRecord.Customer_Authorized_Signatory_Full_Name__c}<br/>
+                            {!quoteRecord.Customer_Authorized_Signatory_Designatio__c}
+                        </td>
+                    </tr>
+                </tbody>
+            </table> 
+        </div>
+           
+      </div>
+        
+</body>
+
+</html>
+</apex:page>

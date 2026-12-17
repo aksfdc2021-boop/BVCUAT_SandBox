@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>COA_Intercompany__c</fullName>
+    <externalId>false</externalId>
+    <formula>if(Customer__r.Related_Party__c , Customer__r.Intercompany_Code__c ,&apos;999&apos;)</formula>
+    <label>COA Intercompany</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

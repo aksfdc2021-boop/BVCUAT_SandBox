@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Running_Hours__c</fullName>
+    <externalId>false</externalId>
+    <formula>TEXT(FLOOR((END_Departure__c - scheduleDeparture__c) * 24)) &amp; &quot; hours &quot; &amp;
+TEXT(FLOOR(MOD((END_Departure__c - scheduleDeparture__c) * 1440, 60))) &amp; &quot; minutes&quot;</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Total Running Hours</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

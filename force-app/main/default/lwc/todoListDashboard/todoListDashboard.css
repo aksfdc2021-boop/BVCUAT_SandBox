@@ -1,0 +1,12 @@
+.kpi {
+    padding: 10px;
+    margin-right: 10px;
+    background: #f3f3f3;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.excess { background: #ffe0e0; }
+.high { background: #fff4cc; }
+.medium { background: #e0f0ff; }
+.low { background: #e8ffe8; }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Business_Type__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(NOT(ISBLANK(BVCQuote__c)),&apos;ACR&apos;,
+    IF(NOT(ISBLANK(BVCOrder__c))|| NOT(ISBLANK(BVC_Invoice_Run__c)),&apos;Shipment&apos;,
+        IF(Manual_Invoice__c,
+            IF(ISPICKVAL(Account__r.ST_Pricing_Type__c, &apos;ACR&apos;),&apos;Manual&apos;,
+                IF(ISPICKVAL(Account__r.ST_Pricing_Type__c, &apos;Non ACR&apos;),&apos;Manual&apos;,&apos;&apos;
+                )
+            ),
+            &apos;&apos;
+        )
+    )
+)</formula>
+    <label>Business Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

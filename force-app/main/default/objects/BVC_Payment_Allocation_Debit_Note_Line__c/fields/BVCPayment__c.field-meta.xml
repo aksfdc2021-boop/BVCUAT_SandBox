@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BVCPayment__c</fullName>
+    <label>BVCPayment</label>
+    <referenceTo>BVCPayment__c</referenceTo>
+    <relationshipLabel>Payment Allocation (Debit Note Line)</relationshipLabel>
+    <relationshipName>Payment_Allocation_Debit_Note_Line</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

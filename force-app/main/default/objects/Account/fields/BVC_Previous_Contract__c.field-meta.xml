@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BVC_Previous_Contract__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>BVC Previous Contract</label>
+    <referenceTo>BVC_Contract__c</referenceTo>
+    <relationshipLabel>Customers (BVC Previous Contract)</relationshipLabel>
+    <relationshipName>Customers1</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,18 @@
+<aura:component controller="DialplanCall" 
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <!-- Attribute to hold recordId -->
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="message" type="String"/>
+    <aura:attribute name="isSuccess" type="Boolean"/>
+    
+    
+    <!-- Init handler -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <!-- Display Message -->
+    <aura:if isTrue="{!not(empty(v.message))}">
+        <div style="{! v.isSuccess ? 'color:green; font-weight:bold; font-size:20px;' : 'color:red; font-weight:bold; font-size:20px;' }">
+            {!v.message}
+        </div>
+    </aura:if>
+</aura:component>

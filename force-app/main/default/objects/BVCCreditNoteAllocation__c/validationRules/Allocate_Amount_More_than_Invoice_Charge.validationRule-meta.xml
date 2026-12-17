@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allocate_Amount_More_than_Invoice_Charge</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(ISPICKVAL( BVCCredit_Note_Line__r.Charge_Head_Type__c  , &apos;Liability Charge&apos;)
+
+&amp;&amp;(Amount__c&gt; ( BVCInvoiceLineitem__r.BVCInvoice__r.Total_Liability_Charge__c + BVCInvoiceLineitem__r.BVCInvoice__r.Total_Liability_Charge_Tax__c )),
+
+ISPICKVAL( BVCCredit_Note_Line__r.Charge_Head_Type__c  , &apos;Freight Charge&apos;)
+
+&amp;&amp; (Amount__c&gt; ( BVCInvoiceLineitem__r.BVCInvoice__r.Total_Freight_Charges__c + BVCInvoiceLineitem__r.BVCInvoice__r.Total_Freight_Tax__c )),
+
+ISPICKVAL( BVCCredit_Note_Line__r.Charge_Head_Type__c  , &apos;Offline Charge&apos;)
+
+&amp;&amp; (Amount__c &gt; ( BVCInvoiceLineitem__r.BVCInvoice__r.Total_Offline_Charges__c + BVCInvoiceLineitem__r.BVCInvoice__r.Total_Offline_Tax__c )))</errorConditionFormula>
+    <errorMessage>Cannot Allocate Amount greater than Invoice Charges !!! Please Review the Amount.</errorMessage>
+</ValidationRule>

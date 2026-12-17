@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DELHI_HUB_Pickup</fullName>
+    <filterScope>Queue</filterScope>
+    <label>DELHI HUB</label>
+    <queue>DELHI_HUB</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Add_quote_line_and_product_code</fullName>
+    <active>true</active>
+    <errorConditionFormula>BVC_Contract__c&lt;&gt;null &amp;&amp;
+ST_Active__c=true &amp;&amp; ISNULL(BVCQuoteLineItem__c) &amp;&amp; ISNULL(Product_Code__c)</errorConditionFormula>
+    <errorMessage>Add Quote line and Product Code</errorMessage>
+</ValidationRule>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>shipment_date_validation</fullName>
+    <active>true</active>
+    <description>this validation is to avoid shipment date greater than current date.</description>
+    <errorConditionFormula>AND(
+    NOT(IsExhibition__c), Shipment_Date__c &gt; TODAY()
+)</errorConditionFormula>
+    <errorDisplayField>Shipment_Date__c</errorDisplayField>
+    <errorMessage>Please select the current date.</errorMessage>
+</ValidationRule>

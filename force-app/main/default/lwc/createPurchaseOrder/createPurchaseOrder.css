@@ -1,0 +1,89 @@
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+padding:15px;
+}
+
+.invoice{
+border:1px solid #ddd;
+padding:12px;
+margin-bottom:10px;
+border-radius:8px;
+}
+
+.btn{
+margin-top:15px;
+display:flex;
+gap:10px;
+justify-content:center;
+}
+.po-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    letter-spacing: 1px;
+    padding: 12px 0;
+}
+.section {
+    display: inline-block; 
+    background-color: #0176d3; /* Salesforce blue */
+    color: white;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 16px;
+}
+.invoice-wrapper {
+    padding: 20px;
+}
+
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.invoice-total {
+    background: #f4f6f9;
+    padding: 12px 18px;
+    border-radius: 10px;
+    min-width: 200px;
+}
+
+.invoice-card {
+    background: white;
+    padding: 18px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.invoice-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.invoice-number {
+    background: #e5e7eb;
+    padding: 6px 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+.invoice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.invoice-footer {
+    text-align: center;
+    margin-top: 20px;
+}

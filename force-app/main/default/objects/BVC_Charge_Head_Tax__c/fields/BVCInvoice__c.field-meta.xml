@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BVCInvoice__c</fullName>
+    <label>BVCInvoice</label>
+    <referenceTo>BVCInvoice__c</referenceTo>
+    <relationshipLabel>BVC Charge Head Tax</relationshipLabel>
+    <relationshipName>BVC_Charge_Head_Tax</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

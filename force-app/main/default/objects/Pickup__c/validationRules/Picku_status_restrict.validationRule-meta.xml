@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Picku_status_restrict</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+   OR(
+      ISPICKVAL(PRIORVALUE(Pickup_Status__c), &quot;Completed&quot;),
+      ISPICKVAL(PRIORVALUE(Pickup_Status__c), &quot;Cancelled&quot;)
+   ),
+   ISCHANGED(Pickup_Status__c),
+   OR(
+      $Profile.Name = &quot;Operations Office Executive&quot;,
+      $Profile.Name = &quot;Operations Field Executive&quot;,
+      $Profile.Name = &quot;BVC Sales &amp; TMS&quot;
+   )
+)</errorConditionFormula>
+    <errorMessage>Cannot Do edits as Pickup Completed or Cancelled</errorMessage>
+</ValidationRule>

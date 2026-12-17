@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Arrival_Difference__c</fullName>
+    <externalId>false</externalId>
+    <formula>/* Calculate Arrival Time Difference in HH hours : MM minutes */
+TEXT(
+  FLOOR(
+    ABS(
+      (
+        VALUE(MID(TEXT(Arrival_Time_Only__c), 1, 2)) * 3600 +
+        VALUE(MID(TEXT(Arrival_Time_Only__c), 4, 2)) * 60 +
+        VALUE(MID(TEXT(Arrival_Time_Only__c), 7, 2))
+      )
+      -
+      (
+        VALUE(MID(TEXT(Pre_Scheduled_Arrival_time__c), 1, 2)) * 3600 +
+        VALUE(MID(TEXT(Pre_Scheduled_Arrival_time__c), 4, 2)) * 60 +
+        VALUE(MID(TEXT(Pre_Scheduled_Arrival_time__c), 7, 2))
+      )
+    ) / 3600
+  )
+)
+&amp; &quot; hours : &quot; &amp;
+TEXT(
+  FLOOR(
+    MOD(
+      ABS(
+        (
+          VALUE(MID(TEXT(Arrival_Time_Only__c), 1, 2)) * 3600 +
+          VALUE(MID(TEXT(Arrival_Time_Only__c), 4, 2)) * 60 +
+          VALUE(MID(TEXT(Arrival_Time_Only__c), 7, 2))
+        )
+        -
+        (
+          VALUE(MID(TEXT(Pre_Scheduled_Arrival_time__c), 1, 2)) * 3600 +
+          VALUE(MID(TEXT(Pre_Scheduled_Arrival_time__c), 4, 2)) * 60 +
+          VALUE(MID(TEXT(Pre_Scheduled_Arrival_time__c), 7, 2))
+        )
+      ) / 60,
+      60
+    )
+  )
+)
+&amp; &quot; minutes&quot;</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Arrival Difference</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

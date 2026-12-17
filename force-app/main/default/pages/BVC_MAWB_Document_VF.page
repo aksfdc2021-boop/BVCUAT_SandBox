@@ -1,0 +1,501 @@
+<apex:page renderAs="pdf" cache="false"  Controller="BVC_MAWB_DocumentController"  showHeader="false" sidebar="false"
+           standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false" docType="html-5.0" >
+    <html > 
+        <head>
+       
+        <style>
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+        
+            body {
+                font-family: Arial;
+                font-size: 9px;
+            }
+        
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+            }
+        
+            td {
+                border: 1px solid #000;
+                padding: 4px;
+                vertical-align: top;
+            }
+        
+            .center { text-align: center; }
+            .right { text-align: right; }
+            .bold { font-weight: bold; }
+            .small { font-size: 8px; }
+        </style>
+         </head>
+        
+        <table>
+        
+        <!-- ================= MASTER GRID ================= -->
+        <colgroup>
+            <col span="24" style="width:4.16%;" />
+        </colgroup>
+        
+        <!-- ================= HEADER ================= -->
+        <tr>
+            <td colspan="14" class="bold" style="font-size:7px">
+                 &nbsp;   &nbsp; 
+            </td>
+        
+            <td colspan="10"  style="font-size:7px; font-weight:bold; text-align:Right;" >
+               {!masterawb.MAWB_Number__c}
+               
+            </td>
+        </tr>
+        
+        <!-- ================= SHIPPER HEADER ================= -->
+        <tr>
+            <td colspan="10" style=" border-left: 1px solid #000;border-bottom: 0px solid #000;">
+                Shipper's Name and Address
+            </td>
+        
+            <td colspan="4" class="small">
+                Shipper's Account Number : 
+            </td>
+        
+            <td colspan="10" rowspan="4">
+                <apex:image value="{!$Resource.Airway}" alt="MEMBER" width="250" height="25px"/><br/>
+                 <div style="font-size:9px; font-weight:bold; text-align:left; white-space:pre-line;">
+                     Issued By 
+                </div>
+                <div style="font-size:9px; font-weight:bold; text-align:left; white-space:pre-line;" >
+                              
+                </div>
+                        
+            </td>
+        </tr>
+        
+        <!-- ================= SHIPPER BODY ================= -->
+        <tr>
+            <td colspan="14" rowspan="2" style=" border-left: 1px solid #000;border-top: 0px solid #000;">
+                <apex:outputPanel rendered="{!isFedEx}">
+                    FEDERAL EXPRESS<br/>
+                    2 ND FLOOR, NEW IMPORT HEAVY WARE HSE.,<br/>
+                    SAHARA CARGO COMPLEX, ANDHERI (E)<br/>
+                    MUMBAI<br/>
+                    INDIA
+                  
+                </apex:outputPanel>
+            
+                <!-- UPS Details -->
+                <apex:outputPanel rendered="{!isUPS}">
+                    UPS Express Pvt. Ltd.<br/>
+                    Radha Madhav Silk Mills Pvt Ltd,<br/>
+                    Plot 6 A Shyam Nager, Jogeshwari (E),<br/>
+                    Mumbai : 400 060 Tel : 02228276200
+                </apex:outputPanel>
+            </td>
+        
+            
+        </tr>
+        
+        <tr></tr>
+        
+        <!-- ================= CONSIGNEE HEADER ================= -->
+        <tr>
+            <td colspan="10" style=" border-left: 1px solid #000;border-bottom: 0px solid #000;">
+                Consignee's Name and Address
+            </td>
+        
+            <td colspan="4" class="small"> 
+                Consignee's Account Number : 
+            </td>
+        </tr>
+        
+        <!-- ================= CONSIGNEE BODY ================= -->
+        <tr>
+            <td colspan="14" rowspan="1" style="height:50px;border-left: 1px solid #000;border-top: 0px solid #000;" >
+               <apex:outputPanel rendered="{!isFedEx}">
+                    FEDEX EXPRESS<br/>
+                    ZONE ENTRETIRN, ROUTE DE L ARPENTEUR  BP10156, 95702<br/>
+                    ROISSY CDG CEDEX, FRANCE PARIS FRANCE<br/>
+                    Tel:    Fax:
+                </apex:outputPanel>
+            
+                <!-- UPS Details -->
+                <apex:outputPanel rendered="{!isUPS}">
+                    UNITED PARCEL SERVICES<br/>
+                    E.A.S.C. FRATHALLES, FLUGHFN COLOGNE COLOGNE<br/>
+                    GERMANY<br/>
+                    151147 Tel :    Fax:
+                </apex:outputPanel>
+              
+            </td>
+        
+            <td colspan="10" rowspan="1" class="center">
+                 
+                <div class="bold" style="font-size:7px;text-align:left">
+                   Copies 1, 2 and 3 of this Air Waybill are originals and have the same validity.
+                </div>
+        
+             
+            </td>  
+        </tr>
+            <tr>
+                <td  colspan="14" rowspan="1">
+                    Issuing Carrier's Agent Name and City<br/>
+                    B V CHINAI AND CO I PVT LTD
+                    MUMBAI (EX BOMBAY)
+                </td>
+                <td colspan="10"  rowspan="1" style="font-size: 7px" >
+                It is agreed that the goods described herein are accepted in apparent good order and condition (except as noted) for carriage SUBJECT TO THE CONDITIONS OF CONTRACT ON THE REVERSE HEREOF. ALL GOODS MAY BE CARRIED BY ANY OTHER MEANS INCLUDING ROAD OR ANY OTHER CARRIER UNLESS SPECIFIC CONTRARY INSTRUCTIONS ARE GIVEN HEREON BY THE SHIPPER, AND SHIPPER AGREES THAT THE SHIPMENT MAY BE CARRIED VIA INTERMEDIATE STOPPING PLACES WHICH THE CARRIER DEEMS APPROPRIATE. THE SHIPPER'S ATTENTION IS DRAWN TO THE NOTICE CONCERNING CARRIER'S LIMITATION OF LIABILITY. Shipper may increase such limitation of liability by declaring a higher value for carriage and paying a supplemental charge if required.
+                </td>
+                
+            </tr>
+          
+           
+            <tr>
+                <td colspan="4"  rowspan="1" >
+                    Agent's IATA Code: 14-03-2809
+                </td>
+                 <td colspan="10"  rowspan="1" >
+                     Account Number: <apex:outputPanel rendered="{!isFedEx}">209022632</apex:outputPanel>
+                                     <apex:outputPanel rendered="{!isUPS}">436062389</apex:outputPanel>
+                </td>
+                      <td colspan="10"  rowspan="1" >
+                  Accounting Information:{!masterIssue.Account_Info__c} <br/>
+                      <div style="text-align: center;font-weight:bold">
+                          
+                      
+                  </div>  
+                </td>
+                
+            </tr>
+         
+        <!-- ================= ROUTING ================= -->
+        <tr>
+            <td colspan="14">Airport of Departure (Addr. of First Carrier) and Requested Routing<br/> <b>Mumbai</b>
+            
+            </td>
+            <td colspan="5"> Reference Number<br/><b></b> </td>
+            <td colspan="5">Optional Shipping Information<br/><b></b> </td>
+            
+        </tr>
+        <tr>
+             <td  colspan="2">To</td>
+             <td  colspan="2">By First Carrier (Routing and Destination)</td>
+             <td  colspan="2">To</td>
+             <td  colspan="2">By</td>
+             <td  colspan="2">To</td>
+             <td  colspan="2">By</td> 
+             <td  colspan="2">Currency</td>
+             <td  colspan="2">CHGS Code</td>
+             <td  colspan="2">WT/VAL
+                  <table>
+                     <tr>
+                        <td >
+                           PPD
+                         </td>
+                         <td>
+                            Call
+                         </td>
+                     </tr>
+                     
+                 </table> 
+            </td>
+             <td  colspan="2">Other
+                   <table>
+                     <tr>
+                        <td >
+                           PPD
+                         </td>
+                         <td>
+                            Call
+                         </td>
+                     </tr>
+                     
+                 </table> 
+            </td>
+             <td  colspan="2">Declared Value for Carriage</td>
+             <td  colspan="2">Declared Value for Customs</td>
+        </tr>
+              <tr>
+             <td  colspan="2" style="text-align: center">{!masterIssue.Port_Code__r.name}</td>
+             <td  colspan="2" style="text-align: center">{!masterIssue.Carrier_Code__c}</td>
+             <td  colspan="2" style="text-align: center"></td>
+             <td  colspan="2" style="text-align: center"></td>
+             <td  colspan="2" style="text-align: center"></td>
+             <td  colspan="2" style="text-align: center"></td> 
+             <td  colspan="2" style="text-align: center">INR</td>
+             <td  colspan="2" style="text-align: center"> </td>
+             <td  colspan="2" style="text-align: center">
+                 <table>
+                     <tr>
+                        <td style="text-align: center">
+                          x
+                         </td>
+                         <td style="text-align: center">
+                           x
+                         </td>
+                     </tr>
+                     
+                 </table> 
+              </td>
+             <td  colspan="2">
+                    <table>
+                     <tr>
+                        <td style="text-align: center">
+                          x
+                         </td>
+                         <td style="text-align: center">
+                           x
+                         </td>
+                     </tr>
+                     
+                 </table> 
+             </td>
+             <td  colspan="2" style="text-align: center"> NVD  </td>
+             <td  colspan="2" style="text-align: center"> NVC  </td>
+        </tr>
+        <tr>
+            <td colspan="6">Airport of Destination</td>
+            <td  colspan="6">Request Flight/Date</td>
+            <td  colspan="6">Amount of Insurance</td>
+            <td  colspan="6" rowspan="2">INSURANCE - If Carrier offers Insurance, and such Insurance is requested in accordance with the conditions thereof, indicate amount to be insured in figures in box marked "amount of insurance".</td>
+            
+       </tr>   
+        <tr>
+            <td colspan="6" style="text-align: center;font-weight:bold">{!masterIssue.Port_Code__r.Country_Name__c}</td>
+            <td  colspan="6" style="text-align: center">
+                {!masterIssue.Flight_Number__c} - <apex:outputText value="{0,date,dd/MM/yy}"><apex:param value="{!masterIssue.Flight_Date__c}" /></apex:outputText>
+            </td>
+            <td  colspan="6" style="text-align: center"> </td>
+            
+            
+       </tr>  
+       <tr>
+           <td colspan="22" rowspan="2" >Handling Information:{!masterIssue.Handling_Info__c}  </td>
+            
+       </tr> 
+            <tr>
+            <td colspan="2" rowspan="1" >SCI:</td>
+            
+            
+       </tr> 
+      
+        
+        <!-- ================= MAIN GRID HEADER ================= -->
+        <tr>
+            <td colspan="1" style="text-align: center">No of Pieces RCP</td>
+            <td colspan="2" style="text-align: center">Gross Weight</td>
+            <td colspan="1" style="text-align: center">Kg<br/>lb</td>
+            <td colspan="3" style="text-align: center">Rate Class /Commodity Item No. </td>
+            <td colspan="2" style="text-align: center">Chargeable weight</td>
+            <td colspan="2" style="text-align: center">Rate / charge</td>
+           
+            <td colspan="2" style="text-align: center">Total</td>
+            <td colspan="11" style="text-align: center">Nature and Quantity of Goods <br/> (incl. Dimensions and Volume)</td>
+        </tr>
+        
+        <!-- ================= MAIN DATA ================= -->
+        <tr style="height:20px;">
+            <td colspan="1" rowspan ="1" style="text-align: center">{!pieces}</td>
+            <td colspan="2"  rowspan ="1" style="text-align: center">{!grsWt}</td>
+            <td colspan="1"  rowspan ="2" style="text-align: center">K</td>
+            <td colspan="1" rowspan ="2"  style="text-align: center">Q</td>
+            <td colspan="2" rowspan ="2"  style="text-align: center">S/Bill No</td>
+            <td colspan="2" rowspan ="2"  style="text-align: center"></td>
+            <td colspan="2" rowspan ="2"  style="text-align: center">AS AGREED</td> 
+            <td colspan="2"  rowspan ="1" style="text-align: center">AS AGREED</td>
+            <td colspan="11" rowspan ="2" style="text-align: Left">
+                              
+            </td>
+        </tr>
+        <tr>
+            <td  colspan="1" rowspan ="1" style="text-align: center">
+              
+            </td>
+            <td  colspan="2" rowspan ="1" style="text-align: center">
+           
+            </td>
+             <td  colspan="2" rowspan ="1" style="text-align: center">  
+            
+            </td>
+        </tr>
+           
+             <tr>
+                <td colspan="8" style="text-align: center">HAWB NO</td>
+                <td colspan="8" style="text-align: center">S/BILL NO</td>
+                <td colspan="8" style="text-align: center">TRACK NO</td>
+               
+            
+          </tr>
+              <tr>
+                  <td colspan="8" style="text-align: center;font-size:7px">
+                  <apex:outputText value="{!nameStr}" escape="false"/>
+                  </td>
+                  <td colspan="8" style="text-align: center;font-size:7px"> 
+                      <apex:outputText value="{!billStr}" escape="false"/>
+                  </td>
+                  <td colspan="8" style="text-align: center;font-size:7px">
+                      <apex:outputText value="{!trackStr}" escape="false"/>
+                  </td>
+                  
+                  
+            
+          </tr>
+            
+        <!-- ================= CHARGES ================= -->
+        <tr>
+            <td colspan="6"  class="center bold">Prepaid</td>
+            <td colspan="6"  class="center bold">Collect</td>
+            <td colspan="12" class="center bold">Other Charges</td> 
+        </tr>
+        
+        <tr>
+            <td colspan="5"  rowspan="1" class="center">
+                <apex:outputPanel rendered="{!IsPrepaid}">AS AGREED</apex:outputPanel>
+                </td>
+            <td colspan="2"  rowspan="1" style= "font-size: 7px;text-align:center;" >Weight Charge</td>
+            <td colspan="5"  rowspan="1" class="center"> <apex:outputPanel rendered="{!IsCollect}">AS AGREED</apex:outputPanel></td>
+            <td colspan="12" rowspan="3"> AS AGREED</td>
+        </tr>
+        
+        <tr>
+             <td colspan="5"  rowspan="1" class="center"> </td>
+            <td colspan="2"  style= "font-size: 7px;text-align:center" >Valuation Charge</td>
+             <td colspan="5"  rowspan="1"></td>
+        </tr>
+        
+        <tr>
+             <td colspan="5"  rowspan="1" class="center"> </td>
+            <td colspan="2"  style= "font-size: 7px;text-align:center" >Tax</td>
+             <td colspan="5"  rowspan="1"></td>
+        </tr>
+        
+        <tr>
+            
+             <td colspan="5"  rowspan="1" class="center"> </td>
+            <td colspan="2"  style= "font-size: 7px;text-align:center" >Total Other Charges Due Agent</td>
+             <td colspan="5"  rowspan="1"></td>
+            <td colspan="12" rowspan="3" >
+                <div  style= "font-size: 7px;text-align:left">
+                     Shipper certifies that the particulars on the face hereof are correct and that insofar as any part of the consignment contains dangerous goods, such part is properly described by name and is in proper condition for carriage by air according to the applicable Dangerous Goods Regulations.
+                </div>
+               <div style= "font-size: 9px;text-align:center">
+                   <b >A/C B.V.C. LOGISTICS PVT.LTD.</b><br/><br/>
+                   
+                </div>
+               <div style= "font-size: 8px;text-align:center">
+                                                         <br/>
+              --------------------------------------------------------------------------------- <br/>
+                Signature of Shipper or his Agent<br/>
+                </div>
+               
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="5"  rowspan="1" class="center"> </td>
+            <td colspan="2" style= "font-size: 7px;text-align:center" >Total Other Charges Due Carrier</td>
+            <td colspan="5"  rowspan="1"></td>
+        </tr>
+        
+        <!-- ================= FOOTER ================= -->
+        <tr>
+            <td colspan="6" class="center">
+                
+                Total Prepaid<br/>
+               
+            </td>
+             <td colspan="6" class="center">
+                Total Collect
+             
+            </td>
+        </tr>
+            <tr>
+            <td colspan="6" rowspan="1" class="center">
+                
+              <apex:outputPanel rendered="{!IsPrepaid}">AS AGREED</apex:outputPanel>
+               
+            </td>
+             <td colspan="6" rowspan="1" class="center">
+              <apex:outputPanel rendered="{!IsCollect}">AS AGREED</apex:outputPanel>
+                </td>
+             
+             <td  colspan="3" rowspan="2"  style="width:30%;text-align:center;">
+                 <apex:outputText value="{0,date,dd/MM/yyyy}"> <apex:param value="{!TODAY()}" /> </apex:outputText>   
+             </td>
+             <td  colspan="3" rowspan="2" style="width:30%;text-align:center;"></td>
+             <td  colspan="6" rowspan="2"  style="width:40%;text-align:center;"></td>
+             
+        </tr>
+        
+        <tr>
+            <td colspan="6" class="center">
+             Currency Conversion Rates
+            </td>
+            <td colspan="6" class="center">
+              CC. Charges in Dest. Currency
+            </td>
+            
+        </tr>
+            <tr>
+            <td colspan="6" class="center">
+              
+            </td>
+            <td colspan="6" class="center">
+              
+            </td>
+                 <td colspan="3" class="center">
+                  Executed on (date)
+            </td>
+             <td colspan="3" class="center">
+              at (place)
+            </td>
+             <td colspan="6" class="center">
+              Signature of Issuing Carrier or its Agent
+            </td>
+        </tr>
+       <tr>
+            <td colspan="6"  rowspan="2" class="center">
+            For Carrier's use onlyat Destination
+            </td>
+            <td colspan="6"  rowspan="1"  class="center">
+              Charges at Destination
+            </td>
+            <td colspan="6"  rowspan="1"  class="center">
+              Total Collect Charges
+            </td>
+            <td colspan="6"  rowspan="2"  class="center bold" style="font-size:7px">
+               {!masterawb.MAWB_Number__c}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6"  rowspan="1"  class="center">
+            
+            </td>
+            <td colspan="6"  rowspan="1"  class="center">
+             
+            </td>
+        </tr>
+        
+        </table>
+        
+        <!--  Terms and condition --->
+        
+          <apex:outputPanel rendered="{!showTC}">
+
+    <div style="page-break-after: always;"></div> 
+
+        <table>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.MAWB_Terms}" width="690" height="1000px"/>
+                </td>
+            </tr>
+        </table>
+    
+    </apex:outputPanel>         
+           
+  </html>
+</apex:page>

@@ -1,0 +1,66 @@
+<template>
+    <lightning-card title="Trunk Selection" icon-name="standard:product">
+
+        <div class="container">
+
+            <!-- Search -->
+            <lightning-input
+                type="text"
+                label="Search Trunk"
+                placeholder="Type to search trunks..."
+                value={searchKey}
+                onchange={handleSearch}>
+            </lightning-input>
+
+            <!-- Dropdown -->
+            <template if:true={trunks}>
+                <div class="dropdown">
+                    <template for:each={trunks} for:item="item">
+                        <div key={item.Id}
+                             class="dropdown-item"
+                             data-id={item.Id}
+                             data-name={item.Name}
+                             onclick={selectTrunk}>
+
+                            <div class="item-title">{item.Name}</div>
+                            <div class="item-sub">
+                                Tear Weight: {item.Trunk_Tear_Weight__c}
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Selected -->
+            <template if:true={selectedTrunkId}>
+                <div class="selected-card">
+
+                    <p><b>Selected:</b> {selectedTrunkName}</p>
+
+                    <lightning-input
+                        label="Enter Weight"
+                        type="number"
+                        value={weight}
+                        onchange={handleWeight}>
+                    </lightning-input>
+
+                    <!-- ❗ NO record-id -->
+                    <lightning-file-upload
+                        label="Upload Image"
+                        accept=".jpg,.png,.jpeg"
+                        onuploadfinished={handleUploadFinished}>
+                    </lightning-file-upload>
+
+                    <lightning-button
+                        label="Save"
+                        variant="brand"
+                        onclick={handleSave}
+                        disabled={isSaveDisabled}>
+                    </lightning-button>
+
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

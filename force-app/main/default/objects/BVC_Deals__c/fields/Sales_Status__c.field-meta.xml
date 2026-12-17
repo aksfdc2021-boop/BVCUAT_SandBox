@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Status__c</fullName>
+    <label>Sales Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New (Not Contacted)</fullName>
+                <default>false</default>
+                <label>New (Not Contacted)</label>
+            </value>
+            <value>
+                <fullName>Contacted</fullName>
+                <default>false</default>
+                <label>Contacted</label>
+            </value>
+            <value>
+                <fullName>Qualified</fullName>
+                <default>false</default>
+                <label>Qualified</label>
+            </value>
+            <value>
+                <fullName>Not Qualified</fullName>
+                <default>false</default>
+                <label>Not Qualified</label>
+            </value>
+            <value>
+                <fullName>Quote Shared</fullName>
+                <default>false</default>
+                <label>Quote Shared</label>
+            </value>
+            <value>
+                <fullName>Quote Finalized</fullName>
+                <default>false</default>
+                <label>Quote Finalized</label>
+            </value>
+            <value>
+                <fullName>Agreement Under Review</fullName>
+                <default>false</default>
+                <label>Agreement Under Review</label>
+            </value>
+            <value>
+                <fullName>Signed Off</fullName>
+                <default>false</default>
+                <label>Signed Off</label>
+            </value>
+            <value>
+                <fullName>Agreement Process</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Agreement Process</label>
+            </value>
+            <value>
+                <fullName>Not Contacted</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Not Contacted</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,55 @@
+<!--<template>
+        <div class="card-title">
+            Cancel Delivery
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+        </template>
+
+        <div class="slds-m-top_medium">
+            <lightning-combobox label="Delivery Cancellation Reason" value={selectedReason} options={reasonOptions} onchange={handleReasonChange} required></lightning-combobox>
+            <lightning-input type="file" name= 'recordId' label="Upload Image" accept="image/*" onchange={handleFileChange} disabled={isDisabledPOD}></lightning-input>
+        </div>
+
+        <div class="slds-modal__footer">
+            <lightning-button label="Cancel" onclick={closeAction}></lightning-button>
+
+            <lightning-button variant="brand" label="Cancel Delivery" onclick={handleCancelDelivery}></lightning-button>
+        </div>
+
+</template>
+-->
+<template>
+
+    <div class="slds-p-around_medium">
+
+        <div class="slds-align_absolute-center slds-text-heading_medium slds-border_bottom slds-p-bottom_small slds-m-bottom_medium">
+            Cancel Delivery
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner variant="brand"></lightning-spinner>
+        </template>
+
+        <lightning-combobox label="Delivery Cancellation Reason" value={selectedReason} options={reasonOptions} onchange={handleReasonChange} disabled={isDisabledButtons} required></lightning-combobox>
+    	
+        <template if:true={isImageRequired}>
+            <p class="slds-text-color_error slds-m-top_x-small">
+                Image is mandatory for this reason.
+            </p>
+        </template>
+
+        <div class="slds-m-top_small">
+            <lightning-input type="file" label="Upload Image" accept="image/*" onchange={handleFileChange} disabled={isDisabledPOD}></lightning-input>
+        </div>
+
+    </div>
+
+        <div class="slds-align_absolute-center slds-m-top_medium">
+            <lightning-button label="Cancel" onclick={closeAction} disabled={isDisabledButtons}></lightning-button>
+
+            <lightning-button class="slds-m-left_small" variant="brand" label="Cancel Delivery" onclick={handleCancelDelivery} disabled={isDisabledButtons}></lightning-button>
+        </div>
+    
+</template>

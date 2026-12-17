@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Quote_Status_Change</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Status__c), 
+    TEXT(PRIORVALUE(Status__c)) = &quot;Cancelled&quot;
+)</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>You cannot change the Status from &apos;Cancelled&apos; to another value.</errorMessage>
+</ValidationRule>

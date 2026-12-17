@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>record_lock</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(
+        OR(
+            $Profile.Name = &quot;Operations Admin&quot;,
+            $Profile.Name = &quot;System Administrator&quot;
+        )
+    ),
+    OR(
+        AND(
+            ISCHANGED(Cancelled_Shipment__c),
+            PRIORVALUE(Cancelled_Shipment__c) = TRUE,
+            Cancelled_Shipment__c = FALSE
+        ),
+        AND(
+            Cancelled_Shipment__c = TRUE,
+            OR(
+                ISCHANGED(Billing_Account__c),
+                ISCHANGED(Authorised_Person_ID_Details__c),
+                ISCHANGED(Authorised_Person_Name__c),
+                ISCHANGED(Barcode__c),
+ISCHANGED(BarcodeUrl__c),
+                ISCHANGED(Billing_Address__c),
+                ISCHANGED(Cargo_Type__c),
+                ISCHANGED(Consignee_Designation__c),
+ISCHANGED(Consignee_Name__c),
+                ISCHANGED(Customer__c),
+                ISCHANGED(End_Date__c),
+                ISCHANGED(Exhibition_Code__c),
+ISCHANGED(Exhibition_Name__c),
+                ISCHANGED(Gross_Weight_Kgs__c),
+                ISCHANGED(Hub__c),
+                ISCHANGED(Insurance_by_BVC__c),
+ISCHANGED(Is_Hub__c),
+                ISCHANGED(Net_Weight_in_Kgs__c),
+                ISCHANGED(Number_of_Packages__c),
+                ISCHANGED(Payment_Remarks__c),
+ISCHANGED(Payment_Type__c),
+                ISCHANGED(POD_Link_URL__c),
+                ISCHANGED(Product_Description__c),
+                ISCHANGED(Product_Value__c),
+ISCHANGED(Secure_Bags__c),
+                ISCHANGED(Shipment_Date__c),
+                ISCHANGED(Shipping_Account__c),
+                ISCHANGED(Stall_Details_Shipping_Address__c),
+ISCHANGED(Start_Date__c),
+                ISCHANGED(Vault__c),
+                ISCHANGED(Vault_Tracking_status__c),
+                ISCHANGED(Vaulting_Type__c),
+ISCHANGED(Verified_for_Billing__c)
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>You cannot edit this record because it is marked as Cancelled. Only System Administrator or Operations Admin can make changes.</errorMessage>
+</ValidationRule>

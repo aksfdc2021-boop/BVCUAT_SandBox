@@ -1,0 +1,27 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <!--
+    <c:googleMapsPickup/>
+    -->
+        <!-- Attributes -->
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="record" type="Object"/>
+    <aura:attribute name="simpleRecord" type="Object"/>
+    <aura:attribute name="error" type="String"/>
+
+    <!-- Lightning Data Service -->
+    <force:recordData
+        recordId="{!v.recordId}"
+        fields="Name,Consignee_Maps_Link__c"
+        targetRecord="{!v.record}"
+        targetFields="{!v.simpleRecord}"
+        targetError="{!v.error}"
+        recordUpdated="{!c.handleRecordUpdated}"
+    />
+    
+        <!-- Display Data -->
+    <lightning:card title="Google Map">
+        <p class="slds-p-around_medium">
+            CLOSE WINDOW
+        </p>
+    </lightning:card>
+</aura:component>

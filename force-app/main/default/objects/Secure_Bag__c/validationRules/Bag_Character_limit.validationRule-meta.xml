@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bag_Character_limit</fullName>
+    <active>false</active>
+    <description>Seal Should not exceed more than Eight Characters</description>
+    <errorConditionFormula>LEN(Seal_Id__c)&gt;8</errorConditionFormula>
+    <errorMessage>Seal Id Should not exceed more than Eight Characters</errorMessage>
+</ValidationRule>

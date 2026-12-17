@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Family__c</fullName>
+    <label>Product Family</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CB</fullName>
+                <default>false</default>
+                <label>CB</label>
+            </value>
+            <value>
+                <fullName>ArtSHIP</fullName>
+                <default>false</default>
+                <label>ArtSHIP</label>
+            </value>
+            <value>
+                <fullName>ValSHIP</fullName>
+                <default>false</default>
+                <label>ValSHIP</label>
+            </value>
+            <value>
+                <fullName>eSHIP</fullName>
+                <default>false</default>
+                <label>eSHIP</label>
+            </value>
+            <value>
+                <fullName>ieSHIP</fullName>
+                <default>false</default>
+                <label>ieSHIP</label>
+            </value>
+            <value>
+                <fullName>iValSHIP</fullName>
+                <default>false</default>
+                <label>iValSHIP</label>
+            </value>
+            <value>
+                <fullName>ExhibiSHIP</fullName>
+                <default>false</default>
+                <label>ExhibiSHIP</label>
+            </value>
+            <value>
+                <fullName>BATH</fullName>
+                <default>false</default>
+                <label>BATH</label>
+            </value>
+            <value>
+                <fullName>Eship freight Charge</fullName>
+                <default>false</default>
+                <label>Eship freight Charge</label>
+            </value>
+            <value>
+                <fullName>BATH freight Charge</fullName>
+                <default>false</default>
+                <label>BATH freight Charge</label>
+            </value>
+            <value>
+                <fullName>BVCMarketSHIP</fullName>
+                <default>false</default>
+                <label>BVCMarketSHIP</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,310 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 10-28-2021
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+  Modifications Log 
+  Ver   Date         Author                               Modification
+  1.0   07-16-2021   ChangeMeIn@UserSettingsUnder.SFDoc   Initial Version
+-->
+
+<template>
+    
+<!--   SHIPMENT VIEW STARTS    -->
+<template if:true={viewShipment}>
+    <lightning-record-edit-form object-api-name="Shipment__c"  record-id={shipmentRecordId} >
+    <lightning-messages> </lightning-messages>
+        <lightning-output-field   field-name="Shipping_Note_Number__c">
+        </lightning-output-field>
+        <lightning-output-field  field-name="Consignee_Name_TMS__c">
+        </lightning-output-field>
+        <div class="slds-form-element">
+            <label class="slds-form-element__label" for="text-input-id-46">Destination Address</label>
+                <lightning-output-field  variant="label-hidden" label="Destination Address" field-name="Community_Destination_Address__c">
+                </lightning-output-field>
+        </div>
+        <lightning-output-field  field-name="Customer_Product_Category__c">
+        </lightning-output-field>
+        <lightning-output-field  field-name="Product_Description__c">
+        </lightning-output-field> 
+    </lightning-record-edit-form>
+    <table>
+        <tr>
+            <td>
+                <lightning-button class="slds-m-top_small" variant="brand"  name="Edit" label="Edit" onclick ={handleSubmit2}>
+                </lightning-button>                
+            </td>
+            <td>
+                <lightning-button class="slds-m-top_small" variant="brand"  name="Add Invoice" label="Add Invoice" onclick ={closeShipment}>
+                </lightning-button>                
+            </td>            
+        </tr>
+    </table>
+
+</template>
+<!-- SHIPMENT VIEW ENDS -->
+
+<!--   SHIPMENT EDIT STARTS    -->
+<template if:true={editShipment}>
+    <lightning-record-edit-form object-api-name="Shipment__c"  record-id={shipmentRecordId} onsuccess={handleSubmit1} onsubmit ={handleSubmit1}>
+    <lightning-messages> </lightning-messages>
+       <lightning-input-field field-name="Shipping_Note_Number__c" disabled>
+
+        </lightning-input-field>
+        <lightning-input-field  field-name="Consignee_Name_TMS__c">
+        </lightning-input-field>
+        <div class="slds-form-element">
+            <label class="slds-form-element__label" for="text-input-id-46">Destination Address</label>
+                <lightning-input-field  variant="label-hidden" label="Destination Address" field-name="Community_Destination_Address__c">
+                </lightning-input-field>
+        </div>
+        <lightning-input-field  field-name="Customer_Product_Category__c">
+        </lightning-input-field>
+        <lightning-input-field  field-name="Product_Description__c">
+        </lightning-input-field> 
+        <lightning-button class="slds-m-top_small" variant="brand" type="submit" name="update" label="Update">
+        </lightning-button>
+
+    </lightning-record-edit-form>
+</template>
+<!-- SHIPMENT EDIT ENDS -->
+<!--    SB Window Starts -->
+<template if:true={SBWindow}>
+    
+            <c-secure-bag-photo shippingidno={shipmentRecordId}
+                          pickupid={pickupid} ship_id={shipmentRecordId} snn={shipmentRecord.Shipping_Note_Number__c}
+                          con_acc={shipmentRecord.Consignee_Name_TMS__c}
+                          dest_add={shipmentRecord.Destination_Address_Name__c} bvc_ser ={shipmentRecord.Customer_Product_Category__c} 
+                          prd_des={shipmentRecord.Product_Description__c}  
+                          onsenddata={handleDataFromLWC}                            
+                          >
+            </c-secure-bag-photo>
+            <br/>
+            <center>
+								<br/><br/>
+                <lightning-button class="slds-col slds-size_1-of-2 slds-p-around_x-small smaller-button" variant="brand" label="Back" onclick={rollBack}></lightning-button>
+            </center>
+</template>    
+<!--    SB Window Ends -->
+<!--    Step 1 Starts -->
+<template if:true={step1}>
+    <div class="slds-grid slds-align_absolute-center">
+         <lightning-button class="slds-col slds-size_1-of-2 slds-p-around_x-small smaller-button" variant="brand" label="Create Shipment" onclick={createShip}></lightning-button>
+         <lightning-button class="slds-col slds-size_1-of-2 slds-p-around_x-small smaller-button" variant="brand" label="Add Secure Bags" onclick={addSB}><br/></lightning-button>
+    </div>
+<table class="slds-table slds-table--bordered slds-table--striped" style="width: 100%;">     
+    <tr>
+        <td> Invoice </lightning-button></td>
+        <td style="text-align: right;"> <lightning-button variant="brand" label="Add Invoice" onclick={addInvoice}></lightning-button></td>
+    </tr>    
+</table>
+<br/><br/>
+    <table style="width: 100%;" id="customers">
+        <thead>
+            <tr class="slds-line-height_reset">
+                <th scope="col"><span class="slds-truncate">Invoice Details</span></th>
+                <th scope="col"><span class="slds-truncate">Upload Invoice Photo</span></th>
+                <th scope="col"><span class="slds-truncate">EDIT</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            
+                <template for:each={Cus_Docs} for:item="A">
+                    <tr key={A.Id} class="slds-line-height_reset">
+                    <td class="slds-box slds-theme_shade">
+                        {A.Name}<br/>
+                        <h6>Net Wet: {A.Total_Net_Weight__c} gm, Value: {A.Invoice_Value__c}</h6>
+                    </td>
+                    <td>
+                        <lightning-file-upload
+                            label="Attach receipt"
+                            name="fileUploader"
+                            accept={acceptedFormats}
+                            record-id={A.Id}
+                            onuploadfinished={handleUploadFinished}
+                            multiple
+                        >
+                        </lightning-file-upload>
+                    </td>
+                    <td>
+                        <!--
+                        <div data-id={A.Id} class="slds-box slds-theme_shade" onclick={handleSelect}>
+                            <lightning-button label="Edit" variant="brand">
+                            </lightning-button>
+                        </div> -->
+                            <div key={A.Id} id={A.Id} class="box" onclick={handleSelect}>
+                            <lightning-button label="Edit" variant="brand" data-id={A.Id}>
+                            </lightning-button>
+                            </div>
+                    </td>  
+                    </tr>                  
+                </template>
+        </tbody>
+    </table>
+    <br/>
+                <b style="color: darkblue;">Total Net Weight(Gms): {totNW}</b><br/>
+                <b style="color: darkblue;">Total Value(INR): {totIV}</b> <br/>
+
+                <br/><br/>
+                    <div class="slds-text-align_left">
+    <lightning-button class="slds-col slds-size_1-of-2 slds-p-around_x-small smaller-button"
+                      variant="brand" label="Back" onclick={BackToShipView}></lightning-button>
+</div>
+
+                
+            <!--
+            <aura:iteration items="{!v.C_Doc_List}" var="A">
+                <tr class="slds-line-height_reset">
+                    <td class="slds-box slds-theme_shade">
+                        {!A.Name}<br/>
+                        <h6>Net Wet: {!A.Total_Net_Weight__c} gm, Value: {!A.Invoice_Value__c}</h6>
+                    </td>
+                    <td>
+                        <lightning:fileUpload label="Attach receipt"
+                                              name="fileUploader"
+                                              multiple="true"
+                                              accept="{!v.filetype}"
+                                              recordId="{!A.Id}"
+                                              onuploadfinished="{!c.handleUploadFinished}" />
+                    </td>
+                    <td>
+                        <div data-id="{!A.Id}" class="slds-box slds-theme_shade" onclick="{!c.handleSelect}">
+                            <lightning:button iconName="utility:edit" variant="brand"/>
+                        </div>
+                    </td>
+                </tr>
+            </aura:iteration>
+            -->
+</template>
+<!--    Step 1 Ends Here -->    
+<!--    ADD Invoice Starts -->
+<template if:true={invoiceWindow}>
+        <lightning-record-edit-form object-api-name="Customer_Documents__c"  record-id="">
+        <lightning-messages> </lightning-messages>
+            <lightning-input-field  field-name="Shipment__c" value={shipmentRecordId} disabled=true>
+            </lightning-input-field>
+            <!--
+            <lightning-input-field field-name="Total_Net_Weight__c" onchange={onchangetnw} value={tnw} required=true placeholder="0.0">
+
+            </lightning-input-field>
+            -->
+            <lightning-input type="number" name="Total Net Weight" label="Total Net Weight" onchange={onchangetnw} value={tnw} required=true placeholder="0.00"></lightning-input>
+
+            <lightning-input-field  field-name="Unit_Weight__c" onchange={onchangeuwt} value={uwt} required=true>
+            </lightning-input-field>
+            <lightning-input-field  field-name="Invoice_Value__c" onchange={onchangeivalue} value={ivalue}>
+            </lightning-input-field>
+            <lightning-input-field  field-name="CurrencyIsoCode" onchange={onchangeciso} value={ciso}>
+            </lightning-input-field>
+            <lightning-input-field  field-name="Reference_number__c" onchange={onchangerfNo} value={rfNo}>
+            </lightning-input-field>  
+            <lightning-input-field  field-name="Document_type__c" onchange={onchangedt} value={dt}>
+            </lightning-input-field>                                                           
+        </lightning-record-edit-form>
+        <table>
+            <tr>
+                <th>
+                    <lightning-button variant="brand" label="Save" type="submit" onclick={saveInvoice}></lightning-button>
+                </th>
+                <th>
+                    <lightning-button variant="brand" label="Close"  onclick={CloseInvoice}></lightning-button>
+                </th>
+            </tr>
+        </table>
+</template>
+<!--    ADD Invoice Ends Here -->
+<!--    EDIT Invoice Starts Here -->
+
+<template if:true={invoiceEditWindow}>
+    <lightning-record-edit-form record-id={cd_editId} object-api-name="Customer_Documents__c"
+            onsuccess={handleSuccess} onsubmit ={handleSubmit}>
+        <lightning-messages>
+        </lightning-messages>
+            <lightning-input-field  field-name="Shipment__c" value={shipmentRecordId} disabled=true>
+            </lightning-input-field>
+            <lightning-input-field  field-name="Total_Net_Weight__c"  required=true>
+            </lightning-input-field>
+            <lightning-input-field  field-name="Unit_Weight__c"  required=true>
+            </lightning-input-field>
+            <lightning-input-field  field-name="Invoice_Value__c"  >
+            </lightning-input-field>
+            <lightning-input-field  field-name="CurrencyIsoCode" >
+            </lightning-input-field>
+            <lightning-input-field  field-name="Reference_number__c" >
+            </lightning-input-field>  
+            <lightning-input-field  field-name="Document_type__c" >
+            </lightning-input-field> 
+        <lightning-button class="slds-m-top_small" variant="brand" type="submit" name="update" label="Update">
+        </lightning-button>
+    </lightning-record-edit-form>
+</template>
+
+<!--    EDIT Invoice Ends Here -->
+
+    <template if:true={isShipmentPage}> 
+        <lightning-card title="Shipment Details" icon-name="standard:shipment">
+            <div class="slds-p-around_x-small"> 
+                <template if:true={isShippingNumberManual}>
+                    <div
+                        class="slds-form-element slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="shippingNoteNumberManual">Shipping Note Number (Manual)</label>
+                            <div class="slds-form-element__control">
+                                <input type="text" id="shippingNoteNumberManual" onchange={handleShippingNoteNumberManualChange} placeholder="Shipping Note Number (Manual)" class="slds-input" />
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label" for="text-input-id-1">Shipping Note Number</label>
+                    <div class="slds-form-element__control">
+                        {barCodeData}
+                    </div>
+                </div> 
+
+                <lightning-record-edit-form object-api-name="Shipment__c"  record-id={shipmentRecordId}>
+                    <lightning-messages> </lightning-messages>
+                    
+
+                    
+                    <lightning-input-field onchange={handleConsigneeNameCategoryChange} disabled={isShipmentFound} field-name="Consignee_Name_TMS__c">
+                    </lightning-input-field>
+
+
+
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="text-input-id-46">Destination Address</label>
+                        <lightning-input-field onchange={handleDestinationAddressCategoryChange} disabled={isShipmentFound} variant="label-hidden" label="Destination Address" field-name="Community_Destination_Address__c">
+                        </lightning-input-field>
+                    </div>
+
+                    <lightning-input-field onchange={handleCustomerProductCategoryChange} disabled={isShipmentFound} field-name="Customer_Product_Category__c">
+                    </lightning-input-field>
+
+                    <lightning-input-field onchange={handleProductDescriptionChange} disabled={isShipmentFound} field-name="Product_Description__c">
+                    </lightning-input-field> 
+                    <!--
+                    <lightning-input-field onchange={handleNumberofPackagesChange} field-name="Number_of_Packages__c">
+                    </lightning-input-field> 
+                    -->
+                </lightning-record-edit-form>
+
+            </div> 
+            <div class="slds-align_absolute-center">
+    <lightning-button variant="brand" label="Next" onclick={addSecureBags}></lightning-button>
+</div>
+
+        </lightning-card>
+    </template>
+
+    <template if:true={scanButton}>
+        <lightning-card title="Shipping Note Photo" icon-name="standard:scan_card">
+            <div slot="footer">
+                <lightning-button variant="brand" label="End Process" onclick={endProcess}></lightning-button>
+            </div>
+
+        </lightning-card>  
+    </template>  
+</template>

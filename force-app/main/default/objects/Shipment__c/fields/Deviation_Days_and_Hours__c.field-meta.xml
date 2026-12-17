@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deviation_Days_and_Hours__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+  ISBLANK(Estimated_Delivery_Datetime__c) || ISBLANK(Actual_Delivery_Date_and_Time__c),
+  &quot;&quot;,
+
+  IF(
+    Actual_Delivery_Date_and_Time__c = Estimated_Delivery_Datetime__c,
+    &quot;On time&quot;,
+
+    IF(
+      Actual_Delivery_Date_and_Time__c &gt; Estimated_Delivery_Datetime__c,
+      &quot;Late by &quot;,
+      &quot;Early by &quot;
+    ) &amp;
+    
+    TEXT(FLOOR(ABS((Actual_Delivery_Date_and_Time__c - Estimated_Delivery_Datetime__c) * 86400) / 86400)) &amp;
+    IF(FLOOR(ABS((Actual_Delivery_Date_and_Time__c - Estimated_Delivery_Datetime__c) * 86400) / 86400) = 1, &quot; Day and &quot;, &quot; Days and &quot;) &amp;
+    
+    TEXT(FLOOR(MOD(ABS((Actual_Delivery_Date_and_Time__c - Estimated_Delivery_Datetime__c) * 86400), 86400) / 3600)) &amp; &quot;H &quot; &amp;
+    
+    TEXT(FLOOR(MOD(ABS((Actual_Delivery_Date_and_Time__c - Estimated_Delivery_Datetime__c) * 86400), 3600) / 60)) &amp; &quot;M &quot; &amp;
+    
+    TEXT(FLOOR(MOD(ABS((Actual_Delivery_Date_and_Time__c - Estimated_Delivery_Datetime__c) * 86400), 60))) &amp; &quot;S&quot;
+  )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Deviation Days and Hours</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

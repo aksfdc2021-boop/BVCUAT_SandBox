@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allocations_Against_Invoice__c</fullName>
+    <label>Allocations Against Invoice</label>
+    <summarizedField>BVC_Payment_Allocation_Invoice__c.Amount__c</summarizedField>
+    <summaryFilterItems>
+        <field>BVC_Payment_Allocation_Invoice__c.Type__c</field>
+        <operation>equals</operation>
+        <value>Allocation</value>
+    </summaryFilterItems>
+    <summaryForeignKey>BVC_Payment_Allocation_Invoice__c.BVCInvoice__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

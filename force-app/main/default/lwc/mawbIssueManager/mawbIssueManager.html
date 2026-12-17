@@ -1,0 +1,262 @@
+<template>
+
+    <!-- Loading Spinner -->
+    <template if:true={isLoading}>
+        <div class="loading-overlay">
+            <lightning-spinner size="large"></lightning-spinner>
+        </div>
+    </template>
+
+    <!-- 🔷 LIST VIEW -->
+    <template if:true={isListView}>
+        <lightning-card title="Issued MAWB Records">
+
+            <div class="header">
+                <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                    <lightning-button variant="brand" label="+ New MAWB Issue" onclick={handleNew}></lightning-button>
+                    <lightning-button label="Create HAWB Shipment" variant="brand" onclick={handleCreateHAWB}></lightning-button>
+                </div>
+            </div>
+
+            <!-- FILTERS -->
+            <!--
+            <div class="filter-bar">
+                <lightning-input type="date" label="From Date" data-field="fromDate" onchange={handleFilter}></lightning-input>
+                <lightning-input type="date" label="To Date" data-field="toDate" onchange={handleFilter}></lightning-input>
+
+                <lightning-input label="MAWB No" data-field="mawb" onchange={handleFilter}></lightning-input>
+
+                <lightning-combobox label="Status" data-field="status"
+                    options={statusOptions} onchange={handleFilter}></lightning-combobox>
+            </div>
+            -->
+            <!-- TABLE -->
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Issue Date</th>
+                        <th>Port</th>
+                        <th>Description</th>
+                        <th>MAWB No</th>
+                        <th>Flight No</th>
+                        <th>Remark</th>
+                        <th>Service Network</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <template for:each={records} for:item="rec">
+                        <tr key={rec.Id}>
+                            <td><input type="radio" name="selectRow"/></td>
+                            <td>{rec.Issue_Date__c}</td>
+                            <td>{rec.portNameSafe}</td>
+                            <td>{rec.Port_Name__c}</td>
+                            <td>{rec.MAWB_Number__c}</td>
+                            <td>{rec.Flight_Number__c}</td>
+                            <td>{rec.Remark__c}</td>
+                            <td>{rec.Service_Network__c}</td>
+
+                            <td>
+                                <a href="javascript:void(0)" data-id={rec.Id} onclick={handleEdit}>Edit</a>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+
+        </lightning-card>
+    </template>
+
+    <!-- 🔷 FORM VIEW -->
+    <template if:true={isFormView}>
+
+        <div class="main-container">
+
+            <!-- 🔵 HEADER -->
+            <div class="header-bar">
+                <div>{formTitle}</div>
+                <div class="header-right">Air Cargo Management</div>
+            </div>
+
+            <!-- 🔶 ISSUE INFORMATION -->
+            <div class="section">
+                <div class="section-title">ISSUE INFORMATION</div>
+
+                <div class="grid-5">
+                    <lightning-input type="date" label="ISSUE DATE *"
+                        name="Issue_Date__c" value={record.Issue_Date__c}
+                        onchange={handleChange}></lightning-input>
+
+                    <lightning-combobox label="SERVICE NETWORK *"
+                        name="Service_Network__c"
+                        value={record.Service_Network__c}
+                        options={networkOptions}
+                        onchange={handleChange}></lightning-combobox>
+
+                    <!-- 🔹 EDIT MODE -->
+                    <template if:true={isEdit}>
+                        <lightning-input label="Port Code" value={selectedPortCode} disabled></lightning-input>
+                    </template>
+
+                    <!-- Port Code LOOKUP -->
+                    <template if:false={isEdit}>
+                    <c-custom-lookup-for-i-e-ship obj-name="Port__c" filter-field="Name" object-search="Port Code" data-type = "PortCode" selected-id={selectedPortId} onselect={handleLookupSelect}></c-custom-lookup-for-i-e-ship>
+                    </template>
+                    <!-- Port Name LOOKUP -->
+                    <!--<c-custom-lookup-for-i-e-ship obj-name="Port__c" filter-field="Port_Name__c" data-type = "PortName" object-search="Port Name" parent-field-name="Name" parent-field-value={selectedPortName} onselect={handleLookupSelect}></c-custom-lookup-for-i-e-ship>-->
+                    <lightning-input label="PORT NAME" value={selectedPortName} disabled></lightning-input>
+                    <lightning-input label="COUNTRY" value={selectedPortCountry} disabled></lightning-input>
+                </div>
+            </div>
+
+            <!-- 🔶 FLIGHT DETAILS -->
+            <div class="section">
+                <div class="section-title">FLIGHT & MAWB DETAILS</div>
+
+                <div class="grid-5">
+                    <lightning-input label="AIR C/D"
+                        name="AIR_C_D__c"
+                        value={record.AIR_C_D__c}
+                        onchange={handleChange}></lightning-input>
+
+                    <lightning-input label="FLIGHT NO"
+                        name="Flight_Number__c"
+                        value={record.Flight_Number__c}
+                        onchange={handleChange}></lightning-input>
+
+                    <lightning-input type="date" label="FLIGHT DATE"
+                        name="Flight_Date__c"
+                        value={record.Flight_Date__c}
+                        onchange={handleChange}></lightning-input>
+
+                    <lightning-input type="date" label="FLIGHT DATE 2"
+                        name="Flight_Date2__c"
+                        value={record.Flight_Date2__c}
+                        onchange={handleChange}></lightning-input>
+
+                    <!-- 🔹 EDIT MODE -->
+                    <template if:true={isEdit}>
+                        <lightning-input label="MAWB N0" value={selectedMAWB} disabled></lightning-input>
+                    </template>
+                    <!-- MAWB Number LOOKUP -->
+                    <template if:false={isEdit}>
+                        <c-custom-lookup-for-i-e-ship obj-name="Linehaul__c" filter-field="MAWB_Number__c" object-search="MAWB No *" filter-type="MAWBNO" data-type = "MAWBNO" onselect={handleLookupSelect}></c-custom-lookup-for-i-e-ship>
+                    </template>
+                    <!--
+                    <lightning-input label="MAWB NO *"
+                        name="MAWB_Number__c"
+                        value={record.MAWB_Number__c}
+                        onchange={handleChange}></lightning-input>
+                    -->
+                </div>
+
+                <div class="grid-3 mt">
+                    <lightning-input label="Carrier Code"
+                        name="Carrier_Code__c"
+                        value={record.Carrier_Code__c}
+                        onchange={handleChange}></lightning-input>
+
+                    <lightning-input label="Carrier Partner"
+                        name="Carrier_Partner__c"
+                        value={record.Carrier_Partner__c}
+                        onchange={handleChange}></lightning-input>
+
+                    <lightning-combobox label="Partner"
+                        name="Partner__c"
+                        value={record.Partner__c}
+                        options={partnerOptions}
+                        onchange={handleChange}></lightning-combobox>
+
+                </div>
+
+                <div class="grid-3 mt">
+                    <lightning-input label="GR NO"
+                        name="GR_Number__c"
+                        value={record.GR_Number__c}
+                        onchange={handleChange}></lightning-input>
+
+                    <lightning-input type="date" label="GR DATE"
+                        name="GR_Date__c"
+                        value={record.GR_Date__c}
+                        onchange={handleChange}></lightning-input>
+
+                    <lightning-input label="INVOICE NO"
+                        name="Invoice_Number__c"
+                        value={record.Invoice_Number__c}
+                        onchange={handleChange}></lightning-input>
+
+                </div>
+            </div>
+
+            <!-- 🔶 SHIPPER -->
+            <div class="section">
+                <div class="section-title">SHIPPER DETAILS</div>
+
+                <div class="grid-2">
+                    <!-- 🔹 EDIT MODE -->
+                    <template if:true={isEdit}>
+                        <lightning-input label="Shipper Name" value={selectedShipper} disabled></lightning-input>
+                        <lightning-input label="Shipper Address" value={selectedShipperAddress} disabled></lightning-input>
+                    </template>
+                    <template if:false={isEdit}>
+
+                        <!-- Shipper LOOKUP -->
+                        <c-custom-lookup-for-i-e-ship obj-name="Account" filter-field="Name" object-search="Shipper Name" filter-type="Shipping" data-type = "Shipping" onselect={handleLookupSelect}></c-custom-lookup-for-i-e-ship>
+                        <!-- Shipper Address LOOKUP -->
+                        <c-custom-lookup-for-i-e-ship obj-name="AddressBook__c" filter-field="Name" data-type = "ShippingAddress" object-search="Shipper Address" parent-field-name="Customer__c" parent-field-value={selectedCustomerId} onselect={handleLookupSelect}></c-custom-lookup-for-i-e-ship>
+                    </template>
+                </div>
+            </div>
+
+            <!-- 🔶 CONSIGNEE -->
+            <div class="section">
+                <div class="section-title">CONSIGNEE DETAILS</div>
+
+                <div class="grid-2">
+                    <!-- 🔹 EDIT MODE -->
+                    <template if:true={isEdit}>
+                        <lightning-input label="Consignee Name" value={selectedConsignee} disabled></lightning-input>
+                        <lightning-input label="Consignee Address" value={selectedConsigneeAddress} disabled></lightning-input>
+                    </template>
+                    <template if:false={isEdit}>
+
+                        <!-- Consignee LOOKUP -->
+                        <c-custom-lookup-for-i-e-ship obj-name="Consignee_Address_Book__c" filter-field="Customer_Name__c" object-search="Consignee Name" filter-type="Shipping" data-type = "Consignee" onselect={handleLookupSelect}></c-custom-lookup-for-i-e-ship>
+                        <!-- Consignee Address LOOKUP -->
+                        <c-custom-lookup-for-i-e-ship obj-name="Consignee_Address_Book__c" filter-field="Address_Line_1__c" data-type = "ConsigneeAddress" object-search="Condignee Address" parent-field-name="Customer_Name__c" parent-field-value={selectedCustomerName} onselect={handleLookupSelect}></c-custom-lookup-for-i-e-ship>
+                    </template>                
+                </div>
+            </div>
+
+            <!-- 🔶 REMARKS -->
+            <div class="section">
+                <div class="section-title">REMARKS</div>
+
+                <div class="grid-2">
+                    <lightning-input label="REMARK"
+                        name="Remark__c"
+                        value={record.Remark__c}
+                        onchange={handleChange}></lightning-input>
+
+                    <lightning-input label="ADD REMARK (REFERENCE ONLY)"
+                        value={record.Add_Remark__c}></lightning-input>
+                </div>
+            </div>
+
+            <!-- 🔻 FOOTER -->
+            <div class="footer-bar">
+                <div>
+                    <lightning-button variant="success" label="Save" if:true={isSave} onclick={handleSave}></lightning-button>
+                    <lightning-button label="Update" if:true={isEdit} onclick={handleSave}></lightning-button>                    
+                </div>
+
+                <lightning-button label="Close" onclick={handleCancel}></lightning-button>
+            </div>
+
+        </div>
+
+    </template>
+
+</template>

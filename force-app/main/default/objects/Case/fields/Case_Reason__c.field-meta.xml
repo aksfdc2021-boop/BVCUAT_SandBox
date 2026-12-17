@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Reason__c</fullName>
+    <label>Case Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Address Modfication</fullName>
+                <default>false</default>
+                <label>Address Modfication</label>
+            </value>
+            <value>
+                <fullName>App Onboarding</fullName>
+                <default>false</default>
+                <label>App Onboarding</label>
+            </value>
+            <value>
+                <fullName>App Related Issues</fullName>
+                <default>false</default>
+                <label>App Related Issues</label>
+            </value>
+            <value>
+                <fullName>Billing  Related</fullName>
+                <default>false</default>
+                <label>Billing  Related</label>
+            </value>
+            <value>
+                <fullName>Bulk Shipment Failure</fullName>
+                <default>false</default>
+                <label>Bulk Shipment Failure</label>
+            </value>
+            <value>
+                <fullName>Charges</fullName>
+                <default>false</default>
+                <label>Charges</label>
+            </value>
+            <value>
+                <fullName>Delivery</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Delivery</label>
+            </value>
+            <value>
+                <fullName>Delivery Status</fullName>
+                <default>false</default>
+                <label>Delivery Status</label>
+            </value>
+            <value>
+                <fullName>Ecom Status</fullName>
+                <default>false</default>
+                <label>Ecom Status</label>
+            </value>
+            <value>
+                <fullName>Escalation</fullName>
+                <default>false</default>
+                <label>Escalation</label>
+            </value>
+            <value>
+                <fullName>Exhibition Inquiry</fullName>
+                <default>false</default>
+                <label>Exhibition Inquiry</label>
+            </value>
+            <value>
+                <fullName>Exhibition Movement</fullName>
+                <default>false</default>
+                <label>Exhibition Movement</label>
+            </value>
+            <value>
+                <fullName>Feature Request</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Feature Request</label>
+            </value>
+            <value>
+                <fullName>Handover</fullName>
+                <default>false</default>
+                <label>Handover</label>
+            </value>
+            <value>
+                <fullName>Insurance</fullName>
+                <default>false</default>
+                <label>Insurance</label>
+            </value>
+            <value>
+                <fullName>Invoice</fullName>
+                <default>false</default>
+                <label>Invoice</label>
+            </value>
+            <value>
+                <fullName>KYC</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>KYC</label>
+            </value>
+            <value>
+                <fullName>KYC API Failed</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>KYC API Failed</label>
+            </value>
+            <value>
+                <fullName>KYC Is Not Verified</fullName>
+                <default>false</default>
+                <label>KYC Is Not Verified</label>
+            </value>
+            <value>
+                <fullName>KYC Not Verified</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>KYC Not Verified</label>
+            </value>
+            <value>
+                <fullName>KYC update</fullName>
+                <default>false</default>
+                <label>KYC update</label>
+            </value>
+            <value>
+                <fullName>New Enquiry</fullName>
+                <default>false</default>
+                <label>New Enquiry</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Payment</fullName>
+                <default>false</default>
+                <label>Payment</label>
+            </value>
+            <value>
+                <fullName>Pickup</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pickup</label>
+            </value>
+            <value>
+                <fullName>Pickup Registration</fullName>
+                <default>false</default>
+                <label>Pickup Registration</label>
+            </value>
+            <value>
+                <fullName>Pickup Status</fullName>
+                <default>false</default>
+                <label>Pickup Status</label>
+            </value>
+            <value>
+                <fullName>Pincode Serviceable</fullName>
+                <default>false</default>
+                <label>Pincode Serviceable</label>
+            </value>
+            <value>
+                <fullName>Pricing</fullName>
+                <default>false</default>
+                <label>Pricing</label>
+            </value>
+            <value>
+                <fullName>Problem</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Problem</label>
+            </value>
+            <value>
+                <fullName>Question</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Question</label>
+            </value>
+            <value>
+                <fullName>RTO</fullName>
+                <default>false</default>
+                <label>RTO</label>
+            </value>
+            <value>
+                <fullName>Service Update</fullName>
+                <default>false</default>
+                <label>Service Update</label>
+            </value>
+            <value>
+                <fullName>Shipment Status</fullName>
+                <default>false</default>
+                <label>Shipment Status</label>
+            </value>
+            <value>
+                <fullName>Web Form</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Web Form</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

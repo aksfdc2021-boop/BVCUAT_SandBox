@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Read_only_Record_For_BVC_Billing_Users</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+NOT(ISNEW()),
+$Profile.Name = &quot;BVC Billing User&quot;
+)</errorConditionFormula>
+    <errorMessage>You Are Not Allowed To Edit This Record</errorMessage>
+</ValidationRule>

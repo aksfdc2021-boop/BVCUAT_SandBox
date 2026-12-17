@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Custom_Compact_Layout</fullName>
+    <fields>Name</fields>
+    <fields>City__c</fields>
+    <fields>Destination_Pincode__c</fields>
+    <fields>Distance_km__c</fields>
+    <fields>Distance_Range__c</fields>
+    <fields>Origin_Pincode__c</fields>
+    <fields>Same_City_Hub_Delivery_Route_Start_Time__c</fields>
+    <fields>Scheduled_Delivery_Route_Start_Time__c</fields>
+    <fields>State__c</fields>
+    <label>Custom Compact Layout</label>
+</CompactLayout>

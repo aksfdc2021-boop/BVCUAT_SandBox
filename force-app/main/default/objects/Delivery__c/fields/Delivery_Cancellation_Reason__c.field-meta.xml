@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Delivery_Cancellation_Reason__c</fullName>
+    <label>Delivery Cancellation Reason</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Consignee address not accessible</fullName>
+                <default>false</default>
+                <label>Consignee address not accessible</label>
+            </value>
+            <value>
+                <fullName>Consignee authorised person not available</fullName>
+                <default>false</default>
+                <label>Consignee authorised person not available</label>
+            </value>
+            <value>
+                <fullName>Consignee premises closed</fullName>
+                <default>false</default>
+                <label>Consignee premises closed</label>
+            </value>
+            <value>
+                <fullName>Consignee shifted to another address</fullName>
+                <default>false</default>
+                <label>Consignee shifted to another address</label>
+            </value>
+            <value>
+                <fullName>Consignment held as per instructions of statutory authorities</fullName>
+                <default>false</default>
+                <label>Consignment held as per instructions of statutory authorities</label>
+            </value>
+            <value>
+                <fullName>Consignment held at BVC office as per shipper instructions</fullName>
+                <default>false</default>
+                <label>Consignment held at BVC office as per shipper instructions</label>
+            </value>
+            <value>
+                <fullName>Consignment partially received</fullName>
+                <default>false</default>
+                <label>Consignment partially received</label>
+            </value>
+            <value>
+                <fullName>Consignment received in damage condition</fullName>
+                <default>false</default>
+                <label>Consignment received in damage condition</label>
+            </value>
+            <value>
+                <fullName>Credit Issues</fullName>
+                <default>false</default>
+                <label>Credit Issues</label>
+            </value>
+            <value>
+                <fullName>Customer refused Delivery</fullName>
+                <default>false</default>
+                <label>Customer refused Delivery</label>
+            </value>
+            <value>
+                <fullName>Delivery could not be made due to natural disasters</fullName>
+                <default>false</default>
+                <label>Delivery could not be made due to natural disasters</label>
+            </value>
+            <value>
+                <fullName>Load received late due to flight delay, scheduled for next day trip</fullName>
+                <default>false</default>
+                <label>Load received late due to flight delay, scheduled for next day trip</label>
+            </value>
+            <value>
+                <fullName>Market Holiday</fullName>
+                <default>false</default>
+                <label>Market Holiday</label>
+            </value>
+            <value>
+                <fullName>Network Trip schedule for other day</fullName>
+                <default>false</default>
+                <label>Network Trip schedule for other day</label>
+            </value>
+            <value>
+                <fullName>Non-Serviceable Location</fullName>
+                <default>false</default>
+                <label>Non-Serviceable Location</label>
+            </value>
+            <value>
+                <fullName>Political disturbance</fullName>
+                <default>false</default>
+                <label>Political disturbance</label>
+            </value>
+            <value>
+                <fullName>Trip rescheduled</fullName>
+                <default>false</default>
+                <label>Trip rescheduled</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

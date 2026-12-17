@@ -1,0 +1,51 @@
+.dummy{
+	color : black;
+}
+.map-container {
+    width: 50%;
+    height: 100px;
+}
+
+.map {
+    width: 30%;
+    height: 50%;
+}
+.ButtonStyle11
+{
+  --sds-c-button-brand-color-background:#00A1E0 ;
+  --sds-c-button-brand-color-border: #00A1E0;
+  --sds-c-button-brand-color-background-hover:#00A1E0;
+  --sds-c-button-brand-color-border-hover:#00A1E0;
+
+}
+
+.color1
+{
+  background-color: red;
+  color:yellow;
+}
+
+.custom-existing-active {
+    --sds-c-button-brand-color-background:#00A1E0;  /* Custom background color */
+    --sds-c-button-brand-color-border: #00A1E0;     /* Custom border color */
+    --sds-c-button-color-text: #ffffff;             /* Custom text color */
+    --sds-c-button-size:small;
+    font-size: 12px; 
+}
+
+.custom-nonexisting-active {
+     --sds-c-button-brand-color-background:#00A1E0;  /* Custom background color */
+    --sds-c-button-brand-color-border: #00A1E0;     /* Custom border color */
+    --sds-c-button-color-text: #ffffff;             /* Custom text color */
+    --sds-c-button-size:small;
+    font-size: 12px; 
+}
+
+.back-button {
+    --sds-c-button-brand-color-background:rgba(48, 49, 45, 0.918); /* Custom background color */
+    --sds-c-button-brand-color-border: #706f6d6e;     /* Custom border color */
+    --sds-c-button-color-text: #ffffff;             /* Custom text color */
+    --sds-c-button-size:small;
+    font-size: 12px; 
+      
+}

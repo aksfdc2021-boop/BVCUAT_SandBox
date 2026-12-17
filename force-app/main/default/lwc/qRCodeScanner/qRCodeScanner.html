@@ -1,0 +1,164 @@
+<template>
+
+    <template if:true={isLoading}>
+        <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+    </template>
+
+</template>
+
+
+<!--
+<template>
+    <div class="scanner-root">
+        
+        <template if:false={scanCompleted}>
+            <div class="camera-wrapper">
+                <video class="camera-video" autoplay playsinline></video>
+
+                
+                <div class="overlay">
+                    <div class="outer-dim"></div>
+
+                    <div class="roi-container">
+                        <div class="roi-box">
+                            <div class="scan-animated-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="outer-dim"></div>
+                </div>
+
+                
+                <button class="close-btn" title="Close" onclick={handleClose}>✕</button>
+
+                
+                <button class="torch-btn" title="Toggle Torch" onclick={toggleTorch}>
+                    <template if:true={torchOn}>🔦</template>
+                    <template if:false={torchOn}>💡</template>
+                </button>
+
+                
+                <div class="controls">
+                    <lightning-button label="Start" variant="brand" onclick={startHandler} class="control-btn"></lightning-button>
+                    <lightning-button label="Stop" variant="neutral" onclick={stopHandler} class="control-btn"></lightning-button>
+                    <lightning-button label="Zoom +" variant="neutral" onclick={zoomIn} class="control-btn"></lightning-button>
+                    <lightning-button label="Zoom -" variant="neutral" onclick={zoomOut} class="control-btn"></lightning-button>
+                </div>
+            </div>
+        </template>
+
+        
+        <template if:true={isLoading}>
+            <div class="spinner-mask">
+                <lightning-spinner alternative-text="Scanning..." size="small"></lightning-spinner>
+            </div>
+        </template>
+    </div>
+</template>
+-->
+
+<!--
+<template>
+    <div class="scanner-root">
+        <div class="camera-wrapper">
+
+            
+            <video class="camera-video" autoplay playsinline muted></video>
+
+            
+            <div class="overlay">
+                <div class="outer-dim"></div>
+
+                <div class="roi-container">
+                    <div class="roi-box">
+                        <div class="scan-animated-bar"></div>
+                        <div class="hint" if:false={scanCompleted}>Move phone slowly • Use torch/zoom if needed</div>
+                    </div>
+                </div>
+
+                <div class="outer-dim"></div>
+            </div>
+
+            
+            <button class="close-btn" title="Close" onclick={handleClose} aria-label="Close scanner">✕</button>
+
+            
+            <button class="torch-btn" title="Toggle Torch" onclick={toggleTorch} aria-label="Toggle torch">
+                <template if:true={torchOn}>🔦</template>
+                <template if:false={torchOn}>💡</template>
+            </button>
+
+           
+            <div class="controls" role="group" aria-label="Scanner controls">
+                <lightning-button label="Start" title="Start" onclick={startHandler} class="control-btn" variant="brand"></lightning-button>
+                <lightning-button label="Stop" title="Stop" onclick={stopHandler} class="control-btn" variant="neutral"></lightning-button>
+                <lightning-button label="Zoom +" title="Zoom In" onclick={zoomIn} class="control-btn" variant="neutral"></lightning-button>
+                <lightning-button label="Zoom -" title="Zoom Out" onclick={zoomOut} class="control-btn" variant="neutral"></lightning-button>
+            </div>
+
+            
+            <template if:true={isLoading}>
+                <div class="spinner-mask" role="status" aria-live="polite">
+                    <lightning-spinner alternative-text="Scanning..." size="small"></lightning-spinner>
+                </div>
+            </template>
+        </div>
+
+        
+        <template if:true={qrCodeResultValue}>
+            <div class="result">
+                <strong>Scanned:</strong>
+                <span class="result-text">{qrCodeResultValue}</span>
+            </div>
+        </template>
+    </div>
+</template>
+-->
+
+<!--
+<template>
+    <div class="scanner-root">
+        <div class="camera-wrapper">
+            <template if false={scanCompleted}>
+            <video class="camera-video" autoplay playsinline muted></video>
+
+            
+            <div class="overlay" aria-hidden="true">
+                <div class="outer-dim"></div>
+
+                <div class="roi-container">
+                    <div class="roi-box">
+                        <div class="scan-animated-bar"></div>
+                        <div class="hint" if:false={scanCompleted}>Move phone slowly • Use torch / zoom if needed</div>
+                    </div>
+                </div>
+
+                <div class="outer-dim"></div>
+            </div>
+
+            <button class="close-btn" title="Close" onclick={handleClose} aria-label="Close scanner">✕</button>
+
+            <button class="torch-btn" title="Toggle Torch" onclick={toggleTorch} aria-label="Toggle torch">
+                <template if:true={torchOn}>🔦</template>
+                <template if:false={torchOn}>💡</template>
+            </button>
+
+            <div class="controls" role="group" aria-label="Scanner controls">
+                <lightning-button label="Start" title="Start" onclick={startHandler} class="control-btn" variant="brand"></lightning-button>
+                <lightning-button label="Stop" title="Stop" onclick={stopHandler} class="control-btn" variant="neutral"></lightning-button>
+                <lightning-button label="Zoom +" title="Zoom In" onclick={zoomIn} class="control-btn" variant="neutral"></lightning-button>
+                <lightning-button label="Zoom -" title="Zoom Out" onclick={zoomOut} class="control-btn" variant="neutral"></lightning-button>
+            </div>
+            </template>
+
+           
+        </div>
+        <template if:true={isLoading}>
+            <div class="spinner-mask" role="status" aria-live="polite">
+                <lightning-spinner alternative-text="Starting scanner..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+    </div>
+</template>
+-->

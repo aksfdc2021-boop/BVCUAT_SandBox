@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category__c</fullName>
+    <label>Category</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Alloy</fullName>
+                <default>false</default>
+                <label>Alloy</label>
+            </value>
+            <value>
+                <fullName>Gold</fullName>
+                <default>false</default>
+                <label>Gold</label>
+            </value>
+            <value>
+                <fullName>Default Category</fullName>
+                <default>false</default>
+                <label>Default Category</label>
+            </value>
+            <value>
+                <fullName>Rohdium</fullName>
+                <default>false</default>
+                <label>Rohdium</label>
+            </value>
+            <value>
+                <fullName>Silver</fullName>
+                <default>false</default>
+                <label>Silver</label>
+            </value>
+            <value>
+                <fullName>Machinery Parts</fullName>
+                <default>false</default>
+                <label>Machinery Parts</label>
+            </value>
+            <value>
+                <fullName>LUXURY WATCHES</fullName>
+                <default>false</default>
+                <label>LUXURY WATCHES</label>
+            </value>
+            <value>
+                <fullName>Consumer Product(Rohdium Use)</fullName>
+                <default>false</default>
+                <label>Consumer Product(Rohdium Use)</label>
+            </value>
+            <value>
+                <fullName>Gold &amp; Diamond</fullName>
+                <default>false</default>
+                <label>Gold &amp; Diamond</label>
+            </value>
+            <value>
+                <fullName>strap</fullName>
+                <default>false</default>
+                <label>strap</label>
+            </value>
+            <value>
+                <fullName>CROWN</fullName>
+                <default>false</default>
+                <label>CROWN</label>
+            </value>
+            <value>
+                <fullName>BUCKLE</fullName>
+                <default>false</default>
+                <label>BUCKLE</label>
+            </value>
+            <value>
+                <fullName>Platinum Bar</fullName>
+                <default>false</default>
+                <label>Platinum Bar</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

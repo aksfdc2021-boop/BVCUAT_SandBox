@@ -1,0 +1,147 @@
+<template>
+    <template if:true={spinner}>
+        <lightning-spinner alternative-text="Loading" size="xx-large"></lightning-spinner>
+    </template>
+    <div class="slds-m-around_medium">
+        <lightning-card variant="Narrow" title="New BVC Quote" icon-name="standard:BVCQuote__c">           
+
+            <lightning-record-edit-form record-id="" onsuccess={handleSuccess} object-api-name="BVCQuote__c">
+                <lightning-messages></lightning-messages> 
+                                  
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="Business_Type__c" required onchange={handleBusinessTypeChange} value={BusinessType} disabled={isDisabled}></lightning-input-field>
+                        <lightning-input-field field-name="BVC_Service__c" required value={BVCService} onchange={handleBVCService} disabled={isDisabled}></lightning-input-field>
+                        <lightning-input-field field-name="Quote_Type__c" required value={QuoteType} onchange={handleTypeChange} disabled={isDisabled}></lightning-input-field>
+                 <!--      <template if:true={showBVCPriceSlab}>
+                            <lightning-input-field field-name="BVC_Price_Slab__c" required value={priceSlab} onchange={changePriceslab} disabled={isDisabled}></lightning-input-field>
+                        </template> -->
+       <template if:true={showBVCPriceSlab}>
+    <lightning-input-field
+        field-name="BVC_Price_Slab__c"
+        required
+        value={priceSlab}
+        onchange={changePriceslab}
+        disabled={isPriceSlabDisabled}>
+    </lightning-input-field>
+</template>
+
+
+
+
+          <!--       <template if:true={showBVCExhibiSHIPPriceSlab}>
+    <lightning-input-field 
+        field-name="BVC_ExhibiSHIP_Price_Slab__c" 
+        required 
+        value={priceSlabExhib} 
+        onchange={changePriceslab} 
+        disabled={isDisabled}>
+    </lightning-input-field>
+</template> -->
+
+
+<template if:true={showBVCExhibiSHIPPriceSlab}>
+    <lightning-input-field
+        field-name="BVC_ExhibiSHIP_Price_Slab__c"
+        required
+        value={priceSlabExhib}
+        onchange={changePriceslab}
+        disabled={isPriceSlabDisabled}>
+    </lightning-input-field>
+</template>
+
+
+
+                        <template if:true={showabove30L}>
+                            <lightning-input-field field-name="New_Net_Amount__c" max-length="10" value={manualPriceSlab} onchange={changemanualPriceSlab} disabled={isDisabled}></lightning-input-field>
+                        </template>
+                        
+                        <lightning-input-field field-name="Account__c" value={recordId} disabled></lightning-input-field>
+                        <lightning-input-field field-name="BVC_Branch__c" required value={BranchId} onchange={changeBranchId} disabled={isBranchIdDisabled}></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="Start_Date__c" required value={StartDate} onchange={dateChange} disabled={isDisabled}></lightning-input-field>
+                        <lightning-input-field field-name="Insurance_By__c" required value={InsuranceBy} onchange={handleInsuranceBy} disabled={isDisabled}></lightning-input-field>
+                     
+
+     <template if:true={showSubrogationDates}>
+    <lightning-input-field 
+        field-name="Subrogation_Start_Date__c" 
+        onchange={handleSubrogationStartDate} 
+        disabled={isDisabled}>
+    </lightning-input-field>
+
+    <lightning-input-field 
+        field-name="Subrogation_End_Date__c" 
+        required 
+        value={SubrogationEndDate} 
+        disabled>
+    </lightning-input-field>
+</template>
+
+                        
+
+                        <lightning-input-field field-name="Is_the_Payment_Collected__c" required value={IsPaymentCollected} onchange={handleIsPaymentCollected} disabled={isDisabled}></lightning-input-field>
+                        <template if:true={showPaymentId}>
+                            <lightning-input-field field-name="Payment_Id__c" onchange={handlePaymentId} disabled={isDisabled}></lightning-input-field>
+                        </template>
+                        <template if:true={showTariffAndPackage}>
+                            <lightning-input-field field-name="Tariff_Plan__c" required value={TariffPlan} onchange={handleTariffPlan} disabled={isDisabled}></lightning-input-field>
+                            <lightning-input-field field-name="Package_Amount__c" onchange={handlePackageAmount} disabled={isDisabled}></lightning-input-field>
+                        </template>
+                        <template lwc:if={showexbition}>
+                            <lightning-input-field field-name="Exhibition__c" value={exbhId} onchange={changeExbh} disabled={isDisabled}></lightning-input-field>
+                        </template>
+                    </div>
+                </div>
+
+               <lightning-card title="People Role" variant="Narrow">
+                   <lightning-combobox
+                       name="decisionMaker"
+                       label="Decision Maker"
+                       options={contacts}
+                       onchange={handleDecisionMakerChange}
+                       disabled={isDisabled}>
+                   </lightning-combobox>
+                   
+                   <lightning-combobox
+                       name="customerAuthorizedSignatory"
+                       label="Customer Authorized Signatory"
+                       options={contacts}
+                       onchange={handleAuthorizedSignatoryChange}
+                       disabled={isDisabled}>
+                   </lightning-combobox>
+                   
+                   <lightning-combobox
+                       name="evaluator"
+                       label="Evaluator"
+                       options={contacts}
+                       onchange={handleEvaluatorChange}
+                       disabled={isDisabled}>
+                   </lightning-combobox>
+               </lightning-card>
+               
+
+                <center>
+                    <lightning-button variant="brand" label="Next" onclick={checkQuote} disabled={isNextDisabled}></lightning-button>
+                </center>
+            </lightning-record-edit-form>
+        </lightning-card>
+        <template if:true={showFileUploadScreen}>
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-grid_align-center" style="height: 5vh;">
+                <lightning-file-upload 
+                    label="Upload File"
+                    name="fileUploader"
+                    accept=".pdf,.docx,.jpg,.png"
+                    record-id={newQuoteRecordId} 
+                    onuploadfinished={handleFileUploadSuccess} 
+                    onuploaderror={handleFileUploadError}>
+                </lightning-file-upload>
+            </div>
+        
+            <center style="margin-top: 15px; margin-bottom: 13px;">
+                <lightning-button variant="brand" label="Save" onclick={handleSubmit}></lightning-button>
+            </center>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>SmartfloCall</label>
+    <protected>false</protected>
+    <values>
+        <field>authkey1__c</field>
+        <value xsi:type="xsd:string">eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI2ODEyMDQiLCJjciI6ZmFsc2UsImlzcyI6Imh0dHBzOi8vY2xvdWRwaG9uZS50YXRhdGVsZXNlcnZpY2VzLmNvbS90b2tlbi9nZW5lcmF0ZSIsIml</value>
+    </values>
+    <values>
+        <field>authkey2__c</field>
+        <value xsi:type="xsd:string">hdCI6MTc2NjczODgzNiwiZXhwIjoyMDY2NzM4ODM2LCJuYmYiOjE3NjY3Mzg4MzYsImp0aSI6IjJkMzdGTkJkRmlwelVYNWkifQ.unUkodIuQ_JqK-rEJMq3SR9_R0tRAPwvneRa4u-M9LY</value>
+    </values>
+    <values>
+        <field>endpoint__c</field>
+        <value xsi:type="xsd:string">https://api-smartflo.tatateleservices.com/v1/click_to_call</value>
+    </values>
+    <values>
+        <field>method__c</field>
+        <value xsi:type="xsd:string">POST</value>
+    </values>
+</CustomMetadata>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>valSHIsales_user_cannot_select_cb_branch</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+
+ISNEW(),
+
+OR(
+
+AND(
+
+OR(
+
+$Profile.Name =&apos;Billing User&apos;,
+
+$Profile.Name =&apos;Billing Head&apos;
+
+),
+
+BVC_Branch__r.RecordType.DeveloperName = &apos;CB_Hub&apos;
+
+),
+
+AND(
+
+$Profile.Name =&apos;Billing User CB&apos;,
+
+BVC_Branch__r.RecordType.DeveloperName &lt;&gt; &apos;CB_Hub&apos;
+
+)
+
+)
+
+)</errorConditionFormula>
+    <errorMessage>You cannot select this branch</errorMessage>
+</ValidationRule>

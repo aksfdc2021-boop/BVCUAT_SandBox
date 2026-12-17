@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invalid_Subscription_term</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF( AND( NOT(ISNULL( Subscription_Term__c )), Subscription_Term__c &lt;= 0), TRUE, null)</errorConditionFormula>
+    <errorMessage>The subscription term must be a positive number.</errorMessage>
+</ValidationRule>

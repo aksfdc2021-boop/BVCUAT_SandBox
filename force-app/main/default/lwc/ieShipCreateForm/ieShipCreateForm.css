@@ -1,0 +1,40 @@
+/*.section {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.footer {
+    text-align: center;
+    padding: 15px;
+}
+*/
+.btn {
+    margin-left: 10px;
+}
+
+.error-panel {
+    background: #ffe6e6;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.section {
+    border: 1px solid #d8dde6;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.footer {
+    text-align: center;
+    padding: 15px;
+}

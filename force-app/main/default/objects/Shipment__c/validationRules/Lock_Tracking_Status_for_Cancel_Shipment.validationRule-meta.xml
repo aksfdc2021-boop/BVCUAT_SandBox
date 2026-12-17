@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lock_Tracking_Status_for_Cancel_Shipment</fullName>
+    <active>false</active>
+    <description>Lock Tracking Status When Cancel Shipment or RTO true</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(Tracking_Status__c),
+    OR(
+        Cancel_Shipment__c = TRUE,
+         RTO__c = TRUE
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Account__c</errorDisplayField>
+    <errorMessage>Tracking Status cannot be changed if Cancel Shipment or RTO is selected.</errorMessage>
+</ValidationRule>

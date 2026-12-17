@@ -1,0 +1,56 @@
+<apex:page title="TMS_ShippingPdfPage">
+        <script>   
+    $Lightning.use( "c:PrintLableAuraApp", function() {
+            $Lightning.createComponent( "c:printLable", { recordId:"{!$CurrentPage.parameters.id}", objectApiName :'Shipment__c' }, 
+                "lightningComponentDiv");
+        });        
+    </script>
+   <html > 
+        <head>
+            <style type="text/css" media="print"> 
+                @page {
+                size:  8.30in 12.10in;              
+                margin:0.5cm;
+                
+                } 
+                table {
+                border-collapse: collapse;
+                width: 100%;
+                }
+                th,
+                td {
+                border: 1px solid black;
+                padding: 2px;
+                text-align: center;
+                font-size: 7px;
+                max-height: 25px; 
+                max-width:240px; 
+                }  
+                th {
+                background-color: white;
+                }
+                .shipper-row {
+                height: calc(40px + 8px);
+                /* 40px is the default row height, adjust as needed */
+                }
+                .bvc-logo-row {
+                font-weight: bold;
+                }
+                .main-header{
+                vertical-align: top;
+                
+                word-wrap: break-word;
+                text-align:Left ;
+                
+                }
+                .page-container {
+                margin: 30px;   /* Set all 4 sides */
+                }
+                
+            </style>
+        </head>  
+    <apex:includeLightning />
+    <div id="lightningComponentDiv" /> 
+   
+    </html>
+</apex:page>

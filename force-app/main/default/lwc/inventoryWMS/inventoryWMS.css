@@ -1,0 +1,31 @@
+/* Custom Styling for Table */
+.table-container {
+    padding: 9px;
+    border: 1px solid #6765fc;
+    border-radius: 5px;
+    background: #519ef7;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Customize Datatable */
+.custom-table lightning-datatable {
+    border-radius: 8px;
+    background-color: rgb(129, 83, 238);
+}
+
+/* Add Striped Effect */
+.custom-table tr:nth-child(even) {
+    background-color: #b1ccf5;
+}
+
+/* Hover Effect */
+.custom-table tr:hover {
+    background-color: #9ac0f3;
+}
+
+/* Align the text center */
+.slds-text-align_center {
+    font-size: 20px;
+    font-weight: bold;
+    padding: 10px;
+}

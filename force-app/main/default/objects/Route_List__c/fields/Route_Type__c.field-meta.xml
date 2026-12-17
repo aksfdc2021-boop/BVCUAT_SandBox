@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Route_Type__c</fullName>
+    <label>Route Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Local Route</fullName>
+                <default>false</default>
+                <label>Local Route</label>
+            </value>
+            <value>
+                <fullName>Outstation Route</fullName>
+                <default>false</default>
+                <label>Outstation Route</label>
+            </value>
+            <value>
+                <fullName>Special Route</fullName>
+                <default>false</default>
+                <label>Special Route</label>
+            </value>
+            <value>
+                <fullName>Linehaul Route</fullName>
+                <default>false</default>
+                <label>Linehaul Route</label>
+            </value>
+            <value>
+                <fullName>Exhibition Route</fullName>
+                <default>false</default>
+                <label>Exhibition Route</label>
+            </value>
+            <value>
+                <fullName>Airport route</fullName>
+                <default>false</default>
+                <label>Airport route</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

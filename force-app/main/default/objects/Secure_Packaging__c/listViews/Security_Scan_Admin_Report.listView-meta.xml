@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Security_Scan_Admin_Report</fullName>
+    <columns>NAME</columns>
+    <columns>Shipment__c</columns>
+    <columns>Scanned_User__c</columns>
+    <columns>Scanned_Hub__c</columns>
+    <columns>Scanned_Time__c</columns>
+    <columns>Movement_Type__c</columns>
+    <columns>Vehicle_Number__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Movement_Type__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>Scanned_Time__c</field>
+        <operation>equals</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>Security Scan Admin Report</label>
+</ListView>

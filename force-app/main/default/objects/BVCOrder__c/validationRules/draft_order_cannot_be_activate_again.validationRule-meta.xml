@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>draft_order_cannot_be_activate_again</fullName>
+    <active>true</active>
+    <description>Once order is deactivated, user should not be able to activate again</description>
+    <errorConditionFormula>AND(IF(ISPICKVAL(Order_Status_Static__c, &apos;Cancelled&apos;), ISCHANGED(Status__c),null),  PRIORVALUE(Status__c)=&apos;Draft&apos;)</errorConditionFormula>
+    <errorMessage>You cannot change the status</errorMessage>
+</ValidationRule>

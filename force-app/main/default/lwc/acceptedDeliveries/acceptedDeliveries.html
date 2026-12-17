@@ -1,0 +1,465 @@
+<!-- DISPLAYING ADDRESSES WITH DELIVERIES -->
+<!-- DISPLAYING DELIVERIES FOR SELECTED ADDRESS  -->
+<!-- DISPLAYING DELIVERIE SELECTED DELIVERIE -->
+<!-- DISPLAYING DELIVERIE SELECTED DELIVERIE FOR OTP -->
+<!-- SHIPMENTS SELECTION FOR DELIVERY -->
+
+<template>
+    <template if:true={isLoading}>
+                        <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+    </template>
+    <!-- DISPLAYING ADDRESSES WITH DELIVERIES STARTS -->
+    <template lwc:if={showMain}>
+        <lightning-card>
+            <div style="font-weight: bold;margin-left: 10px;margin-right: 10px;">
+                <lightning-input type="search" label="Search Deliveries" placeholder="Search by address name..." onchange={handleSearch}>
+                </lightning-input>
+            </div>
+        </lightning-card>
+        <lightning-card>
+            <p style="font-weight: bold;margin-left: 10px;"> Select Delivery Address</p>
+        </lightning-card>
+        <template for:each={rows} for:item="R">
+            <lightning-card
+                key={R.addressName} onclick={selectedAddressonClick}
+                icon-name="utility:checkin" data-id={R.addressName}
+                class="slds-m-bottom_medium">
+
+                <!-- Custom title -->
+                <div slot="title" class="address-title">
+                    {R.addressName}
+                </div>
+
+                <div slot="title" class="address-title">
+                   <font color="blue"> {R.deliveryAdddressStop} </font>
+                </div>
+
+                <div class="slds-p-around_medium">
+                    <strong>{R.count}</strong> Delivery Records
+                </div>
+            </lightning-card>
+        </template>
+    </template>
+    
+    <!-- DISPLAYING ADDRESSES WITH DELIVERIES ENDS -->
+    <!-- DISPLAYING DELIVERIES FOR SELECTED ADDRESS STARTS  -->
+    <template lwc:if={showsub1}>
+        <div class="slds-p-around_medium">
+        <lightning-card>  
+            <lightning-button class="slds-float_left slds-p-around_medium" variant="brand" label="Back" onclick={goBack}></lightning-button>
+            <br/><br/>  <br/><br/>  <br/><br/> 
+            <b>Deliveries At </b> <span class="address-box"> {selectedAddress}</span>
+            <br/><br/>  
+            <div style="font-weight: bold;margin-left: 10px;margin-right: 10px;">
+                <lightning-input type="search" label="Search Deliveries" placeholder="Search by Delivery..." onchange={handleSearchDelivery}>
+                </lightning-input>
+            </div>          
+          </lightning-card>
+          <lightning-card>
+            <p style="font-weight: bold;margin-left: 10px;"> Accepted Deliveries</p>
+          </lightning-card>
+             <template for:each={selectedDeliveries} for:item="D">
+                    <lightning-card  key={D.Name} onclick={selectedD}  data-id={D.Name} class="slds-m-bottom_medium">
+
+                        <!-- Custom title -->
+                        <div slot="title" class="address-title">
+                            {D.Name} - <font color='green'>{D.Status__c}</font>
+                        </div>
+                        <div slot="title" class="address-title">
+                           <!-- {D.SelecteAddress} --> {D.UniqueAccountNames} 
+                        </div>
+                        <div slot="title" class="slds-p-around_medium">
+                            <lightning-icon
+                                icon-name="utility:funding_requirement"
+                                size="x-small"
+                                class="slds-m-right_x-small">
+                            </lightning-icon>
+                            <strong>{D.ItemCount}</strong> Items
+                        </div> <!--
+                        <div slot="title" class="address-title">
+                            <lightning-icon
+                                icon-name="utility:checkin"
+                                size="x-small"
+                                class="slds-m-right_x-small">
+                            </lightning-icon>
+                            {selectedAddress} 
+                        </div> -->
+                        <div slot="title" class="address-title colorgray">
+                            {D.Consignee_Contact_Person__c} <br/>
+                             {D.maskedContact}
+                        </div>
+                    </lightning-card>            
+             </template>
+        </div>
+    </template>
+    <template if:true={isLoading}>
+        <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+    </template>
+    <!-- DISPLAYING DELIVERIES FOR SELECTED ADDRESS ENDS -->
+
+    <!-- DISPLAYING DELIVERIE SELECTED DELIVERIE STRTS -->
+    <template lwc:if={showSingleDelivery}>
+        <div class="slds-p-around_medium">
+            <lightning-card>
+                <div class="custom-box">
+                    <div class="slds-grid">
+                        <div class="slds-col slds-text-align_left text_margin_left">
+                            <span>{selectedSingleDelivery.Name}</span>
+                        </div>
+                        <div class="slds-col slds-text-align_right text_margin_right">
+                            <span>{selectedSingleDelivery.Status__c}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-grid slds-gutters">
+                    <div class="slds-col text_margin_left"> <span> Shipments <br/><b> {selectedSingleDelivery.ItemCount}</b> </span> </div>
+                    <div class="slds-col text_margin_right"> <span> Secure Bags <br/> <b>{totalSecureBags}</b> </span> </div>
+                </div>
+                <div class="simple_margin">
+                    Shipper <p class="div_style"> 
+                      <!--  {selectedSingleDelivery.SelecteAddress} --> {selectedSingleDelivery.UniqueAccountNames}
+                        </p>
+                    Delivery Address <p class="div_style"> {selectedAddress} </p>
+                </div>               
+            </lightning-card > 
+            <!--
+            <lightning-card title="Shipment Details">
+                <div class="simple_margin">
+                    Total Shipments <p class="div_style">{selectedSingleDelivery.ItemCount} </p>
+                    Shipper Address <p class="div_style"> {selectedSingleDelivery.SelecteAddress} </p>
+                </div>
+            </lightning-card>  -->
+
+            <div class="slds-grid slds-grid_align-center slds-m-top_medium">
+                <lightning-button  variant="brand" label="Verify OTP" onclick={clickverifyOtp}> </lightning-button>
+                <div class="slds-m-left_medium"> </div>
+                <lightning-button variant="brand" label="Back" onclick={back}> </lightning-button>
+            </div>
+            <lightning-card title="Secure Bags">
+                <div class="simple_margin">
+                    <template for:each={allSecureBagsToShow} for:item="sb">
+                        <div key={sb.Id}>
+                            {sb.Secure_Packaging_Identifier__c} - {sb.Shipping_Note_Number__c}
+                        </div>
+                    </template>
+                </div>
+            </lightning-card> 
+            <!--
+            <center><br/>
+            <lightning-button variant="brand" label="Verify OTP" onclick={clickverifyOtp}></lightning-button>
+            <lightning-button class="slds-float_left slds-p-around_medium" variant="brand" label="Back" onclick={back}></lightning-button>
+            </center> -->
+        </div>
+    </template>
+    <!-- DISPLAYING DELIVERIE SELECTED DELIVERIE ENDS -->
+
+    <!-- DISPLAYING DELIVERIE SELECTED DELIVERIE FOR OTP STARTS-->
+    <template lwc:if={showOtpWisnow}>
+        <lightning-card title="Contact Details">
+                <div class="simple_margin">
+                    Name <p class="div_style">{selectedSingleDelivery.Consignee_Contact_Person__c} </p>
+                    <!--Mobile <p class="div_style"> {selectedSingleDelivery.Consignee_Contact__c} </p> -->
+                    Email <p class="div_style">{selectedSingleDelivery.Consignee_Email__c} </p> <br/><br/>                   
+
+                    <div class="slds-grid slds-grid_align-center slds-m-top_medium">
+                        <lightning-button variant="brand" label="Change Contact"  onclick={editContact}></lightning-button>
+                        <div class="slds-m-left_medium"> </div>
+                        <lightning-button variant="brand" label="Back" onclick={back2}> </lightning-button>
+                    </div>
+
+                </div>                
+            </lightning-card>
+
+            <tamplate lwc:if={showmodal}>
+
+                <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <template if:true={isLoading}>
+                        <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+                    </template>
+                    <div class="slds-modal__content slds-p-around_medium slds-modal__content_headless" id="modal-content-id-1">
+                    
+                    <!--
+                    <lightning-record-edit-form  record-id={selectedSingleDelivery.Id} onsuccess={handleSuccess}
+                                object-api-name='Delivery__c' onsubmit={handleSubmit}>
+                            <lightning-input-field field-name="Consignee_Contact_Person__c" ></lightning-input-field>
+                            <lightning-input-field field-name="Consignee_Contact__c"  ></lightning-input-field>
+                            <lightning-input-field field-name="Consignee_Email__c"  ></lightning-input-field>
+
+                            <div class="slds-m-top_small">
+                            <lightning-button label="Cancel" variant="neutral" onclick={closeModal}> </lightning-button>
+                            <lightning-button class="slds-m-left_small" type="submit" variant="brand" label="SAVE"> </lightning-button>
+                        </div>
+                    </lightning-record-edit-form>
+                    -->
+
+                    <lightning-record-edit-form  record-id={singleShipId} onsuccess={handleSuccess} onerror={handleError}
+                                object-api-name='Shipment__c' onsubmit={handleSubmit}>
+                                 <!-- Standard error display -->
+                                <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Reciever_Name__c" ></lightning-input-field>
+                            <div class="slds-m-top_small">
+                            <lightning-button label="Cancel" variant="neutral" onclick={closeModal}> </lightning-button>
+                            <lightning-button class="slds-m-left_small" type="submit" variant="brand" label="Save and Send OTP"> </lightning-button>
+                            </div>
+                    </lightning-record-edit-form>
+            
+                    </div>
+                </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+            </tamplate>
+
+            <lightning-card>
+                <center>
+                    <P class="big_Font">Verification Required</P>
+                    <P class="address-title"> Please Enter OTP sent To {selectedSingleDelivery.maskedContact} </P>
+
+                       <div class="otpbox1">
+                            <div class="slds-grid  input-container">
+                                <!-- <div class="slds-col">
+                                    <span><input size="1" class="number-input pd"  value={v1} required name="v1"  disabled={boxdis}
+                                    type="text" maxlength="1"  data-index="0"  oninput={handleInput}  /></span>
+                                </div>
+                                <div class="slds-col">
+                                    <span><input size='1' class="number-input pd" required value={v2} name="v2" disabled={boxdis}
+                                    type="text" maxlength="1" data-index="1" oninput={handleInput} /></span>
+                                </div>
+                                <div class="slds-col">
+                                    <span><input size='1' class="number-input pd" required value={v3} name="v3" disabled={boxdis}
+                                    type="text" maxlength="1"  data-index="2"  oninput={handleInput}  /></span>
+                                </div>
+                                <div class="slds-col">
+                                    <span><input size='1' class="number-input pd" required value={v4} name="v4" disabled={boxdis}
+                                    type="text" maxlength="1" data-index="3" oninput={handleInput} /></span>
+                                </div> -->
+
+                                <div class="slds-col">
+                                    <span>
+                                        <input size="1"
+                                            class="number-input pd"
+                                            value={v1}
+                                            required
+                                            name="v1"
+                                            disabled={boxdis}
+                                            type="tel"
+                                            inputmode="numeric"
+                                            pattern="[0-9]*"
+                                            maxlength="1"
+                                            data-index="0"
+                                            oninput={handleInput}/>
+                                    </span>
+                                </div>
+
+                                <div class="slds-col">
+                                    <span>
+                                        <input size="1"
+                                            class="number-input pd"
+                                            value={v2}
+                                            required
+                                            name="v2"
+                                            disabled={boxdis}
+                                            type="tel"
+                                            inputmode="numeric"
+                                            pattern="[0-9]*"
+                                            maxlength="1"
+                                            data-index="1"
+                                            oninput={handleInput}/>
+                                    </span>
+                                </div>
+
+                                <div class="slds-col">
+                                    <span>
+                                        <input size="1"
+                                            class="number-input pd"
+                                            value={v3}
+                                            required
+                                            name="v3"
+                                            disabled={boxdis}
+                                            type="tel"
+                                            inputmode="numeric"
+                                            pattern="[0-9]*"
+                                            maxlength="1"
+                                            data-index="2"
+                                            oninput={handleInput}/>
+                                    </span>
+                                </div>
+
+                                <div class="slds-col">
+                                    <span>
+                                        <input size="1"
+                                            class="number-input pd"
+                                            value={v4}
+                                            required
+                                            name="v4"
+                                            disabled={boxdis}
+                                            type="tel"
+                                            inputmode="numeric"
+                                            pattern="[0-9]*"
+                                            maxlength="1"
+                                            data-index="3"
+                                            oninput={handleInput}/>
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    <br/><br/><br/>
+                    <lightning-button variant="brand" label="Verify & Proceed" disabled={verifyDisabled} onclick={verify_otp}></lightning-button>
+                    <br/><br/>
+                    <template lwc:if={allowSkipOtp}>
+                        <br/><br/>
+                        <lightning-button 
+                            variant="brand" 
+                            label="Continue Without OTP" 
+                            onclick={skipOtpAndProceed}>
+                        </lightning-button>
+                    </template>
+
+                    <template lwc:if={showResend}>
+                        <lightning-button variant="brand" label="Resend OTP" disabled={verifyDisabled} onclick={resendotp}></lightning-button>
+                    </template>
+                </center>
+            </lightning-card>
+    </template>
+    <!-- DISPLAYING DELIVERIE SELECTED DELIVERIE FOR OTP ENDS-->
+    <!-- SHIPMENTS SELECTION FOR DELIVERY STARTS -->
+    <template lwc:if={showShipments}>
+        <lightning-card title="Select Shipments for Delivery">
+            <font color='blue'>Unselected shipments will be marked as undelivered with a reason.</font>
+
+            <div class="slds-p-around_medium">
+                <!-- Select All -->
+                <lightning-input  type="checkbox" label="Select All Shipments" onchange={handleSelectAll} checked={allSelect}>
+                </lightning-input>
+
+                <br/>
+
+                <table>
+                    <template for:each={delShipments} for:item="ship">
+                        <tr key={ship.Id}>
+                            <td> <lightning-input type="checkbox" label={ship.Shipping_Note_Number__c}
+                                        data-id={ship.Id} checked={ship.selected} onchange={handleRowSelect}>
+                                    </lightning-input>
+                                  <!---  <br/> {ship.totalSb} Secure Bags -->
+                                    <br/>
+                                    <template lwc:if={ship.showReason}>
+                                        <lightning-combobox
+                                        name="reason" data-id={ship.Id}
+                                        label="Reason for Not Delivering"
+                                        placeholder="Select reason..."
+                                        options={reasonOptions}
+                                        value={ship.reason}
+                                        onchange={handleChange}
+                                        required>
+                                        </lightning-combobox>
+                                    </template>                                    
+                            </td>
+                        </tr>
+                    </template>
+                </table>
+
+                <br/><br/><br/>
+                    <lightning-button variant="brand" label="Proceed"  onclick={proceeds1}></lightning-button>
+            </div>
+        </lightning-card>
+    </template>
+    <!-- SHIPMENTS SELECTION FOR DELIVERY ENDS -->
+
+    <template lwc:if={showsecureBagsWindow}>
+        <lightning-card title="Deliver Secure Bags">
+            <template if:true={isLoading}>
+            <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+         </template>
+
+            <div class="slds-p-around_medium">
+                <font color='blue'>Scan and upload all secure bags for the selected shipments. </font> <br/><br/><br/>
+                <lightning-button variant="brand" label="Scan Secure Bag"  onclick={scanBags}></lightning-button><br/><br/>
+                <template for:each={sbList} for:item="sb">
+                    <div key={sb.Id}
+                        class="slds-box slds-m-bottom_small slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+
+                        <!-- LEFT: Checkbox -->
+                        <input
+                            type="checkbox" key={sb.Id}
+                            class="green-checkbox"
+                            checked = {sb.isChecked} disabled/>
+
+                        <!-- MIDDLE: Bag Name + SN -->
+                        <div class="slds-m-left_small slds-grow">
+                            <div class="slds-text-title_bold">{sb.Secure_Packaging_Identifier__c}</div>
+                            <div class="slds-text-body_small slds-text-color_weak">
+                                SN: {sb.Shipping_Note_Number__c}
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: Upload Button -->
+                        <!-- SECURE BAG FILE UPLOAD-->
+                        <lightning-button label="Upload Secure Bag" variant="brand" disabled={sb.isisFileUploaded} 
+                            data-id={sb.Id} onclick={handleSBUploadClick}> 
+                        </lightning-button>
+
+                            
+                    </div>
+                </template>
+            </div>
+            <br/><br/><br/>
+                <center>    <lightning-button variant="brand" label="Proceed"  onclick={proceeds2}></lightning-button> </center>
+        </lightning-card>
+    </template>
+<!-- CONFIRMATION WINDOW STARTS -->
+    <template lwc:if={confirmWindow}>
+        <template if:true={isLoading}>
+            <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+        </template>
+       <lightning-card title="Confirmation">        
+            <div class="slds-p-around_medium">
+                <lightning-input  type="text" label="Consinee Name" value={selectedSingleDelivery.Consignee_Contact_Person__c}
+                    disabled=true>
+                </lightning-input> <br/>
+                <lightning-input  type="text" label="Consignee Designation" value={designation} required onchange={changedesignation}>
+                </lightning-input>
+                <!--
+                <div slot="title">
+                    <p>Signature Capturing</p>
+                </div><br/> -->
+                
+                    <c-signaturepad sb-list={sbList} ondesigresult={signatureResult}> </c-signaturepad><br/>
+                <!-- RECEIVER FILE UPLOAAD -->
+                <lightning-button label="Upload Receiver photo ID" variant="brand" 
+                        disabled={phtotIdUploaded}  onclick={uploadIDPhoto}> 
+                        </lightning-button>                    
+
+                <lightning-card title="Delivery Records">
+                    <template if:true={isLoading}>
+                        <lightning-spinner variant="brand" alternative-text="Loading"></lightning-spinner>
+                    </template>
+                    <template for:each={sbList} for:item="sb">
+                        <div key={sb.Id}
+                            class="slds-box slds-m-bottom_small slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                            <!-- LEFT: Checkbox -->
+                            <input
+                                type="checkbox" key={sb.Id}
+                                class="green-checkbox"
+                                checked = {sb.isChecked} disabled/>
+
+                            <!-- MIDDLE: Bag Name + SN -->
+                            <div class="slds-m-left_small slds-grow">
+                                <div class="slds-text-title_bold">{sb.Shipping_Note_Number__c}</div>
+                            </div>
+                        <!--  POD FILE UPLOAD   -->
+                            <lightning-button label="Upload POD" variant="brand" 
+                                disabled={sb.isisFileUploadedsb} data-sbid={sb.Id} onclick={uploadDeliverd}> 
+                            </lightning-button>
+
+                        </div>
+                    </template>
+                    <br/>
+                    <center>    <lightning-button variant="brand" label="COMPLETE" disabled={disableComplete}  onclick={completeDelivery}></lightning-button> </center>
+                </lightning-card>
+            </div>
+       </lightning-card> 
+    </template>
+<!-- CONFIRMATION WINDOW ENDS -->    
+</template>

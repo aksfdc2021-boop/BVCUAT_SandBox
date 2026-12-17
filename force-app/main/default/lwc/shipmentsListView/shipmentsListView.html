@@ -1,0 +1,172 @@
+<template>      
+   
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                <!--
+                <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="col">
+                        Name
+                    </th>
+                    <th class="" scope="col">
+                        Shipping Note Number
+                    </th>                                        
+                    <th class="" scope="col">
+                        Consignee Name
+                    </th>
+                    <th class="" scope="col">
+                        Destination Address
+                    </th>                    
+                </tr>
+            </thead>
+            -->
+            <tbody>
+                <template if:true={showShip}>
+        <tr>
+						<td colspan="2">
+						
+						<!-- button added by Rafi Khan to send Email of selected dockets only -->
+						<div>
+								<lightning-button class="slds-float_right" variant="brand" label="Send Email" onclick={sendEmail}></lightning-button>
+
+						</div>
+						<!-- upto here -->						
+								
+        <div class="slds-p-around_medium lgc-bg">      
+							
+               <lightning-input type="text" label="Search Shipment" placeholder="Search by Consigne Name or PAN" value={searchtext} onchange={textChange}></lightning-input>              
+        </div> 
+												</td>
+												</tr>
+										
+										<!-- spinner added by Rafi Khan -->
+										<template if:true={isLoad}>
+                        <lightning-spinner variant="brand" alternative-text="Loading" ></lightning-spinner>
+                    </template>
+										<!-- upto here -->
+										
+                    <template for:each={shipList} for:item="sh">
+                        <tr class="slds-hint-parent" key={sh.Id}>
+														
+														<!-- checkBox added by Rafi Khan to send Email to select dockets -->
+														<td data-label="Select">
+                        				<lightning-input type="checkbox" data-id={sh.Id} checked={sh.selected} onchange={handleCheckboxChange}></lightning-input>
+                    				</td>
+														<!-- upto here -->
+														
+                            <td data-label="Spec File">
+                                <div data-id ={sh.Id} class="slds-box slds-theme_shade" onclick={handleSelect}>
+                                <div class="slds-cell-wrap">{sh.Name}</div>
+                                </div>
+                                Shipping Note Number : {sh.Shipping_Note_Number__c} <br/>
+                                Consignee Name : <template if:true={sh.Consignee_Name_TMS__c}>{sh.Consignee_Name_TMS__r.Name}</template> <br/>
+                                Destination Address :<template if:true={sh.Destination_Address_Name__c}> {sh.Destination_Address_Name__r.Name}</template> <br/>
+                                Number of Secure Bags :<template if:true={sh.Number_of_Secure_Bags__c}> {sh.Number_of_Secure_Bags__c}</template>
+                                
+                            </td>
+                            <!--
+                            <td data-label="Spec File">                                
+                                <div class="slds-cell-wrap">{sh.Shipping_Note_Number__c}</div>
+                            </td>                               
+                            <td data-label="Spec File">                                
+                                <div class="slds-cell-wrap">{sh.Consignee_Name_TMS__r.Name}</div>
+                            </td>   
+                            <td data-label="Spec File">                                
+                                <div class="slds-cell-wrap">{sh.Destination_Address_Name__r.Name}</div>
+                            </td>   
+                            -->                     
+                        </tr>
+                    </template>
+                </template>
+            </tbody>
+            </table>
+
+  
+<!--
+ <template if:true={showSb}>
+            <c-secure-bag-photo 
+                          pickupid={recordId} ship_id ={SingleSh.Id} snn={SingleSh.Shipping_Note_Number__c}
+                          con_acc={SingleSh.Consignee_Name_TMS__c}
+                          dest_add={SingleSh.Destination_Address_Name__c} 
+                          bvc_ser ={SingleSh.Customer_Product_Category__c} 
+                          prd_des={SingleSh.Product_Description__c}
+                          onsenddata1={handleDataFromLWC}    
+                          >
+            </c-secure-bag-photo> 
+
+    <c-tms-add-secure-bag-on-shipment record-id={selectedShiIdToEdit}>
+    </c-tms-add-secure-bag-on-shipment>
+    
+    <lightning-button variant="brand" label="Close" onclick={closeWindow}></lightning-button>
+    -->
+   <!-- 
+
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true" aria-describedby="modal-content-id-2" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close"
+                            alternative-text="close"
+                            variant="inverse"
+                            size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Edit Shipment</h2>
+                </header>
+                
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                <c-tms-add-secure-bag-on-shipment record-id={selectedShiIdToEdit}>
+                </c-tms-add-secure-bag-on-shipment>  
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancel">Cancel</button>
+                </footer>                
+            </div>
+
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+-->
+<!--
+<template if:true={ShipmentTemp}>
+
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close"
+                            alternative-text="close"
+                            variant="inverse"
+                            size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Edit Shipment</h2>
+                </header>
+                
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+
+    <div class="slds-p-around_x-small">
+    <lightning-button variant="brand" label="Add Secure Bag" onclick={addSB}></lightning-button>
+    </div>
+                    <lightning-record-form
+                    record-id={selectedShiIdToEdit}
+                    object-api-name="Shipment__c"
+                    layout-type="Full"
+                    mode="edit"
+                    onsubmit={handleSubmit}
+                    >
+                    </lightning-record-form>
+
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancel">Cancel</button>
+                </footer>                
+            </div>
+
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+
+</template>
+-->
+</template>

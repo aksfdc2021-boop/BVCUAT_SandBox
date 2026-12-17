@@ -1,0 +1,99 @@
+<template>
+    <div class="sales-path slds-m-left_xx-large slds-m-top_large">
+        <template for:each={stages} for:item="stage">
+            <div key={stage.id} class="stage-box" data-id={stage.label} style={stage.style} onclick={openPurchaging}>
+                {stage.label}
+            </div>
+        </template>
+    </div>
+
+
+    <div class="slds-grid slds-gutters_large slds-m-top_large slds-m-left_xx-large slds-m-right_xx-large">
+        <div class="slds-col ">
+            <span>
+                <div class="slds-box slds-border_none" onclick={openPurchaging}>
+                    <template lwc:if={showPurchage}>
+
+                                <lightning-accordion allow-multiple-sections-open
+                                                    onsectiontoggle={handleSectionToggle}  >
+                                    <lightning-accordion-section name="PO" label="Purchage Order">
+
+                                    </lightning-accordion-section>
+
+                                    <lightning-accordion-section name="PQ" label="Purchage Quotes">
+
+                                    </lightning-accordion-section>
+
+                                    <lightning-accordion-section name="V" label="Vendors">
+
+                                    </lightning-accordion-section>
+                                </lightning-accordion>
+
+                    </template>
+                </div>
+                         
+            </span>
+        </div>
+        <div class="slds-col slds-border_none">
+            <span>
+                <div class="slds-box slds-border_none">                                   
+                    <template lwc:if={showInventory}>
+
+                                <lightning-accordion allow-multiple-sections-open
+                                                    onsectiontoggle={handleSectionToggle}>
+                                    <lightning-accordion-section name="P" label="Products">
+
+                                    </lightning-accordion-section>
+
+                                    <lightning-accordion-section name="RS" label="ReOrder Stock">
+
+                                    </lightning-accordion-section>
+
+                                    <lightning-accordion-section name="CS" label="Current Stock">
+
+                                    </lightning-accordion-section>
+                                    <lightning-accordion-section name="ST" label="Stock Transfers">
+
+                                    </lightning-accordion-section>
+
+                                    <lightning-accordion-section name="SA" label="Stock Adjustments">
+
+                                    </lightning-accordion-section>
+
+                                    <lightning-accordion-section name="SC" label="Stock Counts">
+
+                                    </lightning-accordion-section>        
+                                </lightning-accordion>
+
+                            
+                    </template>
+                </div>
+                                
+            </span>
+        </div>
+        <div class="slds-col ">
+            <span>
+                <div class="slds-box slds-border_none">
+                
+                    <template lwc:if={showSalesOrder}>
+
+                        <lightning-accordion allow-multiple-sections-open
+                                            onsectiontoggle={handleSectionToggle}>
+                            <lightning-accordion-section name="SO" label="Sales Order">
+
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="SQ" label="Sales Quote">
+
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="Customers" label="Customers">
+
+                            </lightning-accordion-section>
+                        </lightning-accordion>
+                    </template>
+                </div>
+            </span>
+        </div>
+    </div>
+</template>

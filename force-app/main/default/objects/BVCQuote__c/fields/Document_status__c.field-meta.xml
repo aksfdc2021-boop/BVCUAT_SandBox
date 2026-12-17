@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Document_status__c</fullName>
+    <label>Document Sign status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>inprogress</fullName>
+                <default>false</default>
+                <label>inprogress</label>
+            </value>
+            <value>
+                <fullName>recalled</fullName>
+                <default>false</default>
+                <label>recalled</label>
+            </value>
+            <value>
+                <fullName>expired</fullName>
+                <default>false</default>
+                <label>expired</label>
+            </value>
+            <value>
+                <fullName>completed</fullName>
+                <default>false</default>
+                <label>completed</label>
+            </value>
+            <value>
+                <fullName>draft</fullName>
+                <default>false</default>
+                <label>draft</label>
+            </value>
+            <value>
+                <fullName>declined</fullName>
+                <default>false</default>
+                <label>declined</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

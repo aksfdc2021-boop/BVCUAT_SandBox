@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="Shipment Approval">
+        <div class="slds-m-around_medium">
+            <lightning-button variant="brand" label="Approve" onclick={handleApprove} disabled={isButtonDisabled}></lightning-button>
+            <lightning-button variant="destructive" label="Reject" onclick={handleReject} disabled={isButtonDisabled}></lightning-button>
+        </div>
+        <div class="slds-m-around_medium">
+            <template if:true={shipments}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={shipments}
+                    columns={columns}
+                    draft-values={draftValues}
+                    onrowselection={handleRowSelection}
+                    onsave={handleSave}
+                    max-row-selection="10">
+                </lightning-datatable>
+            </template>
+            <template if:true={error}>
+                <div class="slds-text-color_error" role="alert">
+                    {error}
+                </div>
+            </template>
+        </div>
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+    </lightning-card>
+</template>

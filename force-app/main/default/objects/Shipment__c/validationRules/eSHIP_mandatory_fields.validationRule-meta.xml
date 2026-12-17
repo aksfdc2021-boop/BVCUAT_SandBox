@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>eSHIP_mandatory_fields</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+$RecordType.DeveloperName = &quot;eSHIP&quot;,
+Verified_for_Billing__c = TRUE,
+PRIORVALUE(Verified_for_Billing__c) = FALSE,
+OR(
+ISBLANK(Product_Code__c),
+Product_Code__c &lt;&gt; &quot;eSHIP&quot;
+),
+ISBLANK(Bill_To_Account__c)
+)</errorConditionFormula>
+    <errorMessage>Billing verification cannot be enabled when &apos;Bill To Account&apos; is blank and &apos;Product Code&apos; is either empty or not &apos;eSHIP&apos;.</errorMessage>
+</ValidationRule>

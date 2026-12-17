@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type_of_Packaging__c</fullName>
+    <label>Type of Packaging</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Secure Bag</fullName>
+                <default>true</default>
+                <label>Secure Bag</label>
+            </value>
+            <value>
+                <fullName>Secure Seal</fullName>
+                <default>false</default>
+                <label>Secure Seal</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

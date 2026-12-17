@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_BVCService_Hyperlocal</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Customer_Product_Category__c, &quot;Hyper local&quot;),   
+    NOT(  Customer__r.Hyperlocal_Customer__c  )
+)</errorConditionFormula>
+    <errorMessage>BVC Service Hyperlocal can only be filled if the related Customer is marked as Hyperlocal Customer</errorMessage>
+</ValidationRule>

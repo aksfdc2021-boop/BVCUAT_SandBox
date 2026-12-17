@@ -1,0 +1,301 @@
+<template>
+    <template lwc:if={showDashboard}>
+    <lightning-card title="Vehicle DashBoard">
+        <div class="slds-grid slds-grid_vertical">
+            <div class="slds-col slds-m-left_medium slds-m-right_xx-large">
+              <span>
+                <div class="searchButton">
+                <c-custom-lookup-sb obj-name='Transport__c' 
+                            object-search='Search Vehicle' onselect={changeValues} showrequired="true"
+                            filter-field='Name'> </c-custom-lookup-sb>
+                </div>
+              </span>
+            </div>
+            <div class="slds-col slds-m-around_small">
+              <span>
+                <lightning-button variant="brand" label="Private New Vehicle Entry"  onclick={addNew} class="slds-m-left_x-small">
+                </lightning-button>
+              </span>
+            </div>
+            <div class="slds-col slds-m-around_small">
+              <span>
+                <lightning-button variant="brand" label="Started Vehicles"  onclick={startedVehicles} class="slds-m-left_x-small">
+                </lightning-button>
+              </span>
+            </div>
+            <div class="slds-col slds-m-around_small">
+                <span>
+                    <lightning-button variant="brand" label="All Vehicles"  onclick={allVehicles} class="slds-m-left_x-small">
+                    </lightning-button>
+                </span>
+            </div>
+            <div class="slds-col slds-m-around_small">
+                <span>
+                    <lightning-button variant="brand" label="Partner Vehicle Attendance"  onclick={openPartnerVehicle} class="slds-m-left_x-small">
+                    </lightning-button>
+                </span>
+            </div>            
+          </div>
+<template lwc:if={addNewVehicle}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-02" class="slds-modal slds-fade-in-open slds-modal_small">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close" onclick={afterClick}>
+                <span class="slds-assistive-text">Cancel and close</span>
+                </button>
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-02" class="slds-modal__title slds-hyphenate" tabindex="-1">{modalTitle}</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                    <template lwc:if={detailsScreen}>
+                        <lightning-record-edit-form record-id=""  object-api-name="Transport__c" record-type-id={recordTypeId} onsuccess={handleSuccess} >
+                            <lightning-messages> </lightning-messages>
+                            <lightning-input-field field-name="Name" required> </lightning-input-field>
+                            <lightning-input-field field-name="Vehicle_Number__c" required> </lightning-input-field>
+                            <lightning-input-field field-name="Current_BVC_Hub__c" required> </lightning-input-field>
+                            <lightning-input-field field-name="Vehicle__c" required onchange={changeVehicleType}> </lightning-input-field>
+
+                            <template lwc:if={showRemarks}>
+                                <lightning-input-field field-name="Remarks__c" required> </lightning-input-field>
+                            </template>
+                            <lightning-input-field field-name="Vendor_Name__c"> </lightning-input-field>
+                            <lightning-input-field field-name="Outside_Vehicle__c" value={checkboxValue}> </lightning-input-field>
+                            <!--lightning-input-field field-name="Driver__c"> </lightning-input-field-->
+                            
+                            <lightning-input-field field-name="Model__c"> </lightning-input-field>
+                            <lightning-input-field field-name="Outside_Driver__c"> </lightning-input-field>
+                            <lightning-input-field field-name="Vendor_Driver_EMP_Code1__c"> </lightning-input-field>
+                            <lightning-input-field field-name="Outside_Gunmen__c"> </lightning-input-field>
+                            <lightning-input-field field-name="Vendor_Gunmen_EMP_Code1__c"> </lightning-input-field>
+                            <lightning-input-field field-name="Schedule_Time__c"> </lightning-input-field>
+                            <lightning-input-field field-name="Vendor_Driver1__c"> </lightning-input-field>
+                            <lightning-input-field field-name="Vendor_Driver_EMP_Code2__c"> </lightning-input-field>
+                            <lightning-input-field field-name="Vendor_Gunmen1__c"> </lightning-input-field>
+                            <lightning-input-field field-name="Vendor_Gunmen_EMP_Code2__c"> </lightning-input-field>
+
+                            <lightning-button
+                                class="slds-m-top_small"
+                                variant="brand" type="submit"
+                                name="save" label="save" 
+                            >
+                            </lightning-button>
+                        </lightning-record-edit-form>
+                    </template>
+                    <template lwc:if={fileScreen}>
+                        <lightning-card title="Upload Files" icon-name="custom:custom19">
+
+                            <div class="slds-m-around_medium">
+                                <div class="slds-grid slds-grid_vertical">
+                                    <div class="slds-col">
+                                        <span>
+                                            <lightning-file-upload  label="Upload Vehicle RC" name="VehicleRC" 
+                                                record-id={newVehicleId} onuploadfinished={handleUploadFinished}  multiple>
+                                            </lightning-file-upload>
+                                            <template lwc:if={VehicleRC}> <p class="gunmen"> Vehicle RC Uploaded Successfully </p></template>
+                                        </span>
+                                    </div>
+                                    <div class="slds-col">
+                                        <span>
+                                            <lightning-file-upload  label="Upload Driver License" name="DriverLicense" 
+                                                record-id={newVehicleId} onuploadfinished={handleUploadFinished}  multiple>
+                                            </lightning-file-upload>
+                                            <template lwc:if={DriverLicense}> <p class="gunmen"> Driver License Uploaded Successfully </p></template>
+                                        </span>
+                                    </div>
+                                    <div class="slds-col">
+                                        <span>
+                                            <lightning-file-upload  label="Upload Gunman ID" name="GunmanID" 
+                                                record-id={newVehicleId} onuploadfinished={handleUploadFinished}  multiple>
+                                            </lightning-file-upload> 
+                                            <template lwc:if={GunmanID}> <p class="gunmen"> Gunman ID Uploaded Successfully </p> </template>                                           
+                                        </span>
+                                    </div>
+                                    <div class="slds-col">
+                                        <span>
+                                            <lightning-file-upload  label="Others" name="Other" 
+                                                record-id={newVehicleId} onuploadfinished={handleUploadFinished}  multiple>
+                                            </lightning-file-upload>                                        
+                                        </span>
+                                    </div>                                    
+                                </div>
+                                
+                                    
+
+                            </div>
+                        </lightning-card>
+                    </template>
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={afterClick}>Cancel</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>
+    <template lwc:if={vechiclesData}>
+        <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+            <thead>
+                <tr class="slds-line-height_reset">
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Name">Vechicle Name</div>
+                </th>
+                <!--
+                <th class="" scope="col">
+                    <div class="slds-truncate" >Vendor</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" >Driver</div>
+                </th>                
+                <th class="" scope="col">
+                    <div class="slds-truncate" >Reporting Time</div>
+                </th> -->  
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={vechiclesData} for:item="vehicle" for:index="index">
+                    <tr key={vehicle.Id}>
+                        <td> <B> Name:{vehicle.Name} <br/> 
+                             Vehicle Number :{vehicle.Vehicle_Number__c}<br/>                                              
+                               Scheduled Time : {vehicle.formattedScheduleTime} 
+                               <br/> Reporting Time : {vehicle.formattedReportingTime} 
+                       
+
+                        <br/>  
+                        <template lwc:if={vehicle.Reporting_Time__c}>
+                            <div class="container">
+                                <span>Vehicle Reported :</span> <div class="greencircle"></div>
+                            </div>
+                        </template>
+                        <template lwc:else>
+                            <div class="container">
+                                <span>Vehicle Reported :</span> <div class="redcircle"></div>
+                            </div>
+                        </template>                        
+                         Vehicle Status : {vehicle.Vehicle_Status__c} 
+                        <br/> 
+                        <template lwc:if={vehicle.Driver__c}> <p class="driver"> Driver : {vehicle.Driver__r.Name}</p> </template>
+                        <template lwc:if={vehicle.FleetX_People__c}><p class="gunmen"> GunMen : {vehicle.FleetX_People__r.Name} </p> </template>
+                        <template lwc:if={vehicle.Outside_Driver__c}><p class="driver"> Outside Driver : {vehicle.Outside_Driver__c} </p> </template>
+                        <template lwc:if={vehicle.Outside_Gunmen__c}><p class="gunmen"> Outside GunMen : {vehicle.Outside_Gunmen__c}</p> </template>                        
+                        <template lwc:if={vehicle.showEnd}>
+                            <lightning-button data-id={vehicle.Id} variant="brand" label="End Vehicle"  onclick={openPartnerVehicle} class="slds-m-left_x-small">
+                            </lightning-button>
+                        </template></B>
+                        </td>
+                        <!--
+                        <td> {vehicle.Vendor_Name__c} </td>
+                        <template lwc:if={vehicle.Driver__c}>  <td> {vehicle.Driver__r.Name} </td> </template>
+                        <template lwc:else> <td> </td> </template>
+                        <td> 
+
+                            <lightning-input type="datetime" name="" label="" disabled value={vehicle.Reporting_Time__c} ></lightning-input>
+                        </td>
+                    -->
+                    </tr>                
+                </template>
+            </tbody>
+        </table> 
+    </template>
+    </lightning-card>
+
+    <!-- MODAL WIDHOW TO EDIT VEHICLE -->
+    <template lwc:if={showModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_small">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close" onclick={closeVehicle}>
+                <span class="slds-assistive-text">Cancel and close</span>
+                </button>
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">Edit Vehicle</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <lightning-record-edit-form record-id={vehicleNumber}  object-api-name="Transport__c" >
+                        <lightning-input-field field-name="Vehicle_Number__c"  disabled ></lightning-input-field>
+
+                        <lightning-input-field field-name="FleetX_People__c" onchange={changeVehicleValue} ></lightning-input-field>
+
+                        <lightning-input-field field-name="Current_BVC_Hub__c" onchange={changeVehicleValue} ></lightning-input-field>
+                        <lightning-input-field field-name="Driver__c" onchange={changeVehicleValue}  ></lightning-input-field>
+                        
+                        <lightning-input-field field-name="Outside_Driver__c" onchange={changeVehicleValue} ></lightning-input-field>
+                        <lightning-input-field field-name="Vendor_Driver_EMP_Code1__c" onchange={changeVehicleValue}> </lightning-input-field>
+                        <lightning-input-field field-name="Outside_Gunmen__c" onchange={changeVehicleValue} ></lightning-input-field>
+                        <lightning-input-field field-name="Vendor_Gunmen_EMP_Code1__c"> </lightning-input-field>
+
+                            <div class="slds-grid slds-gutters">
+                                <!-- Read-only Date Field -->
+                                <div class="slds-col">
+                                    <lightning-input type="date" label="Schedule Date" value={todayDate} read-only disabled>
+                                    </lightning-input>
+                                </div>
+
+                                <!-- Editable Time Field -->
+                                <div class="slds-col">
+                                    <lightning-input type="time" label="Time"  value={ShedtimeValue} onchange={handleShedTimeChange} required>
+                                    </lightning-input>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters">
+                                <!-- Read-only Date Field -->
+                                <div class="slds-col">
+                                    <lightning-input type="date" label="Reporting Date" value={todayDate} read-only disabled>
+                                    </lightning-input>
+                                </div>
+
+                                <!-- Editable Time Field -->
+                                <div class="slds-col">
+                                    <lightning-input type="time" label="Time"  value={ReptimeValue} onchange={handleRepTimeChange} required>
+                                    </lightning-input>
+                                </div>
+                            </div>                            
+                        <!--
+                        <lightning-input-field field-name="Schedule_Time__c" onchange={changeVehicleValue}  ></lightning-input-field>
+
+                        <lightning-input-field field-name="Reporting_Time__c" onchange={changeVehicleValue} required ></lightning-input-field>
+                        -->
+                        <lightning-input-field field-name="Vendor_Driver1__c" onchange={changeVehicleValue}> </lightning-input-field>
+                            <lightning-input-field field-name="Vendor_Driver_EMP_Code2__c" onchange={changeVehicleValue}> </lightning-input-field>
+                            <lightning-input-field field-name="Vendor_Gunmen1__c" onchange={changeVehicleValue}> </lightning-input-field>
+                            <lightning-input-field field-name="Vendor_Gunmen_EMP_Code2__c" onchange={changeVehicleValue}> </lightning-input-field>
+                        
+                         <!--
+                        <lightning-input-field field-name="Vehicle_Number__c"  disabled ></lightning-input-field>
+
+                        <lightning-input-field field-name="FleetX_People__c"  name ="Gunmen" value={Gunmen} onchange={changeValue}
+                                                                variant="label-stacked" required ></lightning-input-field>
+
+                        <lightning-input-field field-name="Driver__c"  name ="Driver" value={driver} onchange={changeValue}
+                                                                variant="label-stacked" required ></lightning-input-field>
+
+                       
+                        <lightning-input type="time" name="reportingTime" label="Reporting Time"
+                         min="10:30:00.000Z" max="22:00:00.000Z"  value={reportingTime} onchange={changeValue}></lightning-input>
+
+                        <lightning-input type="time" name="ScheduledTime" label="Scheduled Time"
+                         min="10:30:00.000Z" max="22:00:00.000Z"  value={ScheduledTime} onchange={changeValue}></lightning-input>
+
+                         -->
+                       <!-- <lightning-button  class="slds-m-top_small" type="submit" label="Save" ></lightning-button> -->
+                    </lightning-record-edit-form>
+                </div>
+                <div class="slds-modal__footer">
+                    <button  class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={closeVehicle}>Cancel</button>
+                   <button class="slds-button slds-button_brand" onclick={saveVehicle}>Save</button>
+                    
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    </template>
+    <template lwc:else>
+        <c-tms-vehicle-details 
+        vehicle-id-selected={vehicleIdSelected}
+        veh-selected-id = {vehSelectedId} 
+        entry-type="End KM" 
+        start-screen={startScreen}
+        ></c-tms-vehicle-details>
+        <br/>
+          <lightning-button variant="brand" label="Dash Board"  onclick={movetoDashboard} class="slds-m-left_x-small">
+         </lightning-button>
+    </template>
+</template>

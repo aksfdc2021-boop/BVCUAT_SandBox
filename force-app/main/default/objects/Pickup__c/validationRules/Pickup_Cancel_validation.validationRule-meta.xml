@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pickup_Cancel_validation</fullName>
+    <active>true</active>
+    <description>Cancel reason was mandatory for while cancel a Pickup</description>
+    <errorConditionFormula>AND(TEXT(Pickup_Status__c)=&apos;Cancelled&apos;,
+TEXT(Pickup_Cancelled_Reason__c)=null)</errorConditionFormula>
+    <errorMessage>Fill Pickup Cancelled Reason before Cancel Pickup</errorMessage>
+</ValidationRule>

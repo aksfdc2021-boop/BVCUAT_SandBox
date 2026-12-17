@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PreventCreationOfBillingPeople</fullName>
+    <active>true</active>
+    <description>Restricts Escorters from creating new contacts for &apos;Billing&apos; Customer.</description>
+    <errorConditionFormula>AND(
+    $Profile.Name = &apos;Operations Field Executive&apos;,
+     AddressBook__r.RecordType.Name = &apos;Billing&apos;,
+    ISNEW()
+)</errorConditionFormula>
+    <errorDisplayField>AccountId</errorDisplayField>
+    <errorMessage>OFE are not allowed to create new contacts for Billing Customer.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,6 @@
+<apex:page standardController="Shipment__c"  lightningStylesheets="true" docType="html-5.0" readOnly="false" sidebar="false" showHeader="false">
+    <apex:form id="theForm">
+        <apex:pageMessages ></apex:pageMessages>
+        <font color="Blue" size="4"><Center>New Shipment</Center></font> 
+    </apex:form>
+</apex:page>

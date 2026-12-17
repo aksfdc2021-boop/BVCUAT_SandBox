@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tax_Credit_Note</fullName>
+    <active>true</active>
+    <label>Tax Credit Note</label>
+    <picklistValues>
+        <picklist>Approval_Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Approval_reason__c</picklist>
+        <values>
+            <fullName>ACR Billing %28ACR Rate%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ACR Billing %28Standrad Rate%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ACR Invoice Cancellation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Balance Reduction in ACR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Billing Address Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Discount</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicate Billing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice Date Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-ACR Invoice Cancellation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Offline Charges Credit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rate Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shipment Data Entry Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>System Error</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Cost_Center__c</picklist>
+        <values>
+            <fullName>Billing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Operations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Credit_Note_Cancellation_Status__c</picklist>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manually Accounted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valid</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Credit_Note_Payment_Status__c</picklist>
+        <values>
+            <fullName>Full</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partial</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Credit_Note_Source_Action__c</picklist>
+        <values>
+            <fullName>Cancel %26 Rebill</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice Line Credit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Negative Lines Conversion</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Credit_Note_Type__c</picklist>
+        <values>
+            <fullName>Bill of Supply Credit Note</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commercial Credit Note</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Credit Note</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Oracle_Integration_Status__c</picklist>
+        <values>
+            <fullName>Failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sucessful</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>RDS_Status__c</picklist>
+        <values>
+            <fullName>Failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Success</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_Credit_Note__c</picklist>
+        <values>
+            <fullName>ACR Balance Transfer %28N%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ACR Billing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ACR Shipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Billing Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancellation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Changes in Billing address</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Child of Parent Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collect Shipment billing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data Entry Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Discount</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicate Billing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Excess Amount charged</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exhibition Billing %28N%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GST Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice correction %28N%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice required in current date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Loss of Shipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Offline credit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outstanding Adjustment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prepaid Billing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rate Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shipment Retrun</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subrogration Wiver %28N%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>System Error</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Send_Status__c</picklist>
+        <values>
+            <fullName>Ready to Send</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Resend</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>sent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Draft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Posted</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

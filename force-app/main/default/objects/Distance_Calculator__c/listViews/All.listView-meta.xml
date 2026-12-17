@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Destination_Pincode__c</columns>
+    <columns>Distance_in_km__c</columns>
+    <columns>LAST_ACTIVITY</columns>
+    <columns>Distance_Range__c</columns>
+    <columns>Origin_Pincode__c</columns>
+    <columns>Same_City_Hub_Delivery_Route_Start_Time__c</columns>
+    <columns>Scheduled_Delivery_Route_Start_Time__c</columns>
+    <columns>State__c</columns>
+    <columns>Time_from_Pickup_to_Hub__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Destination_Pincode__c</field>
+        <operation>contains</operation>
+        <value>560042</value>
+    </filters>
+    <label>All</label>
+</ListView>

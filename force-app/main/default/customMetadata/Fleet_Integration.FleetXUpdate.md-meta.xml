@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>FleetXUpdate</label>
+    <protected>false</protected>
+    <values>
+        <field>endpoint_url__c</field>
+        <value xsi:type="xsd:string">https://api.fleetx.io/api/v1/dispatch/</value>
+    </values>
+    <values>
+        <field>extension__c</field>
+        <value xsi:type="xsd:string">listing?size=10&amp;from=1682793000000&amp;to=1682965800000&amp;sort=startDate,desc&amp;rfidMismatch=false&amp;includePastRunning=true&amp;byCreatedDate=false</value>
+    </values>
+    <values>
+        <field>method__c</field>
+        <value xsi:type="xsd:string">GET</value>
+    </values>
+    <values>
+        <field>password__c</field>
+        <value xsi:type="xsd:string">556a1eb4-1214-4c4c-94b6-f129bde72395</value>
+    </values>
+    <values>
+        <field>username__c</field>
+        <value xsi:type="xsd:string">Bearer</value>
+    </values>
+</CustomMetadata>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Change_Gross_Weight_on_BVC_Gross_Weight_Manual</name>
+        <label>Change Gross Weight on BVC Gross Weight Manual</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_BVC_Gross_Weight_is_changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.BVC_Gross_Weight_Manual__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Gross_Weight_UOM_TMS__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Gram</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Gross_Weight</targetReference>
+            </connector>
+            <label>Check BVC Gross Weight is changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Gross_Weight_Greater_than_Net_Weight</name>
+        <label>Check Gross Weight Greater than Net Weight</label>
+        <locationX>336</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Weight_Validation</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>BVCGrossWeightInGms</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Exception_Weighting_Unchecked</targetReference>
+            </connector>
+            <label>Weight Validation</label>
+        </rules>
+    </decisions>
+    <description>added one more decision element with Gross Weight UOM = gram only to update gross weight on shipment</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>BVCGrossWeightInGms</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+    {!BVCGrossWeight} &gt;= {!$Record.Net_weight_in_Gram__c}, 
+    {!BVCGrossWeightManual} &gt;= {!$Record.Net_weight_in_Gram__c}
+)</expression>
+    </formulas>
+    <interviewLabel>Shipment Exception Weighing False On GW &gt;= NW {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Shipment Exception Weighing False On GW &gt;= NW</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Exception_Weighting_Unchecked</name>
+        <label>Exception Weighting Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Change_Gross_Weight_on_BVC_Gross_Weight_Manual</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Exception_weighing__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Gross_Weight</name>
+        <label>Update Gross Weight</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Gross_weight_in_Gram__c</field>
+            <operator>LessThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Record.BVC_Gross_Weight_Manual__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Gross_Weight__c</field>
+            <value>
+                <elementReference>$Record.BVC_Gross_Weight_Manual__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>210</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Gross_Weight_Greater_than_Net_Weight</targetReference>
+        </connector>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filters>
+            <field>Exception_weighing__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>BVC_Gross_Weight_Manual__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Gross_Weight__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Shipment__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>BVCGrossWeight</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <scale>3</scale>
+        <value>
+            <elementReference>$Record.Gross_Weight__c</elementReference>
+        </value>
+    </variables>
+    <variables>
+        <name>BVCGrossWeightManual</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <scale>3</scale>
+        <value>
+            <elementReference>$Record.BVC_Gross_Weight_Manual__c</elementReference>
+        </value>
+    </variables>
+</Flow>

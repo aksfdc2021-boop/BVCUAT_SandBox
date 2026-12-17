@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fields_Lock</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Tariff_Plan__c, &quot;Standard&quot;)),
+    NOT($Profile.Name = &quot;System Administrator&quot;),
+    NOT(ISCHANGED(Account__c)),
+    OR(
+        ISPICKVAL(Status__c, &quot;Approved&quot;)
+    ),
+    OR(
+        ISCHANGED(Business_Type__c),
+        ISCHANGED(BVC_Price_Slab__c),
+        ISCHANGED(BVC_Service__c),
+        ISCHANGED(Start_Date__c),
+        ISCHANGED(End_Date__c),
+        ISCHANGED(BVC_Branch__c),
+        ISCHANGED(BVC_Entity__c),
+        ISCHANGED(Evaluator__c),
+        ISCHANGED(Decision_Maker__c),
+        ISCHANGED(Customer_Authorized_Signatory__c),
+        ISCHANGED(BVC_Authorized_Signatory__c),
+        ISCHANGED(Package_Amount__c),
+        ISCHANGED(Billing_Address__c),
+        ISCHANGED(RecordTypeId),
+        ISCHANGED(Quote_Sent_Date__c),
+        ISCHANGED(Contract_Signed_Date__c),
+        ISCHANGED(Subscription_Term__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Don&apos;t Have Access to Edit this field</errorMessage>
+</ValidationRule>

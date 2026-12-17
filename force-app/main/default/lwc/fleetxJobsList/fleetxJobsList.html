@@ -1,0 +1,297 @@
+<template>
+    <lightning-card title="Jobs List">       
+  <template lwc:if={newJob}> 
+    <lightning-button variant="brand" label="Home"  onclick={openHome}></lightning-button>  
+    <c-job-creation onsavejob={afterSave}></c-job-creation>
+  </template>
+  <template lwc:else>  
+  <template lwc:if={jobsList}> 
+        <div class="slds-col slds-m-left_medium slds-m-right_xx-large">
+              <span>
+                <div class="searchButton">
+                    <lightning-combobox
+                        name="progress"
+                        label="Search Routes"
+                        value={Searchedroute}
+                        placeholder="Select"
+                        options={RouteOptions}
+                        onchange={handleRouteChange} >
+                        </lightning-combobox>
+                    <!--
+                <c-custom-lookup-sb obj-name='FleetXJob__c' 
+                            object-search='Search Routes' onselect={changeValues} showrequired="true"
+                            filter-field='FleetX_RouteName__c'> </c-custom-lookup-sb> -->
+                </div>
+              </span>
+              <br/>
+             <!-- <lightning-button variant="brand" label="Create New Job" onclick={CreatenewJob}></lightning-button>  -->
+    </div>
+    
+
+       <div class="slds-m-around_medium">        
+         <table class="slds-table slds-table_bordered slds-border_left slds-border_right" width="60%">
+           <thead>
+             <tr class="slds-line-height_reset">
+                <th class="" scope="col"> <div class="slds-truncate" title="Name">Jobs List</div> </th>
+             </tr>
+             
+                <!--
+                <th class="" scope="col"> <div class="slds-truncate" title="Name">JOb Name</div> </th>
+                <th class="" scope="col"><div class="slds-truncate" >Vehicle</div></th>
+                <th class="" scope="col"><div class="slds-truncate" >Route</div></th>
+                <th class="" scope="col"><div class="slds-truncate" >Manage Job</div></th>
+                <th class="" scope="col"><div class="slds-truncate" >Manage Pickups</div></th> 
+                <th class="" scope="col"><div class="slds-truncate" >Close Job</div></th>    
+                -->            
+            
+           </thead>
+           <tbody>
+            <template for:each={jobsList} for:item="Job">
+            <tr key={Job.Id}>
+                <td> <div class="slds-truncate" >
+                   <p style="color:blue;font-weight: bold;"> Job Name : {Job.Name} </p>
+                    <p style="color:green;font-weight: bold;">Vehicle :
+                    <template lwc:if={Job.Vehicle_Number__c}>
+                        {Job.Vehicle_Number__r.Name}  <br/>  
+                    </template> 
+                    <template lwc:else>
+                         No Vehicle <br/>
+                    </template>  
+                    </p> 
+                   <p style="color:orange;font-weight: bold;"> Route   : 
+                    <template lwc:if={Job.FleetX_RouteName__c}>
+                        {Job.FleetX_RouteName__r.Name} 
+                    </template>
+                    </p> 
+                   <p style="color:red;font-weight: bold;"> Job Date   : {Job.Job_Created_Date__c} </p> 
+                   <p style="color:red;font-weight: bold;"> Transport Type   : {Job.Transport_Type__c} </p> <br/>
+                    <lightning-button data-record-id={Job.Id} variant="brand" class="edit-brand" label="EDIT" onclick={handleJobEdit}></lightning-button> <br/><br/>
+                    <lightning-button data-record-id={Job.Id} variant="brand" label="VIEW" onclick={getAllLists}></lightning-button> <br/><br/> 
+                    <lightning-button data-record-id={Job.Id} variant="brand" label="CLOSE" onclick={handleClose}></lightning-button> <br/> 
+
+                    </div> </td>
+            </tr>
+            </template>   
+           </tbody>        
+           <!--
+          <tbody>
+             <template for:each={jobsList} for:item="Job">
+              <tr key={Job.Id}>
+                <td>  {Job.Name} </td>
+
+                <template lwc:if={Job.Vehicle_Number__c}>
+                 <td>  {Job.Vehicle_Number__r.Name} </td>   
+                </template>
+                <template lwc:else>
+                     <td> No Vehicle</td> 
+                
+                </template>
+                <td> {Job.FleetX_RouteName__r.Name}</td> 
+                <td> <lightning-button data-record-id={Job.Id} variant="brand" label="EDIT" onclick={handleJobEdit}></lightning-button> </td>
+                <td> <lightning-button data-record-id={Job.Id} variant="brand" label="VIEW" onclick={handlePickups}></lightning-button> </td> 
+                <td> <lightning-button data-record-id={Job.Id} variant="brand" label="CLOSE" onclick={handleClose}></lightning-button> </td>                                                      
+               </tr>
+             </template>
+         </tbody> -->
+        </table>
+       </div>
+    </template>
+    
+  </template>
+
+    <template lwc:if={editJob}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon customBTN" onclick={closeJobEditModal}> CLOSE </button>
+            <div class="slds-modal__header">
+            <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">EDIT JOB</h1>
+            </div>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <!--
+                <lightning-record-edit-form id="recordViewForm" record-id={jobRecordId} onsuccess={handleJobSuccess}  object-api-name="FleetXJob__c">
+                    <lightning-messages></lightning-messages>
+                    <lightning-input-field field-name="Name"></lightning-input-field>
+                    <lightning-input-field field-name="Vehicle_Number__c"></lightning-input-field>
+                    <lightning-input-field field-name="Escorter__c"></lightning-input-field>
+                    <lightning-input-field field-name="FleetX_Driver__c"></lightning-input-field>
+                    <lightning-button variant="brand" type="submit" label="UPDATE"></lightning-button>
+                </lightning-record-edit-form>
+                -->
+                <lightning-record-edit-form id="recordViewForm" record-id={jobRecordId}   object-api-name="FleetXJob__c">
+                    <lightning-messages></lightning-messages>
+                    <template lwc:if={showendKm}>
+                    <lightning-input-field field-name="End_KM__c" value={EndKM} onchange={changeEndKM} required></lightning-input-field>                    
+                    </template>
+                    <template lwc:if={showEditRecord}>
+                    <lightning-input-field field-name="Name"></lightning-input-field>
+                    <lightning-input-field field-name="Vehicle_Number__c" disabled></lightning-input-field>
+
+                        <c-custom-lookup obj-name='FleetX_People__c' object-search='Driver' 
+                            filter-field='Name' filterfield-1='People_userType__c' ff-one-value='DRIVER' default-value={DriverId}
+                            onselect={handleLookupSelect} field-label='createdriver'  >
+                        </c-custom-lookup>
+                        <c-custom-lookup obj-name='FleetX_People__c' object-search='Escorter' default-value={EscorterId}
+                            filter-field='Name' filterfield-1='People_userType__c' ff-one-value='Escorter' 
+                            onselect={handleLookupSelect} field-label='createdEscorter'  >
+                        </c-custom-lookup>
+                        <!-- Newly Added Driver2 and  -->
+                        <c-custom-lookup obj-name='FleetX_People__c' object-search='Driver 2' 
+                            filter-field='Name' filterfield-1='People_userType__c' ff-one-value='DRIVER' default-value={Driver1Id}
+                            onselect={handleLookupSelect} field-label='createdriver1'  >
+                        </c-custom-lookup>
+
+                        <c-custom-lookup obj-name='FleetX_People__c' object-search='Escorter 2' default-value={Escorter1Id}
+                            filter-field='Name' filterfield-1='People_userType__c' ff-one-value='Escorter' 
+                            onselect={handleLookupSelect} field-label='createdEscorter1'  >
+                        </c-custom-lookup>
+
+                    </template>
+                </lightning-record-edit-form>
+                <div class="slds-text-align_center">
+                    <lightning-button variant="brand" label="UPDATE Job" onclick={UpdateJob}></lightning-button>
+                </div>
+            </div>
+            </div>
+        </section>   
+    </template>
+<!-- uploading a file for Job -->
+    <template lwc:if={showFileWindow}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-05" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon customBTN" onclick={closeWindow}> CLOSE </button>
+            <div class="slds-modal__header">
+            <h1 id="modal-heading-05" class="slds-modal__title slds-hyphenate" tabindex="-1">EDIT JOB</h1>
+            </div>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-5">
+
+                <lightning-card title="Upload Files">
+                        <lightning-input type="file" label="" name={jobRecordId}  
+                        accept={acceptedFormats} onchange={uploadJobPhoto} 
+                        multiple></lightning-input> 
+                        <div class="slds-text-align_center">
+                            <lightning-button variant="brand" label="Close" onclick={closeWindow}></lightning-button>
+                        </div>
+                </lightning-card>
+
+            </div>
+            </div>
+        </section> 
+
+    </template>
+    
+    <template lwc:if={managePickupsScreen}>
+         <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-02" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon customBTN1" onclick={closePickupManageModal}> CLOSE </button>
+            <div class="slds-modal__header">
+            <h1 id="modal-heading-02" class="slds-modal__title slds-hyphenate" tabindex="-1">MANAGE</h1>
+            </div>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                
+                <div class="slds-m-around_medium">
+                   <template lwc:if={pickupsList}>
+                    <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th class="" scope="col"> <div class="slds-truncate" title="Name">Pickup</div> </th>
+                            <th class="" scope="col"><div class="slds-truncate" >Manage Pickup</div></th>             
+                        </tr>
+                    </thead>
+                    <tbody> 
+                        <template for:each={pickupsList} for:item="Pickup">
+                        <tr key={Pickup.Id}>
+                            <td> {Pickup.Name} </td>
+                            <td> <lightning-button data-record-id={Pickup.Id} variant="brand" label="DELETE" onclick={haandleDeletePickup}></lightning-button>
+                            </td>                                      
+                        </tr>
+                        </template> 
+                        
+                        <tr>
+                            <td >
+                            <c-custom-lookup-sb obj-name='Pickup__c' 
+                            object-search='Pickup' onselect={handlepickupSelect} 
+                            showrequired="true" parent-id={jobIdForPickups}
+                            filter-field='Name' parent-filed-api = "FleetXJob__c"> </c-custom-lookup-sb>
+
+                            </td>
+                            <td>
+                                <lightning-button variant="brand" label="ADD PICKUP" disabled={showAdd} onclick={haandleAddPickup}></lightning-button>
+                            </td>
+                        </tr>  
+                    </tbody>
+                    </table>
+                   </template>
+                <!-- showing Shipments List -->
+                   <template lwc:if={ShipList}>
+                    <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th class="" scope="col"> <div class="slds-truncate" title="Name">Delivery</div> </th>
+                            <th class="" scope="col"><div class="slds-truncate" >Manage Delivery</div></th>             
+                        </tr>
+                    </thead>
+                    <tbody> 
+                        <template for:each={ShipList} for:item="SH">
+                        <tr key={SH.Id}>
+                            <td> {SH.Shipping_Note_Number__c} </td>
+                            <td> <lightning-button data-record-id={SH.Id} variant="brand" label="DELETE" onclick={haandleDeleteSH}></lightning-button>
+                            </td>                                      
+                        </tr>
+                        </template> 
+                        <!--
+                        <tr>
+                            <td >
+                            <c-custom-lookup-sb obj-name='Shipment__c' 
+                            object-search='Shipment' onselect={handleShipSelect} flag={childFlag}
+                            showrequired="true" parent-id={jobIdForPickups}
+                            filter-field='Name' parent-filed-api = "FleetXJob__c"> </c-custom-lookup-sb>
+
+                            </td>
+                            <td>
+                                <lightning-button variant="brand" label="ADD Shipment" disabled={showAdd1} onclick={haandleAddSH}></lightning-button>
+                            </td>
+                        </tr>  -->
+                    </tbody>
+                    </table>
+                   </template>
+                <!-- showing Linehauls List -->
+                   <template lwc:if={LHList}>
+                    <table class="slds-table slds-table_bordered slds-border_left slds-border_right">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th class="" scope="col"> <div class="slds-truncate" title="Name">LineHauls</div> </th>
+                            <th class="" scope="col"><div class="slds-truncate" >Manage LineHauls</div></th>             
+                        </tr>
+                    </thead>
+                    <tbody> 
+                        <template for:each={LHList} for:item="LH">
+                        <tr key={LH.Id}>
+                            <td> {LH.Name} </td>
+                            <td> <lightning-button data-record-id={LH.Id} variant="brand" label="DELETE" onclick={haandleDeleteLH}></lightning-button>
+                            </td>                                      
+                        </tr>
+                        </template> 
+                        
+                        <tr>
+                            <td >
+                            <c-custom-lookup-sb obj-name='Linehaul_Tracking__c' 
+                            object-search='LineHaulTracking' onselect={handleLHSelect} 
+                            showrequired="true" parent-id={jobIdForPickups}
+                            filter-field='Name' parent-filed-api = "FleetXJob__c"> </c-custom-lookup-sb>
+
+                            </td>
+                            <td>
+                                <lightning-button variant="brand" label="ADD LineHaul" disabled={showAdd2} onclick={haandleAddLH}></lightning-button>
+                            </td>
+                        </tr>  
+                    </tbody>
+                    </table>
+                   </template>
+                </div>
+             
+            </div>
+            </div>
+        </section>      
+    </template>
+  </lightning-card>
+</template>

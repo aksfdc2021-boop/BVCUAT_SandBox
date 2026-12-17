@@ -1,0 +1,391 @@
+<template >
+    <template if:true={isAuthorized}>
+   <template if:true={isLoading}>
+        <div class="spinner-overlay">
+            <lightning-spinner 
+            alternative-text="Processing..." 
+            size="medium">
+        </lightning-spinner>
+        </div>
+        
+    </template>
+    <!--  Filter Section -->
+    <lightning-card >
+        <div class="card-header">
+         <h1>MAWB Finalization</h1> 
+       </div>
+        <div class="slds-grid slds-wrap slds-gutters slds-p-around_small">
+        <!--
+        <div class="slds-col slds-size_1-of-6">
+            <lightning-input type="date" label="From Date"></lightning-input>
+        </div>
+
+        <div class="slds-col slds-size_1-of-6">
+            <lightning-input type="date" label="To Date"></lightning-input>
+        </div>
+    -->
+
+       <div class="slds-col slds-size_1-of-6">
+            <lightning-input label="MAWB Number" placeholder="Enter MAWB Number"
+                            value={mawb}
+                            onchange={handleMawbChange}
+                            
+        ></lightning-input>
+        </div>
+
+            <div class="slds-col slds-size_1-of-6">
+                <lightning-combobox label="Partner"
+                                    value={selectedPartner}
+                                    options={partnerOptions}
+                                    onchange={handlePartnerChange} >
+                                    ></lightning-combobox>
+            </div>
+    <!--
+        <div class="slds-col slds-size_1-of-6">
+             <lightning-combobox label="Port"
+                                value={selectedPort}
+                                options={portOptions}
+                                onchange={handlePortChange}
+                                placeholder="Select Port">
+               </lightning-combobox>
+        </div>
+        
+    -->
+            <div class="slds-col slds-size_1-of-6 slds-align-bottom">
+                <lightning-button label="Search" variant="brand" onclick={handleSearch}></lightning-button>
+                <lightning-button label="Refresh"  variant="destructive-text" class="slds-m-left_small" onclick={resetState}></lightning-button>
+                
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+             <lightning-button label="HAWB Confirmtaion →" variant="brand"   onclick={handleHawbAdd}> </lightning-button>
+           </div>
+
+        </div>
+        <div class="header-left">
+        <h2 class="title header-line">
+
+            <span class="meta first">{headerText}</span>
+            <span class="meta first">Partner: {selectedPartner}</span>
+           <!-- <span class="meta first">Port: {selectedPortName}</span>
+            <span class="meta first">Validity: 31/03/2026</span>
+        -->
+        </h2>
+    </div>
+    </lightning-card>
+
+  <template if:true={showMawbDetails}>
+
+<lightning-card title="MAWB Details" class="slds-m-around_small">
+
+    <div class="slds-p-around_medium">
+
+        <!--  SHIPMENT INFO -->
+        <div class="section-header">SHIPMENT INFO</div>
+
+        <div class="slds-grid slds-wrap slds-gutters">
+
+            <div class="slds-col slds-size_1-of-4">
+                <lightning-input label="MAWB No"
+                    value={mawbData.MAWB_Number__c} >
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4">
+                <lightning-input type="date"
+                    label="Flight Date"
+                    value={mawbData.Flight_Date__c} >
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4">
+                <lightning-input label="Port"
+                    value={portCodeWithName} >
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4">
+                <lightning-input label="Flight No"
+                    value={mawbData.Flight_Number__c} >
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4">
+                <lightning-combobox label="Freight Type"
+                    value={FreightType}
+                    options={freightOptions}
+                    onchange={handlefreightType} >
+                </lightning-combobox >
+            </div>
+
+            <div class="slds-col slds-size_1-of-4">
+                <lightning-input label="Commodity"
+                    value={mawbData.Commodity__c} >
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4">
+                <lightning-input label="Grs wt (kg)"
+                    value={totalWeight} readonly >
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4">
+                <lightning-input label="Chargeable wt (kg)"
+                    value={chargeableWeight} readonly >
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input label="Remark"
+                    value={remark} 
+                    onchange={handleRemarkChange}>
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-input label="Product Description"
+                    value={productDescripton}
+                    onchange={handleProductDescChange} >
+                </lightning-input>
+            </div>
+
+        </div>
+
+        <div class="section-header slds-m-top_medium">PARTIES</div>
+
+        <div class="slds-grid slds-wrap slds-gutters">
+    
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-textarea label="Shipper"
+                    value={shipperWithAddress}
+                    >
+                </lightning-textarea>
+            </div>
+
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-textarea label="Consignee"
+                    value={consigneeWithAddress}
+                    >
+                </lightning-textarea>
+            </div>
+
+        </div>
+  
+        <div class="section-header slds-m-top_medium">ADDITIONAL INFO</div>
+        <div class="slds-grid slds-wrap slds-gutters">
+        <div class="slds-col slds-size_1-of-2">
+            <lightning-input label="Handling Info"
+                value={handlingInfo}
+                onchange={handlehandlingInfoChange}>
+            </lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+            <lightning-input label="Other Info"
+                value={otherInfo}
+                onchange={handleOtherInfoChange}>
+            </lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+            <lightning-input label="Account Info"
+                value={AccountInfo}
+                onchange={handleAccountInfoChange}>
+            </lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+            <lightning-input label="HS Code"
+                value={Hscode}
+                onchange={handleHScodeChange} >
+            </lightning-input>
+        </div>
+
+     </div>
+    </div>
+
+</lightning-card>
+
+</template>
+    <!-- Path -->
+    <div class="slds-m-top_small slds-p-around_small">
+
+       <div class="slds-path">
+            <ul class="slds-path__nav">
+
+                <template for:each={pathItems} for:item="item">
+                    <li key={item.label} class={item.className}>
+                        <a class="slds-path__link">{item.label}</a>
+                    </li>
+                </template>
+
+            </ul>
+        </div>
+    </div>
+<!--
+   <div class="mawb-info-container">
+
+    <span class="info-pill">MAWB <b>{mawb}</b></span>
+    <span class="info-pill">Port <b>{ports}</b></span>
+    <span class="info-pill">Flight <b>{flight} / {flightDate}</b></span>
+    <span class="info-pill">Commodity <b>{commodity}</b></span>
+    <span class="info-pill">Shipper <b>{shipper}</b></span>
+    <span class="info-pill">Consignee <b>{consignee}</b></span>
+    <span class="info-pill">Freight <b>{freight}</b></span>
+
+</div> 
+-->
+   
+   <div class="slds-grid slds-gutters slds-wrap">
+   
+    <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-6">
+
+        <!--  Linked Shipments -->
+        <lightning-card >
+            <div class="card-header">
+                Linked Shipments 
+                <span class="record-count">({totalRecords})</span>
+            </div>
+         <div class="table-container">
+        
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+
+                <thead>
+                    <tr>
+                        <th>
+                            <lightning-input 
+                                type="checkbox"
+                                disabled>
+                            </lightning-input>
+                        </th>
+                        <th>HAWB No</th>
+                        <th>GR NO</th>
+                        <th>Shipper</th>
+                        <th>Description</th>
+                        <th>Pkgs</th>
+                        <th>Net wt</th>
+                        <th>Grs wt</th>
+                        <th>value(US$)</th>
+                      
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <template for:each={shipments} for:item="row" for:index="index">
+                        <tr key={row.id}>
+
+                            <td>
+                                <lightning-input type="checkbox"
+                                    data-index={index}
+                                    checked={row.selected}
+                                    disabled>
+                                </lightning-input>
+                            </td>
+
+                            <td>{row.hawbNo}</td>
+                            <td>{row.GRNO}</td>
+                            <td>{row.shipper}</td>
+                            <td>{row.Description}</td>
+                            <td>{row.Pkgs}</td>
+                            <td>{row.Netwt}</td>
+
+                            <td>
+                                <lightning-input type="number"
+                                    value={row.weight}
+                                    data-index={index}
+                                    variant="label-hidden"
+                                    onchange={handleWeightChange}>
+                                </lightning-input>
+                            </td>
+
+                            <td>{row.value}</td>
+                            
+
+                        </tr>
+                    </template>
+                </tbody>
+
+            </table>
+             </div>
+        </lightning-card>
+
+        <!--  Action Buttons -->
+        <lightning-card class="slds-m-top_small">
+            <div class="action-bar">
+
+                <div class="button-group">
+                    <lightning-button label="Draft Save" variant="brand" onclick={handleDraftSave}></lightning-button>
+                    <lightning-button label="Send" variant="success" onclick={handleSend}></lightning-button>
+                    <lightning-button label="Print" variant="brand-outline" onclick={handlePrint}></lightning-button>
+                    <lightning-button label="MAWB with TC" variant="brand-outline" onclick={handleMawbWithTC}></lightning-button>
+                   <lightning-button label="Download DHL Excel" variant="destructive"  onclick={handleExcel} disabled={isNotDHL}></lightning-button> 
+                    <lightning-button label="Download Excel" variant="destructive" onclick={handleDownloadExcel} disabled={isDHL}></lightning-button>
+                 <!--   <lightning-button label="Custom Completion" variant="brand" onclick={handleCustomCompletion}></lightning-button> -->
+                  <!--- <lightning-button label="Remove" variant="destructive" onclick={handleRemoveSelected}></lightning-button> --> 
+                </div>
+
+            </div>
+        </lightning-card>
+
+    </div>
+
+    <!--MAWB SUMMARY-->
+  <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-6">
+
+        <div class="summary-card">
+
+            <div class="summary-header">
+                MAWB Summary
+            </div>
+
+            <div class="summary-body">
+             <template if:true={mawbData}>
+                <p><b>MAWB no:</b> {mawb}</p>
+                <p><b>Port:</b> {portCodeWithName}</p>
+                <p><b>Flight no:</b> {mawbData.Flight_Number__c}</p>
+                <p><b>Flight date:</b> {mawbData.Flight_Date__c} </p>
+                <p><b>Freight:</b> {FreightType}</p>
+                <p><b>Commodity:</b> {commodity}</p>
+                <p><b>Shipper:</b> {mawbData.Shipper__r.Name}</p>
+                <p><b>Consignee:</b> {mawbData.Consignee__r.Name}</p>
+              </template>
+                <hr/>
+
+                <div class="summary-metrics">
+                    <div>
+                        <strong>{totalWeight}</strong>
+                        <div>Grs wt (kg)</div>
+                    </div>
+
+                    <div>
+                        <strong>{totalPkgs}</strong>
+                        <div>Pkgs</div>
+                    </div>
+
+                    <div>
+                        <strong>${totalValue}</strong>
+                        <div>Total value</div>
+                    </div>
+                </div>
+            
+            </div>
+
+        </div>
+
+    </div>  
+
+</div>
+    <!--  Footer -->
+    <div class="footer">
+    <div class="footer-center">
+        <span>Selected: {selectedCount}</span>
+        <span class="divider">|</span>
+        <span>Total Weight:  {totalWeight} KGS</span>
+    </div>
+</div>
+   </template>
+   <template if:false={isAuthorized}>
+    <div class="slds-text-align_center slds-m-top_large">
+        <h2 class="slds-text-heading_medium slds-text-color_error">
+            You are not authorized to access this page
+        </h2>
+    </div>
+</template>
+</template>

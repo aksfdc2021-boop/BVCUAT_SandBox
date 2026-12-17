@@ -1,0 +1,300 @@
+.page-header {
+    background: #1b75d0;
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-left h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.header-steps {
+    display: flex;
+    gap: 12px;
+}
+
+.step {
+    background: rgba(255,255,255,0.25);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.step.active {
+    background: white;
+    color: #1b75d0;
+    font-weight: 600;
+}
+
+.step.completed {
+    background: rgba(255,255,255,0.5);
+}
+
+.center-card {
+    max-width: 600px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.card-header {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.card-subtitle {
+    font-size: 13px;
+    color: #666;
+}
+
+.button-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.section {
+    background: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+.section-title {
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.info-box {
+    background: #f4f6f9;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.info-box label {
+    font-size: 11px;
+    color: #777;
+    text-transform: uppercase;
+}
+
+.bag-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bag-table th {
+    background: #f1f3f5;
+    text-align: left;
+    padding: 10px;
+    font-size: 12px;
+}
+
+.bag-table td {
+    padding: 10px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.section-card {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.section-header {
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.status-wrapper {
+    margin-bottom: 25px;
+}
+
+.status-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.status-bar {
+    display: flex;
+    background: #f1f3f5;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.status-step {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+}
+
+.status-step.active {
+    background: #1b75d0;
+    color: white;
+    font-weight: 600;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.field label {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.field.wide {
+    grid-column: span 2;
+}
+
+.footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px;
+    margin-top: 10px;
+    border-top: 1px solid #e5e5e5;
+    background: #f8f9fb;
+    border-radius: 0 0 10px 10px;
+}
+
+.footer-actions lightning-button:first-child {
+    --slds-c-button-neutral-color-background: #f3f3f3;
+}
+
+.status-step {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.status-step:hover {
+    background-color: #f3f3f3;
+}
+
+.hidden-file-input {
+    display: none;
+}
+
+.upload-btn-container {
+    position: relative;
+}
+
+.loading-overlay {
+    position: fixed;          
+    top: 0;
+    left: 0;
+    width: 100vw;             
+    height: 100vh;            
+    background: rgba(255, 255, 255, 0.6);  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;            
+    pointer-events: all;      
+}
+
+.photo-btn-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.hidden-file-input {
+    display:none;
+}
+
+.photo-preview {
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.preview-img {
+    width:40px;
+    height:40px;
+    border-radius:6px;
+    border:1px solid #ddd;
+    object-fit:cover;
+}
+
+.status-bar{
+    display:flex;
+    border-radius:30px;
+    overflow:hidden;
+    background:#e5e5e5;
+}
+
+.status-step{
+    flex:1;
+    text-align:center;
+    padding:10px 0;
+    font-size:13px;
+    cursor:pointer;
+    color:#666;
+    background:#e5e5e5;
+    position:relative;
+}
+
+/* Completed stages (Green) */
+
+.status-step.completed{
+    background:#128a44;
+    color:white;
+}
+
+/* Active stage (Blue) */
+
+.status-step.active{
+    background:#2b6cb0;
+    color:white;
+    font-weight:600;
+}
+
+/* Hover effect */
+
+.status-step:hover{
+    opacity:0.9;
+}

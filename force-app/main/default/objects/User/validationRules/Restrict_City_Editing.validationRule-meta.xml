@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_City_Editing</fullName>
+    <active>true</active>
+    <description>Stop all users except the System Administrators and Operation Admin from editing the city field.</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(City),
+    NOT(OR(
+        CONTAINS($Profile.Name, &quot;System Administrator&quot;),
+        CONTAINS($Profile.Name, &quot;Operations Admin&quot;)
+    ))
+)</errorConditionFormula>
+    <errorMessage>You do not have permission to edit the City field</errorMessage>
+</ValidationRule>

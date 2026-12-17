@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Manual_Invoice</name>
+        <label>Manual Invoice?</label>
+        <locationX>182</locationX>
+        <locationY>731</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes33</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.BVCInvoice__r.Manual_Invoice__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Invoice_Fields</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>SEZ_Address</name>
+        <label>SEZ Address?</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Populate_tax_amount</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.BVCInvoice__r.Billing_Address__r.Dealer_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SEZ</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Roll_up_all_charge_heads_in_Invoice</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Added invoice scheduler roll up</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>DocketCharges</name>
+        <dataType>Number</dataType>
+        <expression>BLANKVALUE({!$Record.Docket_Charges__c}, 0) + BLANKVALUE({!$Record.BVCInvoice__r.Total_Docket_Charges__c}, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>Fuel</name>
+        <dataType>Number</dataType>
+        <expression>BLANKVALUE({!$Record.Fuel_Charges__c}, 0) + BLANKVALUE({!$Record.BVCInvoice__r.Total_Fuel_Charges__c}, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>FuelSurcharge</name>
+        <dataType>Number</dataType>
+        <expression>BLANKVALUE({!$Record.Fuel_Surcharge__c}, 0) + BLANKVALUE({!$Record.BVCInvoice__r.Total_Fuel_Surcharge__c}, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>Holiday</name>
+        <dataType>Number</dataType>
+        <expression>BLANKVALUE({!$Record.Holiday_Charges__c}, 0) + BLANKVALUE({!$Record.BVCInvoice__r.Total_Holiday_Charges__c}, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>Sum_of_all_tax</name>
+        <dataType>Currency</dataType>
+        <expression>IF(NOT(ISNULL({!$Record.Commission_Charges__c})), {!$Record.Commission_Charges__c} * 0.18, 0) +
+IF(NOT(ISNULL({!$Record.Freight_Charges__c})), {!$Record.Freight_Charges__c} * 0.18, 0) +
+IF(NOT(ISNULL({!$Record.Fuel_Surcharge__c})), {!$Record.Fuel_Surcharge__c} * 0.18, 0) +
+IF(NOT(ISNULL({!$Record.Liability_Charges__c})), {!$Record.Liability_Charges__c} * 0.18, 0) +
+IF(NOT(ISNULL({!$Record.Offline_Charge__c})), {!$Record.Offline_Charge__c} * 0.18, 0) +
+IF(NOT(ISNULL({!$Record.Vaulting_Charges__c})), {!$Record.Vaulting_Charges__c} * 0.18, 0) +
+IF(NOT(ISNULL({!$Record.Fuel_Charges__c})), {!$Record.Fuel_Charges__c} * 0.18, 0) +
+IF(NOT(ISNULL({!$Record.Holiday_Charges__c})), {!$Record.Holiday_Charges__c} * 0.18, 0) +
+IF(NOT(ISNULL({!$Record.Weight_Charges__c})), {!$Record.Weight_Charges__c} * 0.18, 0) +
+IF(NOT(ISNULL({!$Record.BVC_Valuation_Charges__c})), {!$Record.BVC_Valuation_Charges__c} * 0.18, 0) +
+IF(NOT(ISNULL({!$Record.Universe_Cost_Charge__c})), {!$Record.Universe_Cost_Charge__c} * 0.18, 0) +
+IF(NOT(ISNULL({!$Record.Docket_Charges__c})), {!$Record.Docket_Charges__c} * 0.18, 0) +
+IF(NOT(ISNULL({!$Record.Secure_Logistics_Charges__c})), {!$Record.Secure_Logistics_Charges__c} * 0.18, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>Universe</name>
+        <dataType>Number</dataType>
+        <expression>BLANKVALUE({!$Record.Universe_Cost_Charge__c}, 0) + BLANKVALUE({!$Record.BVCInvoice__r.Total_Universe_Cost_Charge__c}, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>valuationcharges</name>
+        <dataType>Number</dataType>
+        <expression>BLANKVALUE({!$Record.BVC_Valuation_Charges__c}, 0) + BLANKVALUE({!$Record.BVCInvoice__r.Total_BVC_Valuation_Charges__c}, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>Vaulting</name>
+        <dataType>Number</dataType>
+        <expression>BLANKVALUE({!$Record.Vaulting_Charges__c}, 0) + BLANKVALUE({!$Record.BVCInvoice__r.Total_Vaulting_Charges__c}, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>WeightCharges</name>
+        <dataType>Number</dataType>
+        <expression>BLANKVALUE({!$Record.Weight_Charges__c}, 0) + BLANKVALUE({!$Record.BVCInvoice__r.Total_Weight_Charges__c}, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>BVCInvoiceLine Tax Calculator {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BVCInvoiceLine Tax Calculator</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Populate_tax_amount</name>
+        <label>Populate tax amount</label>
+        <locationX>270</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Roll_up_all_charge_heads_in_Invoice</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>TaxAmount__c</field>
+            <value>
+                <elementReference>Sum_of_all_tax</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Roll_up_all_charge_heads_in_Invoice</name>
+        <label>Roll up all charge heads in Invoice</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <connector>
+            <targetReference>Manual_Invoice</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.BVCInvoice__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Total_BVC_Valuation_Charges__c</field>
+            <value>
+                <elementReference>valuationcharges</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Docket_Charges__c</field>
+            <value>
+                <elementReference>DocketCharges</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Fuel_Charges__c</field>
+            <value>
+                <elementReference>Fuel</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Fuel_Surcharge__c</field>
+            <value>
+                <elementReference>FuelSurcharge</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Holiday_Charges__c</field>
+            <value>
+                <elementReference>Holiday</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Universe_Cost_Charge__c</field>
+            <value>
+                <elementReference>Universe</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Vaulting_Charges__c</field>
+            <value>
+                <elementReference>Vaulting</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Weight_Charges__c</field>
+            <value>
+                <elementReference>WeightCharges</elementReference>
+            </value>
+        </inputAssignments>
+        <object>BVCInvoice__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Invoice_Fields</name>
+        <label>Update Invoice Fields</label>
+        <locationX>50</locationX>
+        <locationY>839</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.BVCInvoice__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>COA_Product_Code__c</field>
+            <value>
+                <elementReference>$Record.COAProductCode__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Product_Code__c</field>
+            <value>
+                <elementReference>$Record.Product_Code__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Product_Name__c</field>
+            <value>
+                <elementReference>$Record.Product_Name__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>BVCInvoice__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>SEZ_Address</targetReference>
+        </connector>
+        <object>BVCInvoiceLineitem__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

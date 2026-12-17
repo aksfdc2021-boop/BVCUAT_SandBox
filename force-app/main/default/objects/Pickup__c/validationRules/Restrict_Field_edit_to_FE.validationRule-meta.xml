@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Field_edit_to_FE</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    $Profile.Name = &quot;Operations Field Executive&quot;,
+     ISPICKVAL(PRIORVALUE(Pickup_Status__c), &quot;Cancelled&quot;),
+   
+    OR(
+        ISCHANGED(Pickup_Status__c),
+        ISCHANGED(Pickup_Cancelled_Reason__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Cannot Edit Pickup Status</errorMessage>
+</ValidationRule>

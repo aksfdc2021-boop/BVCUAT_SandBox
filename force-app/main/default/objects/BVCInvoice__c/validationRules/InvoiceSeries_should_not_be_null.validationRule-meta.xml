@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>InvoiceSeries_should_not_be_null</fullName>
+    <active>false</active>
+    <errorConditionFormula>ISBLANK(ST_Invoice_Series__c) &amp;&amp; (BVC_CB_Is_CB_Invoice__c  = false)</errorConditionFormula>
+    <errorMessage>Invoice Series should not be null</errorMessage>
+</ValidationRule>

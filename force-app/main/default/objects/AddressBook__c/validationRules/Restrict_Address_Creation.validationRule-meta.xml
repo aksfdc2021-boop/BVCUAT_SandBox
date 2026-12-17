@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Address_Creation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+NOT(
+OR(
+$Profile.Name = &quot;System Administrator&quot;,
+$Profile.Name = &quot;Operations Admin&quot;,
+$Profile.Name = &quot;Billing Admin&quot;,
+$Profile.Name = &quot;Sales User&quot;,
+$Profile.Name = &quot;Billing User&quot;,
+$Profile.Name = &quot;BVC Billing User&quot;,
+$Profile.Name = &quot;BVC Sales User&quot;,
+$Profile.Name = &quot;BVC Billing Head&quot;,
+$Profile.Name = &quot;BVC Billing Admin&quot;,
+$Profile.Name = &quot;Service User&quot;
+)
+),
+ISNEW(),
+$RecordType.Name &lt;&gt; &quot;Shipping&quot;
+)</errorConditionFormula>
+    <errorMessage>You Cannot Create Billing Address, Please Reach Out To System Administrator.</errorMessage>
+</ValidationRule>

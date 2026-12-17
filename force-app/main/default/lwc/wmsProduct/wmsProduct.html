@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="📦 WMS Products">
+        <div class="slds-m-around_medium">
+
+            <!-- Filters -->
+            <div class="slds-grid slds-gutters">
+                <!-- Search by Serial/Batch No -->
+               <div class="slds-col slds-size_1-of-2">
+                    <lightning-input 
+                        type="search" 
+                        label="Search by Serial/Batch No" 
+                        onchange={handleSearch}
+                        variant="label-hidden" 
+                        placeholder="Search By Serial/Batch No">
+                    </lightning-input>
+                </div>
+
+                <!-- Search by Hub (Text Input) -->
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input 
+                        type="search" 
+                        label="Search by Hub" 
+                        onchange={handleHubSearch}
+                        variant="label-hidden" 
+                        placeholder="Search By Hub">
+                    </lightning-input>
+                </div>
+            </div>
+
+            <!-- Record Count -->
+            <p class="slds-text-title_bold slds-m-vertical_medium">
+                Showing {productList.length} of {totalRecords} Products
+            </p>
+
+            <!-- Data Table -->
+            <lightning-datatable 
+                key-field="id" 
+                data={productList} 
+                columns={columns} 
+                hide-checkbox-column="true">
+            </lightning-datatable>
+
+            <!-- Pagination Controls -->
+            <div class="slds-m-top_medium slds-grid slds-grid_align-spread">
+                <lightning-button label="Previous" onclick={handlePrevPage} disabled={isPrevDisabled}></lightning-button>
+                <p class="slds-text-title">Page {currentPage}</p>
+                <lightning-button label="Next" onclick={handleNextPage} disabled={isNextDisabled}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

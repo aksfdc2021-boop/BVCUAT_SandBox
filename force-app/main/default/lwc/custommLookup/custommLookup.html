@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title="Lookup">
+        <div class="slds-box slds-p-around_medium">
+            <lightning-input
+                label={label}
+                value={searchTerm}
+                onchange={handleInputChange}
+                placeholder="Search..."
+            ></lightning-input>
+            <template lwc:if={show}>
+                <template if:true={records.length}>
+                    <ul class="slds-box slds-m-top_x-small">
+                        <template for:each={records} for:item="rec">
+                            <li key={rec.Id} class="slds-p-around_x-small lookup-item hover-item" onclick={handleSelect} data-id={rec.Id} data-name={rec.Name}>
+                                {rec.Name}
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>COA_Exhibition_Code__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( Exhibition__c != null , Exhibition__r.COA_Exhibition_Code__c ,&apos;9999&apos;)</formula>
+    <label>COA Exhibition Code</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

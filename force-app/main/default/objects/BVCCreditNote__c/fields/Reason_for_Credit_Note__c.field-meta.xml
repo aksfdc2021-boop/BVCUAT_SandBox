@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_for_Credit_Note__c</fullName>
+    <label>Reason for Credit Note</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ACR Billing</fullName>
+                <default>false</default>
+                <label>ACR Billing</label>
+            </value>
+            <value>
+                <fullName>ACR Shipment</fullName>
+                <default>false</default>
+                <label>ACR Shipment</label>
+            </value>
+            <value>
+                <fullName>Invoice required in current date</fullName>
+                <default>false</default>
+                <label>Invoice required in current date</label>
+            </value>
+            <value>
+                <fullName>Outstanding Adjustment</fullName>
+                <default>false</default>
+                <label>Outstanding Adjustment</label>
+            </value>
+            <value>
+                <fullName>Billing Error</fullName>
+                <default>false</default>
+                <label>Billing Error</label>
+            </value>
+            <value>
+                <fullName>Changes in Billing address</fullName>
+                <default>false</default>
+                <label>Changes in Billing address</label>
+            </value>
+            <value>
+                <fullName>Cancellation</fullName>
+                <default>false</default>
+                <label>Cancellation</label>
+            </value>
+            <value>
+                <fullName>Prepaid Billing</fullName>
+                <default>false</default>
+                <label>Prepaid Billing</label>
+            </value>
+            <value>
+                <fullName>Collect Shipment billing</fullName>
+                <default>false</default>
+                <label>Collect Shipment billing</label>
+            </value>
+            <value>
+                <fullName>Data Entry Error</fullName>
+                <default>false</default>
+                <label>Data Entry Error</label>
+            </value>
+            <value>
+                <fullName>Discount</fullName>
+                <default>false</default>
+                <label>Discount</label>
+            </value>
+            <value>
+                <fullName>Duplicate Billing</fullName>
+                <default>false</default>
+                <label>Duplicate Billing</label>
+            </value>
+            <value>
+                <fullName>Rate Change</fullName>
+                <default>false</default>
+                <label>Rate Change</label>
+            </value>
+            <value>
+                <fullName>GST Error</fullName>
+                <default>false</default>
+                <label>GST Error</label>
+            </value>
+            <value>
+                <fullName>Loss of Shipment</fullName>
+                <default>false</default>
+                <label>Loss of Shipment</label>
+            </value>
+            <value>
+                <fullName>Offline credit</fullName>
+                <default>false</default>
+                <label>Offline credit</label>
+            </value>
+            <value>
+                <fullName>Service Issue</fullName>
+                <default>false</default>
+                <label>Service Issue</label>
+            </value>
+            <value>
+                <fullName>Shipment Retrun</fullName>
+                <default>false</default>
+                <label>Shipment Retrun</label>
+            </value>
+            <value>
+                <fullName>Excess Amount charged</fullName>
+                <default>false</default>
+                <label>Excess Amount charged</label>
+            </value>
+            <value>
+                <fullName>System Error</fullName>
+                <default>false</default>
+                <label>System Error</label>
+            </value>
+            <value>
+                <fullName>Customer change</fullName>
+                <default>false</default>
+                <label>Customer change</label>
+            </value>
+            <value>
+                <fullName>Child of Parent Customer</fullName>
+                <default>false</default>
+                <label>Child of Parent Customer</label>
+            </value>
+            <value>
+                <fullName>ACR Balance Transfer (N)</fullName>
+                <default>false</default>
+                <label>ACR Balance Transfer (N)</label>
+            </value>
+            <value>
+                <fullName>Exhibition Billing (N)</fullName>
+                <default>false</default>
+                <label>Exhibition Billing (N)</label>
+            </value>
+            <value>
+                <fullName>Invoice correction (N)</fullName>
+                <default>false</default>
+                <label>Invoice correction (N)</label>
+            </value>
+            <value>
+                <fullName>Subrogration Wiver (N)</fullName>
+                <default>false</default>
+                <label>Subrogration Wiver (N)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

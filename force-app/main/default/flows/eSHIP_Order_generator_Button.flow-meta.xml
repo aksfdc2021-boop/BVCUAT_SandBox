@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Call_Eship_order_generator_apex_class</name>
+        <label>Call Eship order generator apex  class</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>BVC_EshipShipmentOrderHelperButton</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Eship_Order</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <nameSegment>BVC_EshipShipmentOrderHelperButton</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customProperties>
+        <name>ScreenProgressIndicator</name>
+        <value>
+            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
+        </value>
+    </customProperties>
+    <description>This flow invokes BVC_EshipShipmentOrderHelperButton  apex class to run BVC_EshipShipmentOrderHelper  class for eship order generator</description>
+    <environments>Default</environments>
+    <interviewLabel>Eship Shipment order Generator Button {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>eSHIP Order generator Button</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <name>Eship_Order</name>
+        <label>Eship Order</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Eship_Order_Generator</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(32, 118, 38);&quot;&gt;Eship Shipment Order Generator executed Successfully.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Call_Eship_order_generator_apex_class</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+</Flow>

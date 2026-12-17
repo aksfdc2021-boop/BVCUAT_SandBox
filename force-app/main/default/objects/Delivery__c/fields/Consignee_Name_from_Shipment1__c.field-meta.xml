@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Consignee_Name_from_Shipment1__c</fullName>
+    <externalId>false</externalId>
+    <formula>Shipment__r.Reciever_Name__r.FirstName +&quot; &quot;+ Shipment__r.Reciever_Name__r.LastName</formula>
+    <label>Consignee Name from Shipment</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

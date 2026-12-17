@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>City__c</columns>
+    <columns>District__c</columns>
+    <columns>State__c</columns>
+    <columns>Country__c</columns>
+    <columns>Monday__c</columns>
+    <columns>Tuesday__c</columns>
+    <columns>Wednesday__c</columns>
+    <columns>Thursday__c</columns>
+    <columns>Friday__c</columns>
+    <columns>Saturday__c</columns>
+    <columns>Online_Offline__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Hub__c</columns>
+    <columns>Pincode_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

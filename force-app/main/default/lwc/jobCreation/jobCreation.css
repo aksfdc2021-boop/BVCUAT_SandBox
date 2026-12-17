@@ -1,0 +1,64 @@
+.dummy{
+	color : blue;
+}
+.exampleHolder{
+    position: relative;
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+}
+.customBTN
+{
+	background-color: #ff5733; /* Custom orange color */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.iconStyle
+{
+    margin-top: 80px;
+    color:rgb(68, 215, 49);
+    --slds-c-button-brand-color-background: #EC7D31;
+}
+.mar1{
+    margin-top: 16px;
+}
+.mar2
+{
+    margin-left: 5px;
+}
+.centeralign
+{
+    text-align: center;
+    margin-left: 80px;
+    margin-right: 100px;
+}
+.custom-button-active {
+    --sds-c-button-brand-color-background:rgb(19, 54, 211); /* Custom background color */
+    --sds-c-button-brand-color-border: #0a500a;     /* Custom border color */
+    --sds-c-button-color-text: #ffffff;             /* Custom text color */
+    --sds-c-button-size:small;
+    font-size: 12px;
+    
+}
+
+.custom-button-off {
+    --sds-c-button-brand-color-background: #b81719; /* Custom background color */
+    --sds-c-button-brand-color-border: #ff5733;     /* Custom border color */
+    --sds-c-button-color-text: #ffffff;             /* Custom text color */
+    font-size: 12px;
+}
+
+/* Base styles */
+.component {
+    padding: 16px;
+}
+
+/* Styles for devices with a max width of 600px */
+@media only screen and (max-width: 600px) {
+    .component {
+        padding: 8px;
+    }
+}

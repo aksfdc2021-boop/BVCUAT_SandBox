@@ -1,0 +1,74 @@
+<template>   
+
+    <!-- Error message -->
+    <template lwc:if={showErrorMEssage}>
+        <p style="color: red; font-weight: bold;">{errorMessage}</p>
+        <lightning-button 
+            variant="brand" 
+            label="ReScan" 
+            onclick={reScan}>
+        </lightning-button> 
+    </template>
+
+    <!-- Spinner -->
+    <template if:true={isLoad}>
+        <lightning-spinner 
+            variant="brand" 
+            alternative-text="Loading">
+        </lightning-spinner>
+    </template> 
+
+    <!-- Shipment details -->
+    <template if:true={showShipment}>
+        <lightning-card title="Shipment Details" icon-name="custom:Shipment__c">
+            <lightning-record-edit-form 
+                record-id={currentPickup.Shipment__c}  
+                object-api-name="Shipment__c">
+
+                <lightning-messages></lightning-messages>
+
+                <lightning-output-field field-name="Name"></lightning-output-field>
+                <lightning-output-field field-name="Customer__c"></lightning-output-field>
+                <lightning-output-field field-name="Billing_Account__c"></lightning-output-field>
+                <lightning-output-field field-name="Shipping_Note_Number__c"></lightning-output-field>
+                <lightning-output-field field-name="Shipper_Name_TMS__c"></lightning-output-field>
+                <lightning-output-field field-name="Origin_Address_Name__c"></lightning-output-field>
+                <lightning-output-field field-name="Consignee_Name_TMS__c"></lightning-output-field>
+                <lightning-output-field field-name="Destination_Address_Name__c"></lightning-output-field>
+                <lightning-output-field field-name="Customer_Product_Category__c"></lightning-output-field>
+            </lightning-record-edit-form>
+        </lightning-card>
+
+        <!-- File / Camera upload -->
+        <lightning-card title="Vault Photo">
+            <lightning-input 
+                type="file" 
+                label="Vault Photo" 
+                accept="image/*" 
+                capture="camera"
+                onchange={handleUploadFinished}>
+            </lightning-input>
+        </lightning-card>
+    </template>
+
+    <!-- Live Scanner UI -->
+    <template if:true={showScanner}>
+        <lightning-card title="Live Barcode Scanner">
+            <div class="scanner-container">
+                <p>Tap “Start Scan” to begin scanning.</p>
+                <lightning-button 
+                    variant="brand" 
+                    label="Start Scan" 
+                    onclick={startScan}
+                    class="slds-m-right_small">
+                </lightning-button>
+                <lightning-button 
+                    variant="neutral" 
+                    label="Stop Scan" 
+                    onclick={stopScan}>
+                </lightning-button>
+            </div>
+        </lightning-card>
+    </template>
+
+</template>

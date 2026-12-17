@@ -1,0 +1,49 @@
+<template>   
+    <template if:true={showShipment}>
+        <lightning-card title="Shipment Details" icon-name="custom:Shipment__c">
+        <template if:true={recAccess}>
+            <lightning-record-edit-form record-id={shipment.Id}  object-api-name="Shipment__c">
+                <lightning-messages> </lightning-messages>
+                <lightning-output-field field-name="Name"></lightning-output-field>
+                <lightning-output-field field-name="Customer__c"></lightning-output-field>
+								<lightning-output-field field-name="Billing_Account__c"></lightning-output-field>
+                <lightning-output-field field-name="Shipping_Note_Number__c"></lightning-output-field>
+                <lightning-output-field field-name="Shipper_Name_TMS__c"></lightning-output-field>
+                <lightning-output-field field-name="Origin_Address_Name__c"></lightning-output-field>
+                <lightning-output-field field-name="Consignee_Name_TMS__c"></lightning-output-field>
+                <lightning-output-field field-name="Destination_Address_Name__c"></lightning-output-field>
+                <lightning-output-field field-name="Customer_Product_Category__c"></lightning-output-field>
+                <lightning-output-field field-name="Net_Weight_UOM_TMS__c"></lightning-output-field>
+                <lightning-output-field field-name="Number_of_Secure_Bags__c"></lightning-output-field>
+                <!--
+                <lightning-input-field field-name="Customer__c"> </lightning-input-field>
+                <lightning-input-field field-name="Shipper_Name_TMS__c"> </lightning-input-field>
+                <lightning-input-field field-name="Email"> </lightning-input-field>
+                <lightning-button class="slds-m-top_small" variant="brand" type="submit" name="update" label="Update">
+                </lightning-button>
+                -->
+            </lightning-record-edit-form>
+        </template>
+        </lightning-card>
+    </template>
+    
+    <template if:true={sb}>
+    <lightning-button class="slds-m-top_small" variant="brand" type="submit" label="Create Shipment" onclick={navigateToPickup}>
+    </lightning-button>
+    </template>
+    <!--
+    <template if:false={sb}>
+    <lightning-button class="slds-m-top_small" variant="brand" type="submit" label="Add Secure Bag" onclick={addSB}>
+    </lightning-button>
+    </template>
+    addsbphoto : {addsbphoto} -->
+    <template if:true={addsbphoto}>
+        <c-secure-bag-photo
+        pickupid={shipment.Pickup__c} shipment1id ={shipment.Id} snn={shipment.Shipping_Note_Number__c}
+                          consineeid={shipment.Consignee_Name_TMS__c}
+                          destadd={shipment.Destination_Address_Name__c} bvcser ={shipment.Customer_Product_Category__c} 
+                          prddes={shipment.Product_Description__c} test1={addsbphoto} onsenddata={getvalue}
+        >
+        </c-secure-bag-photo>
+    </template>
+</template>

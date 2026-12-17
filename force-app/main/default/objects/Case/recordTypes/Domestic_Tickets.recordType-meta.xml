@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Domestic_Tickets</fullName>
+    <active>true</active>
+    <businessProcess>Domestic Tickets</businessProcess>
+    <label>Domestic Tickets</label>
+    <picklistValues>
+        <picklist>Case_Reason__c</picklist>
+        <values>
+            <fullName>Address Modfication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>App Onboarding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>App Related Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Billing  Related</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bulk Shipment Failure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Charges</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delivery Status</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ecom Status</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Escalation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exhibition Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exhibition Movement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Handover</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KYC Is Not Verified</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KYC update</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Enquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Others</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pickup Registration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pickup Status</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pincode Serviceable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pricing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RTO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Update</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shipment Status</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Category__c</picklist>
+        <values>
+            <fullName>ACR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>E-Com</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-ACR</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Origin</picklist>
+        <values>
+            <fullName>Branch</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Community</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WhatsApp</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Priority</picklist>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>QRC_Type__c</picklist>
+        <values>
+            <fullName>Complaint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason</picklist>
+        <values>
+            <fullName>New problem</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Status__c</picklist>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WIP</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>BulkShipment Failure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Feature Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KYC API Failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KYC Not Verified</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Question</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

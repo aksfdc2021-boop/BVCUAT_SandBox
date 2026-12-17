@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amount_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>Amount1__c &lt;=0</errorConditionFormula>
+    <errorMessage>Amount should be &gt;0</errorMessage>
+</ValidationRule>

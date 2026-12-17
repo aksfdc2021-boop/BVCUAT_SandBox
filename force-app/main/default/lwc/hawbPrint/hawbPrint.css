@@ -1,0 +1,47 @@
+.container {
+    padding: 16px 20px;
+    max-width: 350px;   
+    margin: 0 auto;     
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.section {
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.label {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+
+lightning-radio-group {
+    display: flex;
+    justify-content: center;
+}
+
+
+.button-container {
+    text-align: center;
+}
+
+
+lightning-button {
+    --slds-c-button-brand-color-background: #0176d3;
+    --slds-c-button-brand-color-border: #0176d3;
+    padding-top: 6px;
+}
+.radio-vertical {
+    display: flex;
+    flex-direction: column;   
+    align-items: center;      
+    gap: 6px;                 
+}

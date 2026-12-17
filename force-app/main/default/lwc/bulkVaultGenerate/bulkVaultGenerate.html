@@ -1,0 +1,46 @@
+<template>
+    <lightning-card title="Select Vault Shipments" icon-name="custom:custom63">
+        <div class="slds-p-around_medium slds-is-relative">
+            
+            <!-- Spinner -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+            </template>
+
+            <!-- Data Table -->
+            <template if:true={hasShipments}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={shipments}
+                    columns={columns}
+                    onrowselection={handleRowSelection}
+                    hide-checkbox-column={hideCheckbox}
+                    show-row-number-column={showRowNumber}>
+                </lightning-datatable>
+            </template>
+
+            <!-- No data -->
+            <template if:false={hasShipments}>
+                <p>No shipments found.</p>
+            </template>
+        </div>
+
+        <!-- Generate Label Button -->
+        <div class="slds-p-around_medium slds-align_absolute-center">
+            <lightning-button
+                variant="brand"
+                label="Generate Label"
+                title="Generate Label"
+                onclick={handleGenerateLabel}
+                disabled={isLoading}>
+            </lightning-button>
+        </div>
+
+        <!-- Selected Shipments -->
+     <!--   <template if:true={hasSelectedShipments}>
+            <div class="slds-p-around_small">
+                <p><b>Selected Shipments:</b> {selectedShipments}</p>
+            </div>
+        </template>-->
+    </lightning-card>
+</template>

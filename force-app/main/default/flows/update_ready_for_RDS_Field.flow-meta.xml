@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>check_COA_Account_code_null_checks</name>
+        <label>check COA Account code null check</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>COA_Revenue_Acct_code_error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>COA_Revenue_Acct_code_not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>loop_over_charge_head_records.COA_Revenue_Account_Code__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>COA_Revenue_Sub_Acct_null_check</targetReference>
+            </connector>
+            <label>COA Revenue Acct code not null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_line_number</name>
+        <label>check line number</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>LineNumber_Error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>loop_over_charge_head_records.Line_Number__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>loop_over_charge_head_records</targetReference>
+            </connector>
+            <label>not null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_oracle_account_code_is_not_null</name>
+        <label>check oracle account code is not null</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>oracle_account_code_error_update</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Null Account code</defaultConnectorLabel>
+        <rules>
+            <name>oracle_account_code_is_not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Oracle_Account_Code__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>get_charge_head_record</targetReference>
+            </connector>
+            <label>oracle account code is not null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_oracle_site_id</name>
+        <label>check oracle site id</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Update_oracle_site_id_error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Null oracle site id</defaultConnectorLabel>
+        <rules>
+            <name>Outcome_1_of_check_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Oracle_Site_ID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>check_product_code_is_not_null</targetReference>
+            </connector>
+            <label>Outcome 1 of check null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_product_code_cb</name>
+        <label>check COA product code cb</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>update_COA_product_code_error_message</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Null COA Product Code</defaultConnectorLabel>
+        <rules>
+            <name>COA_product_code_Cb_is_not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.BVC_CB_COA_Product_Code_CB__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.BVC_CB_Is_CB_Invoice__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_ready_for_RDS_to_true</targetReference>
+            </connector>
+            <label>COA product code Cb is not null</label>
+        </rules>
+        <rules>
+            <name>Not_CB_invoice</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.BVC_CB_Is_CB_Invoice__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.COA_Product_Code__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_ready_for_RDS_to_true</targetReference>
+            </connector>
+            <label>Not CB invoice</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_product_code_is_not_null</name>
+        <label>check product code is not null</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>update_product_code_error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Null product code</defaultConnectorLabel>
+        <rules>
+            <name>product_code_is_not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Product_Code__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>check_product_name</targetReference>
+            </connector>
+            <label>check product code is not null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_product_name</name>
+        <label>check product name</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>update_product_Name_Error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Null product name</defaultConnectorLabel>
+        <rules>
+            <name>product_name_is_not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Product_Name__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>check_product_code_cb</targetReference>
+            </connector>
+            <label>product name is not null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>COA_Revenue_Sub_Acct_null_check</name>
+        <label>COA Revenue Sub Acct null check</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>COA_revenue_sub_acct_null_error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>not_Null_COA_Revenue_Sub_Acct_code</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>loop_over_charge_head_records.COA_Revenue_Sub_Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>check_line_number</targetReference>
+            </connector>
+            <label>not Null COA Revenue Sub Acct code</label>
+        </rules>
+    </decisions>
+    <description>This flow check null values in field and update ready for rds checkbox based on conditions with removed COA product code for non cb invoice</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>COA_Reve_Sub_Acct_code_Error</name>
+        <dataType>String</dataType>
+        <expression>&apos;COA Revenue Sub Account Code Should Not Blank On Charge Head Record&apos; + {!loop_over_charge_head_records.COA_Revenue_Sub_Account__c}</expression>
+    </formulas>
+    <formulas>
+        <name>LineNumberError</name>
+        <dataType>String</dataType>
+        <expression>&apos;Line Number Should Not Blank On Charge Head Record&apos; + {!loop_over_charge_head_records.Name}</expression>
+    </formulas>
+    <formulas>
+        <name>revenue_Act_Code_error</name>
+        <dataType>String</dataType>
+        <expression>&apos;COA Revenue Account Code Should Not Blank on Charge Head Record &apos;+  {!loop_over_charge_head_records.Name}</expression>
+    </formulas>
+    <interviewLabel>update ready for RDS Field {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>update ready for RDS Field</label>
+    <loops>
+        <name>loop_over_charge_head_records</name>
+        <label>loop over charge head records</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>get_charge_head_record</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>check_COA_Account_code_null_checks</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>check_oracle_site_id</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>get_charge_head_record</name>
+        <label>get charge head record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>loop_over_charge_head_records</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>charge_head_nor_found</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>BVCInvoice__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>BVC_Charge_Head_Tax__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>charge_head_nor_found</name>
+        <label>charge head nor found</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <stringValue>Charge Head Record Not Found.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>COA_Revenue_Acct_code_error</name>
+        <label>COA Revenue Acct code error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <elementReference>revenue_Act_Code_error</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>COA_revenue_sub_acct_null_error</name>
+        <label>COA revenue sub acct null error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <elementReference>COA_Reve_Sub_Acct_code_Error</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>LineNumber_Error</name>
+        <label>LineNumber Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <elementReference>LineNumberError</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>oracle_account_code_error_update</name>
+        <label>oracle account code  error update</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <stringValue>Oracle Account Code is not found on BVCinvoice.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_COA_product_code_error_message</name>
+        <label>update COA product code error message</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <stringValue>COA product code is null or blank.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_oracle_site_id_error</name>
+        <label>Update oracle site id error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <stringValue>Oracle site id is null or blank on Invoice.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_product_code_error</name>
+        <label>update product code error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <stringValue>Product Code is null or blank on invoice.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_product_Name_Error</name>
+        <label>update product Name Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <stringValue>Product Name is null or blank on invoice.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_ready_for_RDS_to_true</name>
+        <label>update ready for RDS to true</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>update_ready_to_RDS_error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Ready_For_RDS__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Ready_For_RDS__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_ready_to_RDS_error</name>
+        <label>update ready to RDS error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Ready_For_RDS_Error__c</field>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>check_oracle_account_code_is_not_null</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Invoice_Doc_URL__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Ready_For_RDS__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>BVCInvoice__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

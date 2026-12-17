@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>myRule_6_A1</name>
+        <label>Update owner</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <actionName>CaseAssignmentRoundRobin</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>myRule_11</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>ticketIdsSet</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>CaseAssignmentRoundRobin</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>myRule_1</name>
+        <label>Populate Owner Based on Primary Or Secondary Service Owner</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>myRule_4</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Populate Owner Based on Primary Or Secondary Service Owner</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_1</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_1_A1</targetReference>
+            </connector>
+            <label>TRUE_Populate Owner Based on Primary Or Secondary Service Owner</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_11</name>
+        <label>Update Email to case Subject</label>
+        <locationX>182</locationX>
+        <locationY>1223</locationY>
+        <defaultConnectorLabel>FALSE_Update Email to case Subject</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_11</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_11</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_11_A1</targetReference>
+            </connector>
+            <label>TRUE_Update Email to case Subject</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_4</name>
+        <label>If New Record or Owner is changed</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>myRule_6</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_If New Record or Owner is changed</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_4</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_4</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_4_A1</targetReference>
+            </connector>
+            <label>TRUE_If New Record or Owner is changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_6</name>
+        <label>Populate Owner Based RoundRobin</label>
+        <locationX>182</locationX>
+        <locationY>923</locationY>
+        <defaultConnector>
+            <targetReference>myRule_11</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Populate Owner Based RoundRobin</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_6</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_6</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_6_A1</targetReference>
+            </connector>
+            <label>TRUE_Populate Owner Based RoundRobin</label>
+        </rules>
+    </decisions>
+    <description>Migrated from the Case Process process using multiple criteria.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>formula_4_myRule_1_A1_3219996066</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT(ISBLANK({!$Record.Account.Primary_Service_Owner__c})),{!$Record.Account.Primary_Service_Owner__c},
+IF(NOT(ISBLANK({!$Record.Account.Secondary_Service_Owner__c} )),{!$Record.Account.Secondary_Service_Owner__c},{!$Record.OwnerId} 
+)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_6_myRule_11_A1_6371020395</name>
+        <dataType>String</dataType>
+        <expression>&apos;EMAIL :&apos;+{!$Record.Subject}</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_1</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+ISNEW(),
+OR(
+NOT(ISBLANK({!$Record.Account.Primary_Service_Owner__c} )),
+NOT(ISBLANK({!$Record.Account.Secondary_Service_Owner__c} ))
+)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_11</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+(ISNEW() || ISCHANGED({!$Record.Subject} )),
+(TEXT({!$Record.Origin})=&apos;EMAIL&apos;  )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_4</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW() || ISCHANGED({!$Record.OwnerId} )</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_6</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+ISNEW(),
+ISBLANK({!$Record.Account.Primary_Service_Owner__c} ),
+ISBLANK({!$Record.Account.Secondary_Service_Owner__c} )
+)</expression>
+    </formulas>
+    <label>Case Process_1</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>myRule_11_A1</name>
+        <label>Update Ticket Subject</label>
+        <locationX>50</locationX>
+        <locationY>1331</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>formula_6_myRule_11_A1_6371020395</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_1_A1</name>
+        <label>Update OwnerId Based on Service Owner on Customer</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>myRule_4</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>formula_4_myRule_1_A1_3219996066</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_4_A1</name>
+        <label>Update Manager and Director</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <connector>
+            <targetReference>myRule_6</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Director__c</field>
+            <value>
+                <elementReference>$Record.Owner:User.Manager.ManagerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Manager__c</field>
+            <value>
+                <elementReference>$Record.Owner:User.ManagerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_1</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

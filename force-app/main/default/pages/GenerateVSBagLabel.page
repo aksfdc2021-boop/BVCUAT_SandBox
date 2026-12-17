@@ -1,0 +1,63 @@
+<apex:page renderAs="PDF" cache="false" controller="GenerateVSBagLabel"
+           showHeader="false" sidebar="false" standardStylesheets="false"
+           applyBodyTag="false" applyHtmlTag="false" docType="html-5.0">
+
+    <html>
+        <head>
+            <style>
+                @page { size: 3in 4in; margin: 0; }
+                body {
+                    font-family: Arial, sans-serif;
+                    font-size: 12pt;
+                    font-weight: bold;
+                    margin: 0;
+                    padding: 10px 5px 5px 5px;
+                }
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+                td {
+                    border: 1px solid black;
+                    padding: 4px;
+                    font-size: 10pt;
+                    font-weight: bold;
+                }
+                .header { font-size: 12pt; text-align: center; font-weight: bold; }
+                .sub-header { font-size: 12pt; text-align: center; font-weight: bold; }
+                .barcode { text-align: center; padding: 8px; }
+            </style>
+        </head>
+        <body>
+            <!-- Loop through each Vault Shipment -->
+            <apex:repeat value="{!vaultShipList}" var="vship">
+                <!-- Get each Secure Packaging record for that shipment -->
+                <apex:variable var="bags" value="{!spMap[vship.Id]}" />
+
+                <apex:repeat value="{!bags}" var="eachSP">
+                    <div style="page-break-after: always; padding-top: 10px;">
+                        <table>
+                            <tr>
+                                <td colspan="2" class="header">BVC</td>
+                            </tr>
+                            <tr>
+                                <td class="sub-header">VN#</td>
+                                <td class="sub-header">{!vship.Name}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="barcode">
+                                    <img src="{!eachSP.barcodeUrl}" alt="{!eachSP.spRecord.Name}" width="180px" height="60px"/>
+                                </td>
+                            </tr>
+                            <tr><td>Shipper Name</td><td>{!vship.Shipping_Account__r.Name}</td></tr>
+                            <tr><td>Number of Packages</td><td>{!vship.Number_of_Packages__c}</td></tr>
+                            <tr><td>Gross WT</td><td>{!vship.Gross_Weight_Kgs__c}</td></tr>
+                            <tr><td>Vault</td><td>{!vship.Vault__r.Name}</td></tr>
+                            <tr><td>Location</td><td>{!vship.Hub__r.Name}</td></tr>
+                        </table>
+                    </div>
+                </apex:repeat>
+            </apex:repeat>
+        </body>
+    </html>
+</apex:page>

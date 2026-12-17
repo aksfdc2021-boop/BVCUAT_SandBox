@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Billing_Account_can_only_have_Billing</fullName>
+    <active>true</active>
+    <description>Shipping Account can only have shipping address</description>
+    <errorConditionFormula>AND(Customer__r.RecordType.Name =&apos;Billing&apos;,
+NOT(RecordType.Name =&apos;Billing&apos;))</errorConditionFormula>
+    <errorMessage>Please select the customer of same record type</errorMessage>
+</ValidationRule>

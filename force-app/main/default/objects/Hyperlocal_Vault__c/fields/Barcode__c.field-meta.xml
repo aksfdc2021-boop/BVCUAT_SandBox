@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Barcode__c</fullName>
+    <externalId>false</externalId>
+    <formula>IMAGE(&quot;https://www.webarcode.com/barcode/image.php?code=&quot;+Name+&quot;&amp;type=C39&amp;xres=1&amp;height=70&amp;width=170&amp;font=3&amp;output=png&amp;style=453&quot;, &quot;Code&quot; ,70,200)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Barcode</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_Customers_Type</fullName>
+    <columns>PAN_Number_of_Entity__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Pending_visits_for_Prim__c</columns>
+    <columns>Secondary_Owner_Pending_visits__c</columns>
+    <columns>Pending_visits_for_CEO__c</columns>
+    <columns>Pending_visits_for_CBO_Owner__c</columns>
+    <columns>ST_Customer_Owner_Name__c</columns>
+    <columns>Sales_Secondary_Owner__c</columns>
+    <columns>CBO__c</columns>
+    <columns>CEO__c</columns>
+    <columns>Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ST_Pricing_Type__c</field>
+        <operation>equals</operation>
+        <value>ACR</value>
+    </filters>
+    <label>Customers Pending Visits</label>
+</ListView>

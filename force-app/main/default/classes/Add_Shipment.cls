@@ -1,3 +1,4 @@
+// changes to QA sanbox deployment
 public without sharing class Add_Shipment 
 {
 /*
@@ -15,9 +16,8 @@ public without sharing class Add_Shipment
     }
 
 */    
-    
-    @AuraEnabled
-    
+    // create new shipmwnt record 2026 Dec 17
+    @AuraEnabled   
     public static Shipment__c createShipmentRecord(Shipment__c shipmentRecord , String   pickupId, String sNoteNumber,String BVCServices1,
                                                    String ProdcutDescription1,String InsuranceBy1,String CS_ACCID,String CustomerId,
                                                    String D_Address,Decimal customerGW,String people,String S_nuom,
@@ -25,7 +25,8 @@ public without sharing class Add_Shipment
     Pickup__c pk = new Pickup__c();                                                   
     if(pickupId!=null) 
     {
-       pk = [select Shipper_Name__c,Shipper_Address__c,Billing_Account__c,Billing_Address__c from Pickup__c where Id=:pickupId limit 1]; 
+       pk = [select Shipper_Name__c,Shipper_Address__c,Billing_Account__c,
+       Billing_Address__c from Pickup__c where Id=:pickupId limit 1 with User.Mode]; 
     }
     
     Secure_Packaging__c spk = new Secure_Packaging__c();

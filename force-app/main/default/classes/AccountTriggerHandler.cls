@@ -1,6 +1,4 @@
-// this class implemented by Imran Shaik on Dec 17 2026
-public with sharing class AccountTriggerHandler {
-    // check duplicate pan Number
+public class AccountTriggerHandler {
     public static void checkForDuplicatePANNumber(List<Account> newAccounts) {
         Set<Id> validRecordTypeIds = new Set<Id>{
             '0125g0000002XavAAE',
@@ -14,7 +12,7 @@ public with sharing class AccountTriggerHandler {
 
         // Determine the user's profile and ID
         String sysAdminProfileName = 'System Administrator'; 
-        String currentUserProfileName = [SELECT Profile.Name FROM User WHERE Id = :UserInfo.getUserId() With System.Mode].Profile.Name;
+        String currentUserProfileName = [SELECT Profile.Name FROM User WHERE Id = :UserInfo.getUserId()].Profile.Name;
         Id specificUserId = '0055g00000HZlpNAAT';
 
         // Collect PAN numbers and map them to accounts, excluding unchanged PAN numbers during update
@@ -39,7 +37,7 @@ public with sharing class AccountTriggerHandler {
                 FROM Account 
                 WHERE PAN_Number_of_Entity__c IN :newPanNumbers 
                 AND RecordTypeId = :existingRecordTypeId 
-                AND Id NOT IN :newAccountIds with System_Mode
+                AND Id NOT IN :newAccountIds
             ];
 
             for (Account existingAcc : existingAccounts) {

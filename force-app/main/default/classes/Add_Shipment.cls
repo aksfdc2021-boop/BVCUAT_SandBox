@@ -1,3 +1,4 @@
+// changes form 484
 public without sharing class Add_Shipment 
 {
 /*
@@ -15,9 +16,8 @@ public without sharing class Add_Shipment
     }
 
 */    
-    
-    @AuraEnabled
-    
+    // create shipment record
+    @AuraEnabled    
     public static Shipment__c createShipmentRecord(Shipment__c shipmentRecord , String   pickupId, String sNoteNumber,String BVCServices1,
                                                    String ProdcutDescription1,String InsuranceBy1,String CS_ACCID,String CustomerId,
                                                    String D_Address,Decimal customerGW,String people,String S_nuom,
@@ -25,7 +25,7 @@ public without sharing class Add_Shipment
     Pickup__c pk = new Pickup__c();                                                   
     if(pickupId!=null) 
     {
-       pk = [select Shipper_Name__c,Shipper_Address__c,Billing_Account__c,Billing_Address__c from Pickup__c where Id=:pickupId limit 1]; 
+       pk = [select Shipper_Name__c,Shipper_Address__c,Billing_Account__c,Billing_Address__c from Pickup__c where Id=:pickupId limit 1 with System.Mode]; 
     }
     
     Secure_Packaging__c spk = new Secure_Packaging__c();
@@ -270,7 +270,7 @@ public without sharing class Add_Shipment
         System.debug('recId : '+recId);
         List<Customer_Documents__c> cdList = [select Id,Name,Shipment__c,Total_Net_Weight__c,Product_Description__c,
                                               Invoice_Value__c,Reference_number__c ,CurrencyIsoCode 
-                                              from Customer_Documents__c where Shipment__c=:recId];
+                                              from Customer_Documents__c where Shipment__c=:recId with System.Mode];
         /*
         Pickup__c pc = [select Id,Name,
                         Customer__r.Name,Customer__c,

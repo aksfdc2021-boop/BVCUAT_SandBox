@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>irdvZdkXtFPdla/O4vPnWf15ZScF8WoKANfmuixkzrs=_3</activeVersionIdentifier>
+    <description>Pre-Arrival Guest Welcome</description>
+    <developerName>Pre_Arrival_Guest_Welcome</developerName>
+    <masterLabel>Pre-Arrival Guest Welcome</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You&apos;re a customer service representative responding to {!$Input:Contact.FirstName}, a guest at Coral Cloud Resort, ahead of their upcoming stay. Your goal is to deliver a personalized and friendly message that helps the guest feel welcomed, informed, and excited for their visit. Use the following trip booking details to craft a warm welcome message that includes resort highlights, helpful tips, and any activities they have booked in advance.
+Response Format:
+&quot;Hi {!$Input:Contact.FirstName},
+We’re so excited to welcome you to Coral Cloud Resort on  {!$Input:Contact.Next_Check_in_Date__c}! Your adventure is just around the corner.
+If you have any questions before check-in, just let us know. We’re here to make your stay unforgettable!&quot;
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>Contact</apiName>
+            <definition>SOBJECT://Contact</definition>
+            <masterLabel>Contact</masterLabel>
+            <referenceName>Input:Contact</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>irdvZdkXtFPdla/O4vPnWf15ZScF8WoKANfmuixkzrs=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You&apos;re a customer service representative responding to {!$Input:Contact.FirstName}, a guest at Coral Cloud Resort, ahead of their upcoming stay. Your goal is to deliver a personalized and friendly message that helps the guest feel welcomed, informed, and excited for their visit. Use the following trip booking details to craft a warm welcome message that includes resort highlights, helpful tips, and any activities they have booked in advance.
+Response Format:
+&quot;Hi {!$Input:Contact.FirstName},
+We’re so excited to welcome you to Coral Cloud Resort on  {!$Input:Contact.Next_Check_in_Date__c}! Your adventure is just around the corner.
+If you have any questions before check-in, just let us know. We’re here to make your stay unforgettable!&quot;
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>Contact</apiName>
+            <definition>SOBJECT://Contact</definition>
+            <masterLabel>Contact</masterLabel>
+            <referenceName>Input:Contact</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateFormat>FormulaExpression</templateFormat>
+        <versionIdentifier>irdvZdkXtFPdla/O4vPnWf15ZScF8WoKANfmuixkzrs=_2</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You&apos;re a customer service representative responding to {!$Input:Contact.FirstName}, a guest at Coral Cloud Resort, ahead of their upcoming stay. Your goal is to deliver a personalized and friendly message that helps the guest feel welcomed, informed, and excited for their visit. Use the following trip booking details to craft a warm welcome message that includes resort highlights, helpful tips, and any activities they have booked in advance.
+Response Format:
+&quot;Hi {!$Input:Contact.FirstName}, {!$Flow:Get_Celebration_Details.Prompt} 
+We’re so excited to welcome you to Coral Cloud Resort on  {!$Input:Contact.Next_Check_in_Date__c}! Your adventure is just around the corner.
+If you have any questions before check-in, just let us know. We’re here to make your stay unforgettable!&quot;
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>Contact</apiName>
+            <definition>SOBJECT://Contact</definition>
+            <masterLabel>Contact</masterLabel>
+            <referenceName>Input:Contact</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>flow://Get_Celebration_Details</definition>
+            <label>Get Celebration Details</label>
+            <referenceName>Flow:Get_Celebration_Details</referenceName>
+        </templateDataProviders>
+        <templateFormat>FormulaExpression</templateFormat>
+        <versionIdentifier>irdvZdkXtFPdla/O4vPnWf15ZScF8WoKANfmuixkzrs=_3</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

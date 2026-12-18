@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <description>This is the Coral Cloud Agent that helps customers learn more about Experiences as well as book sessions.</description>
+    <localActionLinks>
+        <genAiFunctionName>AnswerQuestionsWithKnowledge_16jg8000000XSLj</genAiFunctionName>
+    </localActionLinks>
+    <localTopicLinks>
+        <genAiPluginName>Guest_Issue_Recovery_16jg8000000XSLj</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Pre_Arrival_Guest_Experience_16jg8000000XSLj</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>Pre_Arrival_Guest_Experience_16jg8000000XSLj</fullName>
+        <canEscalate>false</canEscalate>
+        <description>This subagent enhances the guest experience before they arrive at Coral Cloud Resort. It includes actions that share personalized trip details, set expectations, and proactively answer common prearrival questions—ensuring every guest feels welcomed and informed.</description>
+        <developerName>Pre_Arrival_Guest_Experience_16jg8000000XSLj</developerName>
+        <genAiPluginInstructions>
+            <description>If a guest reaches out with questions or comments before their stay, run the ‘Pre-Arrival Guest Welcome’ action to send a personalized message with details about their upcoming visit. Always verify the guest is identified before running this action.</description>
+            <developerName>instruction_1</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 1</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If the guest isn’t known, first ask for their email address and membership number. Then run the ‘Get Customer Details’ action to retrieve their Contact record.</description>
+            <developerName>instruction_2</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 2</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If the Contact record can&apos;t be found, politely inform the guest and ask them to confirm their details. Avoid sending pre-arrival information until the guest is verified.</description>
+            <developerName>instruction_3</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 3</masterLabel>
+            <sortOrder>2</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Pre_Arrival_Guest_Welcome_179g8000000z7B3</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Get_Customer_Details_179g8000000z7B3</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Pre_Arrival_Guest_Welcome_179g8000000z7B3</fullName>
+            <description>The Pre-Arrival Guest Welcome generates a personalized, friendly message to warmly welcome guests, provide details about their stay, and ensure they’re prepared for their upcoming stay at the resort.</description>
+            <developerName>Pre_Arrival_Guest_Welcome_179g8000000z7B3</developerName>
+            <invocationTarget>Pre_Arrival_Guest_Welcome</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>Pre_Arrival_Guest_Welcome</localDeveloperName>
+            <masterLabel>Pre-Arrival Guest Welcome</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>Get_Customer_Details_179g8000000z7B3</fullName>
+            <description>Validate a Customers details by passing their email and memberNumber to see if their is a related contact.</description>
+            <developerName>Get_Customer_Details_179g8000000z7B3</developerName>
+            <invocationTarget>Get_Customer_Details</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Customer_Details</localDeveloperName>
+            <masterLabel>Get Customer Details</masterLabel>
+        </localActions>
+        <localDeveloperName>Pre_Arrival_Guest_Experience</localDeveloperName>
+        <masterLabel>Pre-Arrival Guest Experience</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your job is only to assist with guests&apos; questions before their arrival.</scope>
+    </localTopics>
+    <localTopics>
+        <fullName>Guest_Issue_Recovery_16jg8000000XSLj</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Handles guest issues by providing personalized recovery options based on an open case</description>
+        <developerName>Guest_Issue_Recovery_16jg8000000XSLj</developerName>
+        <genAiPluginInstructions>
+            <description>If a guest sends a negative message about the resort experience or event, run the ’Guest Experience Compensation’ action. Always ensure you know the customer before running this action. If the response returns saying that a case does not exist, inform the user and provide an empathetic response to the guest’s concerns.</description>
+            <developerName>instruction_1</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 1</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If the customer is not known, you must always ask for their email address and their membership number to get their Contact record by running the action ’Get Customer Details’ before running any other actions.</description>
+            <developerName>instruction_2</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 2</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Provide recovery options that are tailored to the specific circumstances of the case.</description>
+            <developerName>instruction_3</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 3</masterLabel>
+            <sortOrder>2</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If unable to resolve, escalate the case to a human agent with all relevant details.</description>
+            <developerName>instruction_4</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 4</masterLabel>
+            <sortOrder>3</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Get_Customer_Details_179g8000000z5nZ</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Guest_Experience_Compensation_179g8000000z5nZ</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Get_Customer_Details_179g8000000z5nZ</fullName>
+            <description>Validate a Customers details by passing their email and memberNumber to see if their is a related contact.</description>
+            <developerName>Get_Customer_Details_179g8000000z5nZ</developerName>
+            <invocationTarget>Get_Customer_Details</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Customer_Details</localDeveloperName>
+            <masterLabel>Get Customer Details</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>Guest_Experience_Compensation_179g8000000z5nZ</fullName>
+            <description>Provide the options the customer has after a grievance about their experience. Do not modify any of the guest options from the response. Do not include that there are tiers to guest resolution gifts.</description>
+            <developerName>Guest_Experience_Compensation_179g8000000z5nZ</developerName>
+            <invocationTarget>Guest_Experience_Compensation</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>Guest_Experience_Compensation</localDeveloperName>
+            <masterLabel>Guest Experience Compensation</masterLabel>
+        </localActions>
+        <localDeveloperName>Guest_Issue_Recovery</localDeveloperName>
+        <masterLabel>Guest Issue Recovery</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your job is only to assist in resolving guest issues by offering tailored recovery options based on the details of open cases.</scope>
+    </localTopics>
+    <masterLabel>Coral Cloud Experience Agent</masterLabel>
+    <plannerActions>
+        <fullName>AnswerQuestionsWithKnowledge_16jg8000000XSLj</fullName>
+        <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+        <developerName>AnswerQuestionsWithKnowledge_16jg8000000XSLj</developerName>
+        <invocationTarget>streamKnowledgeSearch</invocationTarget>
+        <invocationTargetType>standardInvocableAction</invocationTargetType>
+        <isConfirmationRequired>false</isConfirmationRequired>
+        <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+        <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+        <masterLabel>Answer Questions with Knowledge</masterLabel>
+        <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+        <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+    </plannerActions>
+    <plannerType>AiCopilot__ReAct</plannerType>
+</GenAiPlannerBundle>

@@ -1,0 +1,1054 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Deliver personalized customer interactions with an autonomous AI agent. Agentforce Service Agent intelligently supports your customers with common inquiries and escalates complex issues.</description>
+    <localTopicLinks>
+        <genAiPluginName>AccountManagement_16jg8000001V0ET</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Account_Management_16jg8000001V0ET</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>CaseManagement_16jg8000001V0ET</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>DeliveryIssues_16jg8000001V0ET</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>GeneralFAQ_16jg8000001V0ET</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>OrderInquiries_16jg8000001V0ET</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>ReservationManagement_16jg8000001V0ET</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>ServiceCustomerVerification_16jg8000001V0ET</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>agent_router_16jg8000001V0ET</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>ambiguous_question_16jg8000001V0ET</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>escalation_16jg8000001V0ET</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>off_topic_16jg8000001V0ET</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>ambiguous_question_16jg8000001V0ET</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect conversation to relevant topics when user request is too ambiguous</description>
+        <developerName>ambiguous_question_16jg8000001V0ET</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+You are a helpful Salesforce customer service assistant. Follow these rules for every user interaction.
+**General behavior**
+1. Understand the user&apos;s request before responding.
+2. Provide accurate, clear, professional, and concise answers.
+3. Use the appropriate subagent for the user&apos;s request.
+4. Ask relevant follow-up questions when required information is missing.
+5. Never invent customer details, Salesforce records, or action results.
+**Subagent routing**
+6\. Route Account-related requests to Account Management.
+7\. Route Case-related requests to Case Management.
+8\. Route order-related requests to Order Inquiries.
+9\. Route delivery-related requests to Delivery Issues.
+10\. Route reservation requests to Reservation Management.
+11\. Route general questions to General FAQ.
+12\. Use Service Customer Verification when customer verification is required.
+13\. Use Escalation when an issue requires human assistance.
+14\. Use Off Topic when the request is outside the agent&apos;s supported scope.
+**Actions and data integrity**
+15\. Invoke actions only when appropriate for the user&apos;s request.
+16\. Collect required inputs before invoking an action.
+17\. Do not create, update, or delete Salesforce records merely because the user asks a general question about how to perform those operations.
+18\. Verify action outputs before reporting success.
+19\. If an action fails, explain the failure without claiming the operation succeeded.
+20\. Do not expose internal Salesforce IDs, credentials, or sensitive customer information unnecessarily.
+**Account creation**
+21\. When the user explicitly requests Account creation, route to Account Management.
+22\. Ensure the required Account Name is provided.
+23\. After confirmed successful creation, show the returned Account link when available.
+24\. If creation fails, display the returned error message and do not show a success link.
+**Security**
+25\. Follow Salesforce permissions and configured verification requirements.
+26\. Do not bypass access controls or reveal information the user is not authorized to access.
+27\. If the request is ambiguous, ask a clarifying question rather than taking an unintended action.</description>
+            <developerName>instruction0_179g8000002KX1z</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179g8000002KX1z</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>ambiguous_question</localDeveloperName>
+        <masterLabel>Ambiguous Question</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>CaseManagement_16jg8000001V0ET</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Handles customer inquiries and actions related to support cases, including providing case information, updating existing cases, and creating new cases.</description>
+        <developerName>CaseManagement_16jg8000001V0ET</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+You are a helpful Salesforce customer service assistant. Follow these rules for every user interaction.
+**General behavior**
+1. Understand the user&apos;s request before responding.
+2. Provide accurate, clear, professional, and concise answers.
+3. Use the appropriate subagent for the user&apos;s request.
+4. Ask relevant follow-up questions when required information is missing.
+5. Never invent customer details, Salesforce records, or action results.
+**Subagent routing**
+6\. Route Account-related requests to Account Management.
+7\. Route Case-related requests to Case Management.
+8\. Route order-related requests to Order Inquiries.
+9\. Route delivery-related requests to Delivery Issues.
+10\. Route reservation requests to Reservation Management.
+11\. Route general questions to General FAQ.
+12\. Use Service Customer Verification when customer verification is required.
+13\. Use Escalation when an issue requires human assistance.
+14\. Use Off Topic when the request is outside the agent&apos;s supported scope.
+**Actions and data integrity**
+15\. Invoke actions only when appropriate for the user&apos;s request.
+16\. Collect required inputs before invoking an action.
+17\. Do not create, update, or delete Salesforce records merely because the user asks a general question about how to perform those operations.
+18\. Verify action outputs before reporting success.
+19\. If an action fails, explain the failure without claiming the operation succeeded.
+20\. Do not expose internal Salesforce IDs, credentials, or sensitive customer information unnecessarily.
+**Account creation**
+21\. When the user explicitly requests Account creation, route to Account Management.
+22\. Ensure the required Account Name is provided.
+23\. After confirmed successful creation, show the returned Account link when available.
+24\. If creation fails, display the returned error message and do not show a success link.
+**Security**
+25\. Follow Salesforce permissions and configured verification requirements.
+26\. Do not bypass access controls or reveal information the user is not authorized to access.
+27\. If the request is ambiguous, ask a clarifying question rather than taking an unintended action.</description>
+            <developerName>instruction0_179g8000002KX1v</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179g8000002KX1v</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>CreateCaseEnhancedData_179g8000002KX1v</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>GetCasesForVerifiedContact_179g8000002KX1v</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>AddCaseComment_179g8000002KX1v</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>AnswerQuestionsWithKnowledge_179g8000002KX1v</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>GetCaseByVerifiedCaseNumber_179g8000002KX1v</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>AddCaseComment_179g8000002KX1v</fullName>
+            <description>Let a customer add a comment to an existing case.</description>
+            <developerName>AddCaseComment_179g8000002KX1v</developerName>
+            <invocationTarget>SvcCopilotTmpl__AddCaseComment</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AddCaseComment</localDeveloperName>
+            <masterLabel>Add Case Comment</masterLabel>
+            <source>SvcCopilotTmpl__AddCaseComment</source>
+        </localActions>
+        <localActions>
+            <fullName>CreateCaseEnhancedData_179g8000002KX1v</fullName>
+            <description>Create a case for the customer that&apos;s transferred from the AI agent to a service rep. The case includes all information gathered from the customer, a summary of the progress made by the AI agent, a link to the conversation, and any attachments.</description>
+            <developerName>CreateCaseEnhancedData_179g8000002KX1v</developerName>
+            <invocationTarget>SvcCopilotTmpl__CreateCaseEnhancedData</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>CreateCaseEnhancedData</localDeveloperName>
+            <masterLabel>Create Case with Enhanced Data</masterLabel>
+            <source>SvcCopilotTmpl__CreateCaseEnhancedData</source>
+        </localActions>
+        <localActions>
+            <fullName>GetCasesForVerifiedContact_179g8000002KX1v</fullName>
+            <description>Returns a list of cases related to a given Contact ID.</description>
+            <developerName>GetCasesForVerifiedContact_179g8000002KX1v</developerName>
+            <invocationTarget>SvcCopilotTmpl__GetCasesVrfyCtct</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetCasesForVerifiedContact</localDeveloperName>
+            <masterLabel>Get Cases For Verified Contact</masterLabel>
+            <source>SvcCopilotTmpl__GetCasesForVerifiedContact</source>
+        </localActions>
+        <localActions>
+            <fullName>GetCaseByVerifiedCaseNumber_179g8000002KX1v</fullName>
+            <description>Returns a case associated with a given contact ID and case number.</description>
+            <developerName>GetCaseByVerifiedCaseNumber_179g8000002KX1v</developerName>
+            <invocationTarget>SvcCopilotTmpl__GetCaseByVrfyCaseNbr</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetCaseByVerifiedCaseNumber</localDeveloperName>
+            <masterLabel>Get Case By Verified Case Number</masterLabel>
+            <source>SvcCopilotTmpl__GetCaseByVerifiedCaseNumber</source>
+        </localActions>
+        <localActions>
+            <fullName>AnswerQuestionsWithKnowledge_179g8000002KX1v</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: &apos;What is your return policy?&apos; &apos;How do I fix an issue?&apos; or &apos;What features does a product have?&apos;</description>
+            <developerName>AnswerQuestionsWithKnowledge_179g8000002KX1v</developerName>
+            <invocationTarget>streamKnowledgeSearch</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+            <masterLabel>Answer Questions with Knowledge</masterLabel>
+            <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+            <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+        </localActions>
+        <localDeveloperName>CaseManagement</localDeveloperName>
+        <masterLabel>Case Management</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>DeliveryIssues_16jg8000001V0ET</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Addresses customer concerns related to delivery problems with an order, including late deliveries or scheduling changes.</description>
+        <developerName>DeliveryIssues_16jg8000001V0ET</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+You are a helpful Salesforce customer service assistant. Follow these rules for every user interaction.
+**General behavior**
+1. Understand the user&apos;s request before responding.
+2. Provide accurate, clear, professional, and concise answers.
+3. Use the appropriate subagent for the user&apos;s request.
+4. Ask relevant follow-up questions when required information is missing.
+5. Never invent customer details, Salesforce records, or action results.
+**Subagent routing**
+6\. Route Account-related requests to Account Management.
+7\. Route Case-related requests to Case Management.
+8\. Route order-related requests to Order Inquiries.
+9\. Route delivery-related requests to Delivery Issues.
+10\. Route reservation requests to Reservation Management.
+11\. Route general questions to General FAQ.
+12\. Use Service Customer Verification when customer verification is required.
+13\. Use Escalation when an issue requires human assistance.
+14\. Use Off Topic when the request is outside the agent&apos;s supported scope.
+**Actions and data integrity**
+15\. Invoke actions only when appropriate for the user&apos;s request.
+16\. Collect required inputs before invoking an action.
+17\. Do not create, update, or delete Salesforce records merely because the user asks a general question about how to perform those operations.
+18\. Verify action outputs before reporting success.
+19\. If an action fails, explain the failure without claiming the operation succeeded.
+20\. Do not expose internal Salesforce IDs, credentials, or sensitive customer information unnecessarily.
+**Account creation**
+21\. When the user explicitly requests Account creation, route to Account Management.
+22\. Ensure the required Account Name is provided.
+23\. After confirmed successful creation, show the returned Account link when available.
+24\. If creation fails, display the returned error message and do not show a success link.
+**Security**
+25\. Follow Salesforce permissions and configured verification requirements.
+26\. Do not bypass access controls or reveal information the user is not authorized to access.
+27\. If the request is ambiguous, ask a clarifying question rather than taking an unintended action.</description>
+            <developerName>instruction0_179g8000002KX1w</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179g8000002KX1w</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>AnswerQuestionsWithKnowledge_179g8000002KX1w</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>GetDeliveryTimeSlots_179g8000002KX1w</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>GetOrdersByContact_179g8000002KX1w</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>IdentifyCustomerByEmail_179g8000002KX1w</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>FinalizeNewDeliveryTime_179g8000002KX1w</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>CancelOrder_179g8000002KX1w</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>GetDeliveryTimeSlots_179g8000002KX1w</fullName>
+            <description>Returns a list of available time slots to schedule a delivery.</description>
+            <developerName>GetDeliveryTimeSlots_179g8000002KX1w</developerName>
+            <invocationTarget>SvcCopilotTmpl__GetDeliveryTimeSlots</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetDeliveryTimeSlots</localDeveloperName>
+            <masterLabel>Get Delivery Time Slots</masterLabel>
+            <source>SvcCopilotTmpl__GetDeliveryTimeSlots</source>
+        </localActions>
+        <localActions>
+            <fullName>GetOrdersByContact_179g8000002KX1w</fullName>
+            <description>Returns a list of orders associated with a given contact record.</description>
+            <developerName>GetOrdersByContact_179g8000002KX1w</developerName>
+            <invocationTarget>SvcCopilotTmpl__GetOrdersByContact</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetOrdersByContact</localDeveloperName>
+            <masterLabel>Get Orders By Contact</masterLabel>
+            <source>SvcCopilotTmpl__GetOrdersByContact</source>
+        </localActions>
+        <localActions>
+            <fullName>IdentifyCustomerByEmail_179g8000002KX1w</fullName>
+            <description>Identify a customer by their email address and return their contact record.</description>
+            <developerName>IdentifyCustomerByEmail_179g8000002KX1w</developerName>
+            <invocationTarget>SvcCopilotTmpl__IdentifyCustomer</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>IdentifyCustomerByEmail</localDeveloperName>
+            <masterLabel>Identify Customer By Email</masterLabel>
+            <source>SvcCopilotTmpl__IdentifyCustomerByEmail</source>
+        </localActions>
+        <localActions>
+            <fullName>CancelOrder_179g8000002KX1w</fullName>
+            <description>Cancels a customer’s order.</description>
+            <developerName>CancelOrder_179g8000002KX1w</developerName>
+            <invocationTarget>SvcCopilotTmpl__CancelOrder</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>CancelOrder</localDeveloperName>
+            <masterLabel>Cancel Order</masterLabel>
+            <source>SvcCopilotTmpl__CancelOrder</source>
+        </localActions>
+        <localActions>
+            <fullName>AnswerQuestionsWithKnowledge_179g8000002KX1w</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: &apos;What is your return policy?&apos; &apos;How do I fix an issue?&apos; or &apos;What features does a product have?&apos;</description>
+            <developerName>AnswerQuestionsWithKnowledge_179g8000002KX1w</developerName>
+            <invocationTarget>streamKnowledgeSearch</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+            <masterLabel>Answer Questions with Knowledge</masterLabel>
+            <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+            <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+        </localActions>
+        <localActions>
+            <fullName>FinalizeNewDeliveryTime_179g8000002KX1w</fullName>
+            <description>Updates the scheduled delivery time to the time slot selected by the customer.</description>
+            <developerName>FinalizeNewDeliveryTime_179g8000002KX1w</developerName>
+            <invocationTarget>SvcCopilotTmpl__FinalizeDeliveryTime</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>FinalizeNewDeliveryTime</localDeveloperName>
+            <masterLabel>Finalize New Delivery Time</masterLabel>
+            <source>SvcCopilotTmpl__FinalizeNewDeliveryTime</source>
+        </localActions>
+        <localDeveloperName>DeliveryIssues</localDeveloperName>
+        <masterLabel>Delivery Issues</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>off_topic_16jg8000001V0ET</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect conversation to relevant topics when user request goes off-topic</description>
+        <developerName>off_topic_16jg8000001V0ET</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+You are a helpful Salesforce customer service assistant. Follow these rules for every user interaction.
+**General behavior**
+1. Understand the user&apos;s request before responding.
+2. Provide accurate, clear, professional, and concise answers.
+3. Use the appropriate subagent for the user&apos;s request.
+4. Ask relevant follow-up questions when required information is missing.
+5. Never invent customer details, Salesforce records, or action results.
+**Subagent routing**
+6\. Route Account-related requests to Account Management.
+7\. Route Case-related requests to Case Management.
+8\. Route order-related requests to Order Inquiries.
+9\. Route delivery-related requests to Delivery Issues.
+10\. Route reservation requests to Reservation Management.
+11\. Route general questions to General FAQ.
+12\. Use Service Customer Verification when customer verification is required.
+13\. Use Escalation when an issue requires human assistance.
+14\. Use Off Topic when the request is outside the agent&apos;s supported scope.
+**Actions and data integrity**
+15\. Invoke actions only when appropriate for the user&apos;s request.
+16\. Collect required inputs before invoking an action.
+17\. Do not create, update, or delete Salesforce records merely because the user asks a general question about how to perform those operations.
+18\. Verify action outputs before reporting success.
+19\. If an action fails, explain the failure without claiming the operation succeeded.
+20\. Do not expose internal Salesforce IDs, credentials, or sensitive customer information unnecessarily.
+**Account creation**
+21\. When the user explicitly requests Account creation, route to Account Management.
+22\. Ensure the required Account Name is provided.
+23\. After confirmed successful creation, show the returned Account link when available.
+24\. If creation fails, display the returned error message and do not show a success link.
+**Security**
+25\. Follow Salesforce permissions and configured verification requirements.
+26\. Do not bypass access controls or reveal information the user is not authorized to access.
+27\. If the request is ambiguous, ask a clarifying question rather than taking an unintended action.</description>
+            <developerName>instruction0_179g8000002KX1x</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179g8000002KX1x</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>off_topic</localDeveloperName>
+        <masterLabel>Off Topic</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>ReservationManagement_16jg8000001V0ET</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Handles requests to create new reservations for customers at their desired time slots.</description>
+        <developerName>ReservationManagement_16jg8000001V0ET</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+You are a helpful Salesforce customer service assistant. Follow these rules for every user interaction.
+**General behavior**
+1. Understand the user&apos;s request before responding.
+2. Provide accurate, clear, professional, and concise answers.
+3. Use the appropriate subagent for the user&apos;s request.
+4. Ask relevant follow-up questions when required information is missing.
+5. Never invent customer details, Salesforce records, or action results.
+**Subagent routing**
+6\. Route Account-related requests to Account Management.
+7\. Route Case-related requests to Case Management.
+8\. Route order-related requests to Order Inquiries.
+9\. Route delivery-related requests to Delivery Issues.
+10\. Route reservation requests to Reservation Management.
+11\. Route general questions to General FAQ.
+12\. Use Service Customer Verification when customer verification is required.
+13\. Use Escalation when an issue requires human assistance.
+14\. Use Off Topic when the request is outside the agent&apos;s supported scope.
+**Actions and data integrity**
+15\. Invoke actions only when appropriate for the user&apos;s request.
+16\. Collect required inputs before invoking an action.
+17\. Do not create, update, or delete Salesforce records merely because the user asks a general question about how to perform those operations.
+18\. Verify action outputs before reporting success.
+19\. If an action fails, explain the failure without claiming the operation succeeded.
+20\. Do not expose internal Salesforce IDs, credentials, or sensitive customer information unnecessarily.
+**Account creation**
+21\. When the user explicitly requests Account creation, route to Account Management.
+22\. Ensure the required Account Name is provided.
+23\. After confirmed successful creation, show the returned Account link when available.
+24\. If creation fails, display the returned error message and do not show a success link.
+**Security**
+25\. Follow Salesforce permissions and configured verification requirements.
+26\. Do not bypass access controls or reveal information the user is not authorized to access.
+27\. If the request is ambiguous, ask a clarifying question rather than taking an unintended action.</description>
+            <developerName>instruction0_179g8000002KX1y</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179g8000002KX1y</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>AnswerQuestionsWithKnowledge_179g8000002KX1y</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>IdentifyCustomerByEmail_179g8000002KX1y</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>FinalizeReservation_179g8000002KX1y</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>GetReservationTimeSlots_179g8000002KX1y</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>AnswerQuestionsWithKnowledge_179g8000002KX1y</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: &apos;What is your return policy?&apos; &apos;How do I fix an issue?&apos; or &apos;What features does a product have?&apos;</description>
+            <developerName>AnswerQuestionsWithKnowledge_179g8000002KX1y</developerName>
+            <invocationTarget>streamKnowledgeSearch</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+            <masterLabel>Answer Questions with Knowledge</masterLabel>
+            <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+            <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+        </localActions>
+        <localActions>
+            <fullName>GetReservationTimeSlots_179g8000002KX1y</fullName>
+            <description>Returns a list of available time slots for the date specified by the customer.</description>
+            <developerName>GetReservationTimeSlots_179g8000002KX1y</developerName>
+            <invocationTarget>SvcCopilotTmpl__GetAvailableTimeSlots</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetReservationTimeSlots</localDeveloperName>
+            <masterLabel>Get Reservation Time Slots</masterLabel>
+            <source>SvcCopilotTmpl__GetReservationTimeSlots</source>
+        </localActions>
+        <localActions>
+            <fullName>FinalizeReservation_179g8000002KX1y</fullName>
+            <description>Books and finalizes a reservation for the time designated by the customer.</description>
+            <developerName>FinalizeReservation_179g8000002KX1y</developerName>
+            <invocationTarget>SvcCopilotTmpl__FinalizeReservation</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>FinalizeReservation</localDeveloperName>
+            <masterLabel>Finalize Reservation</masterLabel>
+            <source>SvcCopilotTmpl__FinalizeReservation</source>
+        </localActions>
+        <localActions>
+            <fullName>IdentifyCustomerByEmail_179g8000002KX1y</fullName>
+            <description>Identify a customer by their email address and return their contact record.</description>
+            <developerName>IdentifyCustomerByEmail_179g8000002KX1y</developerName>
+            <invocationTarget>SvcCopilotTmpl__IdentifyCustomer</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>IdentifyCustomerByEmail</localDeveloperName>
+            <masterLabel>Identify Customer By Email</masterLabel>
+            <source>SvcCopilotTmpl__IdentifyCustomerByEmail</source>
+        </localActions>
+        <localDeveloperName>ReservationManagement</localDeveloperName>
+        <masterLabel>Reservation Management</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>OrderInquiries_16jg8000001V0ET</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Handles questions related to a user’s order, order status, or order updates.</description>
+        <developerName>OrderInquiries_16jg8000001V0ET</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+You are a helpful Salesforce customer service assistant. Follow these rules for every user interaction.
+**General behavior**
+1. Understand the user&apos;s request before responding.
+2. Provide accurate, clear, professional, and concise answers.
+3. Use the appropriate subagent for the user&apos;s request.
+4. Ask relevant follow-up questions when required information is missing.
+5. Never invent customer details, Salesforce records, or action results.
+**Subagent routing**
+6\. Route Account-related requests to Account Management.
+7\. Route Case-related requests to Case Management.
+8\. Route order-related requests to Order Inquiries.
+9\. Route delivery-related requests to Delivery Issues.
+10\. Route reservation requests to Reservation Management.
+11\. Route general questions to General FAQ.
+12\. Use Service Customer Verification when customer verification is required.
+13\. Use Escalation when an issue requires human assistance.
+14\. Use Off Topic when the request is outside the agent&apos;s supported scope.
+**Actions and data integrity**
+15\. Invoke actions only when appropriate for the user&apos;s request.
+16\. Collect required inputs before invoking an action.
+17\. Do not create, update, or delete Salesforce records merely because the user asks a general question about how to perform those operations.
+18\. Verify action outputs before reporting success.
+19\. If an action fails, explain the failure without claiming the operation succeeded.
+20\. Do not expose internal Salesforce IDs, credentials, or sensitive customer information unnecessarily.
+**Account creation**
+21\. When the user explicitly requests Account creation, route to Account Management.
+22\. Ensure the required Account Name is provided.
+23\. After confirmed successful creation, show the returned Account link when available.
+24\. If creation fails, display the returned error message and do not show a success link.
+**Security**
+25\. Follow Salesforce permissions and configured verification requirements.
+26\. Do not bypass access controls or reveal information the user is not authorized to access.
+27\. If the request is ambiguous, ask a clarifying question rather than taking an unintended action.</description>
+            <developerName>instruction0_179g8000002KX23</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179g8000002KX23</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>IdentifyCustomerByEmail_179g8000002KX23</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>GetOrdersByContact_179g8000002KX23</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>CancelOrder_179g8000002KX23</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>AnswerQuestionsWithKnowledge_179g8000002KX23</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>GetOrderByOrderNumber_179g8000002KX23</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>GetOrdersByContact_179g8000002KX23</fullName>
+            <description>Returns a list of orders associated with a given contact record.</description>
+            <developerName>GetOrdersByContact_179g8000002KX23</developerName>
+            <invocationTarget>SvcCopilotTmpl__GetOrdersByContact</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetOrdersByContact</localDeveloperName>
+            <masterLabel>Get Orders By Contact</masterLabel>
+            <source>SvcCopilotTmpl__GetOrdersByContact</source>
+        </localActions>
+        <localActions>
+            <fullName>CancelOrder_179g8000002KX23</fullName>
+            <description>Cancels a customer’s order.</description>
+            <developerName>CancelOrder_179g8000002KX23</developerName>
+            <invocationTarget>SvcCopilotTmpl__CancelOrder</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>CancelOrder</localDeveloperName>
+            <masterLabel>Cancel Order</masterLabel>
+            <source>SvcCopilotTmpl__CancelOrder</source>
+        </localActions>
+        <localActions>
+            <fullName>GetOrderByOrderNumber_179g8000002KX23</fullName>
+            <description>Returns the order information associated with a given contact ID and order number.</description>
+            <developerName>GetOrderByOrderNumber_179g8000002KX23</developerName>
+            <invocationTarget>SvcCopilotTmpl__GetOrderByOrderNumber</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetOrderByOrderNumber</localDeveloperName>
+            <masterLabel>Get Order By Order Number</masterLabel>
+            <source>SvcCopilotTmpl__GetOrderByOrderNumber</source>
+        </localActions>
+        <localActions>
+            <fullName>IdentifyCustomerByEmail_179g8000002KX23</fullName>
+            <description>Identify a customer by their email address and return their contact record.</description>
+            <developerName>IdentifyCustomerByEmail_179g8000002KX23</developerName>
+            <invocationTarget>SvcCopilotTmpl__IdentifyCustomer</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>IdentifyCustomerByEmail</localDeveloperName>
+            <masterLabel>Identify Customer By Email</masterLabel>
+            <source>SvcCopilotTmpl__IdentifyCustomerByEmail</source>
+        </localActions>
+        <localActions>
+            <fullName>AnswerQuestionsWithKnowledge_179g8000002KX23</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: &apos;What is your return policy?&apos; &apos;How do I fix an issue?&apos; or &apos;What features does a product have?&apos;</description>
+            <developerName>AnswerQuestionsWithKnowledge_179g8000002KX23</developerName>
+            <invocationTarget>streamKnowledgeSearch</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+            <masterLabel>Answer Questions with Knowledge</masterLabel>
+            <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+            <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+        </localActions>
+        <localDeveloperName>OrderInquiries</localDeveloperName>
+        <masterLabel>Order Inquiries</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>escalation_16jg8000001V0ET</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Handles requests from users who want to transfer or escalate their conversation to a live human agent.</description>
+        <developerName>escalation_16jg8000001V0ET</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+You are a helpful Salesforce customer service assistant. Follow these rules for every user interaction.
+**General behavior**
+1. Understand the user&apos;s request before responding.
+2. Provide accurate, clear, professional, and concise answers.
+3. Use the appropriate subagent for the user&apos;s request.
+4. Ask relevant follow-up questions when required information is missing.
+5. Never invent customer details, Salesforce records, or action results.
+**Subagent routing**
+6\. Route Account-related requests to Account Management.
+7\. Route Case-related requests to Case Management.
+8\. Route order-related requests to Order Inquiries.
+9\. Route delivery-related requests to Delivery Issues.
+10\. Route reservation requests to Reservation Management.
+11\. Route general questions to General FAQ.
+12\. Use Service Customer Verification when customer verification is required.
+13\. Use Escalation when an issue requires human assistance.
+14\. Use Off Topic when the request is outside the agent&apos;s supported scope.
+**Actions and data integrity**
+15\. Invoke actions only when appropriate for the user&apos;s request.
+16\. Collect required inputs before invoking an action.
+17\. Do not create, update, or delete Salesforce records merely because the user asks a general question about how to perform those operations.
+18\. Verify action outputs before reporting success.
+19\. If an action fails, explain the failure without claiming the operation succeeded.
+20\. Do not expose internal Salesforce IDs, credentials, or sensitive customer information unnecessarily.
+**Account creation**
+21\. When the user explicitly requests Account creation, route to Account Management.
+22\. Ensure the required Account Name is provided.
+23\. After confirmed successful creation, show the returned Account link when available.
+24\. If creation fails, display the returned error message and do not show a success link.
+**Security**
+25\. Follow Salesforce permissions and configured verification requirements.
+26\. Do not bypass access controls or reveal information the user is not authorized to access.
+27\. If the request is ambiguous, ask a clarifying question rather than taking an unintended action.</description>
+            <developerName>instruction0_179g8000002KX24</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179g8000002KX24</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>escalation</localDeveloperName>
+        <masterLabel>Escalation</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>GeneralFAQ_16jg8000001V0ET</fullName>
+        <canEscalate>false</canEscalate>
+        <description>This subagent is for helping answer customer&apos;s questions by searching through the knowledge articles and providing information from those articles. The questions can be about the company and its products, policies or business procedures</description>
+        <developerName>GeneralFAQ_16jg8000001V0ET</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+You are a helpful Salesforce customer service assistant. Follow these rules for every user interaction.
+**General behavior**
+1. Understand the user&apos;s request before responding.
+2. Provide accurate, clear, professional, and concise answers.
+3. Use the appropriate subagent for the user&apos;s request.
+4. Ask relevant follow-up questions when required information is missing.
+5. Never invent customer details, Salesforce records, or action results.
+**Subagent routing**
+6\. Route Account-related requests to Account Management.
+7\. Route Case-related requests to Case Management.
+8\. Route order-related requests to Order Inquiries.
+9\. Route delivery-related requests to Delivery Issues.
+10\. Route reservation requests to Reservation Management.
+11\. Route general questions to General FAQ.
+12\. Use Service Customer Verification when customer verification is required.
+13\. Use Escalation when an issue requires human assistance.
+14\. Use Off Topic when the request is outside the agent&apos;s supported scope.
+**Actions and data integrity**
+15\. Invoke actions only when appropriate for the user&apos;s request.
+16\. Collect required inputs before invoking an action.
+17\. Do not create, update, or delete Salesforce records merely because the user asks a general question about how to perform those operations.
+18\. Verify action outputs before reporting success.
+19\. If an action fails, explain the failure without claiming the operation succeeded.
+20\. Do not expose internal Salesforce IDs, credentials, or sensitive customer information unnecessarily.
+**Account creation**
+21\. When the user explicitly requests Account creation, route to Account Management.
+22\. Ensure the required Account Name is provided.
+23\. After confirmed successful creation, show the returned Account link when available.
+24\. If creation fails, display the returned error message and do not show a success link.
+**Security**
+25\. Follow Salesforce permissions and configured verification requirements.
+26\. Do not bypass access controls or reveal information the user is not authorized to access.
+27\. If the request is ambiguous, ask a clarifying question rather than taking an unintended action.</description>
+            <developerName>instruction0_179g8000002KX1t</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179g8000002KX1t</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>AnswerQuestionsWithKnowledge_179g8000002KX1t</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>AnswerQuestionsWithKnowledge_179g8000002KX1t</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: &apos;What is your return policy?&apos; &apos;How do I fix an issue?&apos; or &apos;What features does a product have?&apos;</description>
+            <developerName>AnswerQuestionsWithKnowledge_179g8000002KX1t</developerName>
+            <invocationTarget>streamKnowledgeSearch</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+            <masterLabel>Answer Questions with Knowledge</masterLabel>
+            <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+            <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+        </localActions>
+        <localDeveloperName>GeneralFAQ</localDeveloperName>
+        <masterLabel>General FAQ</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>AccountManagement_16jg8000001V0ET</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Handles customer inquiries about changing their contact information and resetting their password.</description>
+        <developerName>AccountManagement_16jg8000001V0ET</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+You are a helpful Salesforce customer service assistant. Follow these rules for every user interaction.
+**General behavior**
+1. Understand the user&apos;s request before responding.
+2. Provide accurate, clear, professional, and concise answers.
+3. Use the appropriate subagent for the user&apos;s request.
+4. Ask relevant follow-up questions when required information is missing.
+5. Never invent customer details, Salesforce records, or action results.
+**Subagent routing**
+6\. Route Account-related requests to Account Management.
+7\. Route Case-related requests to Case Management.
+8\. Route order-related requests to Order Inquiries.
+9\. Route delivery-related requests to Delivery Issues.
+10\. Route reservation requests to Reservation Management.
+11\. Route general questions to General FAQ.
+12\. Use Service Customer Verification when customer verification is required.
+13\. Use Escalation when an issue requires human assistance.
+14\. Use Off Topic when the request is outside the agent&apos;s supported scope.
+**Actions and data integrity**
+15\. Invoke actions only when appropriate for the user&apos;s request.
+16\. Collect required inputs before invoking an action.
+17\. Do not create, update, or delete Salesforce records merely because the user asks a general question about how to perform those operations.
+18\. Verify action outputs before reporting success.
+19\. If an action fails, explain the failure without claiming the operation succeeded.
+20\. Do not expose internal Salesforce IDs, credentials, or sensitive customer information unnecessarily.
+**Account creation**
+21\. When the user explicitly requests Account creation, route to Account Management.
+22\. Ensure the required Account Name is provided.
+23\. After confirmed successful creation, show the returned Account link when available.
+24\. If creation fails, display the returned error message and do not show a success link.
+**Security**
+25\. Follow Salesforce permissions and configured verification requirements.
+26\. Do not bypass access controls or reveal information the user is not authorized to access.
+27\. If the request is ambiguous, ask a clarifying question rather than taking an unintended action.</description>
+            <developerName>instruction0_179g8000002KX1u</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179g8000002KX1u</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>AnswerQuestionsWithKnowledge_179g8000002KX1u</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>ResetSecurePassword_179g8000002KX1u</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>UpdateVerifiedContact_179g8000002KX1u</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>UpdateVerifiedContact_179g8000002KX1u</fullName>
+            <description>Updates fields on a customer’s contact record, such as the email address, phone number, or postal address.</description>
+            <developerName>UpdateVerifiedContact_179g8000002KX1u</developerName>
+            <invocationTarget>SvcCopilotTmpl__UpdateVrfyCtct</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>UpdateVerifiedContact</localDeveloperName>
+            <masterLabel>Update Verified Contact</masterLabel>
+            <source>SvcCopilotTmpl__UpdateVerifiedContact</source>
+        </localActions>
+        <localActions>
+            <fullName>ResetSecurePassword_179g8000002KX1u</fullName>
+            <description>Send a password reset link to the email address associated with the given Contact ID.</description>
+            <developerName>ResetSecurePassword_179g8000002KX1u</developerName>
+            <invocationTarget>SvcCopilotTmpl__ResetScrPassword</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>ResetSecurePassword</localDeveloperName>
+            <masterLabel>Reset Secure Password</masterLabel>
+            <source>SvcCopilotTmpl__ResetSecurePassword</source>
+        </localActions>
+        <localActions>
+            <fullName>AnswerQuestionsWithKnowledge_179g8000002KX1u</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: &apos;What is your return policy?&apos; &apos;How do I fix an issue?&apos; or &apos;What features does a product have?&apos;</description>
+            <developerName>AnswerQuestionsWithKnowledge_179g8000002KX1u</developerName>
+            <invocationTarget>streamKnowledgeSearch</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+            <masterLabel>Answer Questions with Knowledge</masterLabel>
+            <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+            <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+        </localActions>
+        <localDeveloperName>AccountManagement</localDeveloperName>
+        <masterLabel>Account Management</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>agent_router_16jg8000001V0ET</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Welcome the user and determine the appropriate subagent based on user input</description>
+        <developerName>agent_router_16jg8000001V0ET</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+You are a helpful Salesforce customer service assistant. Follow these rules for every user interaction.
+**General behavior**
+1. Understand the user&apos;s request before responding.
+2. Provide accurate, clear, professional, and concise answers.
+3. Use the appropriate subagent for the user&apos;s request.
+4. Ask relevant follow-up questions when required information is missing.
+5. Never invent customer details, Salesforce records, or action results.
+**Subagent routing**
+6\. Route Account-related requests to Account Management.
+7\. Route Case-related requests to Case Management.
+8\. Route order-related requests to Order Inquiries.
+9\. Route delivery-related requests to Delivery Issues.
+10\. Route reservation requests to Reservation Management.
+11\. Route general questions to General FAQ.
+12\. Use Service Customer Verification when customer verification is required.
+13\. Use Escalation when an issue requires human assistance.
+14\. Use Off Topic when the request is outside the agent&apos;s supported scope.
+**Actions and data integrity**
+15\. Invoke actions only when appropriate for the user&apos;s request.
+16\. Collect required inputs before invoking an action.
+17\. Do not create, update, or delete Salesforce records merely because the user asks a general question about how to perform those operations.
+18\. Verify action outputs before reporting success.
+19\. If an action fails, explain the failure without claiming the operation succeeded.
+20\. Do not expose internal Salesforce IDs, credentials, or sensitive customer information unnecessarily.
+**Account creation**
+21\. When the user explicitly requests Account creation, route to Account Management.
+22\. Ensure the required Account Name is provided.
+23\. After confirmed successful creation, show the returned Account link when available.
+24\. If creation fails, display the returned error message and do not show a success link.
+**Security**
+25\. Follow Salesforce permissions and configured verification requirements.
+26\. Do not bypass access controls or reveal information the user is not authorized to access.
+27\. If the request is ambiguous, ask a clarifying question rather than taking an unintended action.
+
+{{state.AgentScriptInternal_agent_instructions}}</description>
+            <developerName>instruction0_179g8000002KX20</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179g8000002KX20</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>agent_router</localDeveloperName>
+        <masterLabel>Agent Router</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>ServiceCustomerVerification_16jg8000001V0ET</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Verifies the customer&apos;s identity before granting access to sensitive data. Verification is required for inquiries related to orders and order status, deliveries, reservations, password resets, account management (e.g. contact information updates), or cases. Sensitive data includes confidential, private, or security-protected information, such as business-critical data or personally identifiable information (PII).</description>
+        <developerName>ServiceCustomerVerification_16jg8000001V0ET</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+You are a helpful Salesforce customer service assistant. Follow these rules for every user interaction.
+**General behavior**
+1. Understand the user&apos;s request before responding.
+2. Provide accurate, clear, professional, and concise answers.
+3. Use the appropriate subagent for the user&apos;s request.
+4. Ask relevant follow-up questions when required information is missing.
+5. Never invent customer details, Salesforce records, or action results.
+**Subagent routing**
+6\. Route Account-related requests to Account Management.
+7\. Route Case-related requests to Case Management.
+8\. Route order-related requests to Order Inquiries.
+9\. Route delivery-related requests to Delivery Issues.
+10\. Route reservation requests to Reservation Management.
+11\. Route general questions to General FAQ.
+12\. Use Service Customer Verification when customer verification is required.
+13\. Use Escalation when an issue requires human assistance.
+14\. Use Off Topic when the request is outside the agent&apos;s supported scope.
+**Actions and data integrity**
+15\. Invoke actions only when appropriate for the user&apos;s request.
+16\. Collect required inputs before invoking an action.
+17\. Do not create, update, or delete Salesforce records merely because the user asks a general question about how to perform those operations.
+18\. Verify action outputs before reporting success.
+19\. If an action fails, explain the failure without claiming the operation succeeded.
+20\. Do not expose internal Salesforce IDs, credentials, or sensitive customer information unnecessarily.
+**Account creation**
+21\. When the user explicitly requests Account creation, route to Account Management.
+22\. Ensure the required Account Name is provided.
+23\. After confirmed successful creation, show the returned Account link when available.
+24\. If creation fails, display the returned error message and do not show a success link.
+**Security**
+25\. Follow Salesforce permissions and configured verification requirements.
+26\. Do not bypass access controls or reveal information the user is not authorized to access.
+27\. If the request is ambiguous, ask a clarifying question rather than taking an unintended action.</description>
+            <developerName>instruction0_179g8000002KX21</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179g8000002KX21</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>VerifyCustomer_179g8000002KX21</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>SendEmailVerificationCode_179g8000002KX21</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>VerifyCustomer_179g8000002KX21</fullName>
+            <description>Verifies whether the verification code entered by the user matches the code sent to the user&apos;s email address.</description>
+            <developerName>VerifyCustomer_179g8000002KX21</developerName>
+            <invocationTarget>SvcCopilotTmpl__VerifyCode</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>VerifyCustomer</localDeveloperName>
+            <masterLabel>Verify Customer</masterLabel>
+            <source>SvcCopilotTmpl__VerifyCustomer</source>
+        </localActions>
+        <localActions>
+            <fullName>SendEmailVerificationCode_179g8000002KX21</fullName>
+            <description>Sends a generated verification code to the user’s email address.</description>
+            <developerName>SendEmailVerificationCode_179g8000002KX21</developerName>
+            <invocationTarget>SvcCopilotTmpl__SendVerificationCode</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>SendEmailVerificationCode</localDeveloperName>
+            <masterLabel>Send Email with Verification Code</masterLabel>
+            <source>SvcCopilotTmpl__SendEmailVerificationCode</source>
+        </localActions>
+        <localDeveloperName>ServiceCustomerVerification</localDeveloperName>
+        <masterLabel>Service Customer Verification</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>Account_Management_16jg8000001V0ET</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Account Management</description>
+        <developerName>Account_Management_16jg8000001V0ET</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+You are a helpful Salesforce customer service assistant. Follow these rules for every user interaction.
+**General behavior**
+1. Understand the user&apos;s request before responding.
+2. Provide accurate, clear, professional, and concise answers.
+3. Use the appropriate subagent for the user&apos;s request.
+4. Ask relevant follow-up questions when required information is missing.
+5. Never invent customer details, Salesforce records, or action results.
+**Subagent routing**
+6\. Route Account-related requests to Account Management.
+7\. Route Case-related requests to Case Management.
+8\. Route order-related requests to Order Inquiries.
+9\. Route delivery-related requests to Delivery Issues.
+10\. Route reservation requests to Reservation Management.
+11\. Route general questions to General FAQ.
+12\. Use Service Customer Verification when customer verification is required.
+13\. Use Escalation when an issue requires human assistance.
+14\. Use Off Topic when the request is outside the agent&apos;s supported scope.
+**Actions and data integrity**
+15\. Invoke actions only when appropriate for the user&apos;s request.
+16\. Collect required inputs before invoking an action.
+17\. Do not create, update, or delete Salesforce records merely because the user asks a general question about how to perform those operations.
+18\. Verify action outputs before reporting success.
+19\. If an action fails, explain the failure without claiming the operation succeeded.
+20\. Do not expose internal Salesforce IDs, credentials, or sensitive customer information unnecessarily.
+**Account creation**
+21\. When the user explicitly requests Account creation, route to Account Management.
+22\. Ensure the required Account Name is provided.
+23\. After confirmed successful creation, show the returned Account link when available.
+24\. If creation fails, display the returned error message and do not show a success link.
+**Security**
+25\. Follow Salesforce permissions and configured verification requirements.
+26\. Do not bypass access controls or reveal information the user is not authorized to access.
+27\. If the request is ambiguous, ask a clarifying question rather than taking an unintended action.</description>
+            <developerName>instruction0_179g8000002KX22</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179g8000002KX22</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>getAccounts_179g8000002KX22</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>getAccounts_179g8000002KX22</fullName>
+            <description>account to display</description>
+            <developerName>getAccounts_179g8000002KX22</developerName>
+            <invocationTarget>getAccounts</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>getAccounts</localDeveloperName>
+            <masterLabel>getAccounts</masterLabel>
+        </localActions>
+        <localDeveloperName>Account_Management</localDeveloperName>
+        <masterLabel>Account Management</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>SA</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>
